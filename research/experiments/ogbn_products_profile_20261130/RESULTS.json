@@ -1,0 +1,2612 @@
+{
+  "verified_at_utc": "2026-11-30T13:25:23Z",
+  "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+  "queue": "normal",
+  "requested_tasks": 4,
+  "allocated_exclusive_slots": 20,
+  "source_base_commit": "a51c152ca996782db667beec9003f3f0f901146e",
+  "source_manifest_sha256": "13a12e28ae6cf4e7d6cf0d16fc06577e8bf7949a0693607b5e98ff9e72f638c6",
+  "raw_archive_sha256": "75bc468c4c1b7185f6a5c1a938da84a44ca0db6453f1372562165ae5c49b9d90",
+  "verified_files": 68,
+  "protocol_context": {
+    "nodes": 2449029,
+    "directed_edges": 123718280,
+    "adjacency_nnz": 123718152,
+    "split": {
+      "train": 196615,
+      "valid": 39323,
+      "test": 2213091
+    },
+    "dtype": "float32",
+    "weights": "random",
+    "gpu": {
+      "name": "Tesla P100-SXM2-16GB",
+      "capability": [
+        6,
+        0
+      ],
+      "visible_devices": "0",
+      "inventory": [
+        "0, GPU-5f859168-5304-6032-bf11-71b7536c0d4d, 00000002:01:00.0, Tesla P100-SXM2-16GB, 16280, 440.33.01",
+        "1, GPU-5bd380ed-5ef1-c013-96a0-bf31354c20e1, 00000006:01:00.0, Tesla P100-SXM2-16GB, 16280, 440.33.01"
+      ]
+    },
+    "python": "3.10.22",
+    "torch": "1.13.1+polus.cu102.power8",
+    "cuda": "10.2",
+    "pyg": "2.4.0",
+    "ogb": "1.3.6",
+    "numpy": "1.24.4",
+    "scipy": "1.10.1",
+    "cache": {
+      "state": "processed_cache_hit",
+      "file": "~/gnn-p100-20261110/products-20261130.leU9wC7b/offline/full/ogbn_products/processed/geometric_data_processed.pt",
+      "bytes": 2978698040,
+      "mtime_ns": 1796041572658861197
+    },
+    "cpu_threads": 4
+  },
+  "jobs": [
+    {
+      "order": 1,
+      "self_width": 64,
+      "neighbor_width": 64,
+      "job_id": 1638727,
+      "status": "DONE",
+      "dependency": null,
+      "result": "profile.1.1638727.json",
+      "outcome": "ok",
+      "started": "2026-11-30T15:44:55+03:00",
+      "finished": "2026-11-30T15:46:20+03:00",
+      "result_sha256": "c7dc82152ef8677a1695886ac1c9ddd254454722c0290a804c58c001ac134b23",
+      "setup_seconds": {
+        "cpu_dataset_load": 4.770671995356679,
+        "cpu_adjacency_preparation": 38.47054170630872,
+        "gpu_transfer_adjacency": 0.9398601949214935,
+        "gpu_transfer_features": 0.461795212700963
+      },
+      "layer_shapes": [
+        {
+          "self_weight": [
+            64,
+            100
+          ],
+          "neighbor_weight": [
+            64,
+            100
+          ]
+        },
+        {
+          "self_weight": [
+            64,
+            128
+          ],
+          "neighbor_weight": [
+            64,
+            128
+          ]
+        }
+      ],
+      "parameters": 36015,
+      "ordinary_median_ms": 750.8465256541967,
+      "ordinary_samples_seconds": [
+        0.7505013328045607,
+        0.7508465256541967,
+        0.7508882731199265,
+        0.7508767656981945,
+        0.7505956701934338
+      ],
+      "ordinary_peak_allocated_bytes": 8348462080,
+      "ordinary_peak_reserved_bytes": 9617539072,
+      "profile_pass_median_ms": 751.0852661132812,
+      "sparse_aggregation_median_ms": 574.10009765625,
+      "diagnostic_peak_allocated_bytes": 8348462080,
+      "profile_stage_medians_ms": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "stage_ms": 37.52988815307617
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "stage_ms": 8.998496055603027
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "stage_ms": 286.9723815917969
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "stage_ms": 28.481983184814453
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "stage_ms": 5.60700798034668
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "stage_ms": 36.0398063659668
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "stage_ms": 7.566112041473389
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "stage_ms": 287.03167724609375
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "stage_ms": 28.480512619018555
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "stage_ms": 5.6091837882995605
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "stage_ms": 9.151776313781738
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "stage_ms": 9.115455627441406
+        }
+      ],
+      "profile_stage_memory": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 3454398464,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1.0998696088790894,
+          "end_ms": 38.64400461316109,
+          "stage_ms": 37.544135004282,
+          "peak_allocated_bytes": 4101040128,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 4081446912,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 4081446912,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 41.02619178593159,
+          "end_ms": 50.09422451257706,
+          "stage_ms": 9.06803272664547,
+          "peak_allocated_bytes": 4708495360,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 53.11313644051552,
+          "end_ms": 339.981684461236,
+          "stage_ms": 286.8685480207205,
+          "peak_allocated_bytes": 7094365184,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 342.3395976424217,
+          "end_ms": 370.8704970777035,
+          "stage_ms": 28.530899435281754,
+          "peak_allocated_bytes": 4728088576,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              64
+            ],
+            [
+              2449029,
+              64
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 373.2495363801718,
+          "end_ms": 378.9017088711262,
+          "stage_ms": 5.652172490954399,
+          "peak_allocated_bytes": 5962592256,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 381.39671087265015,
+          "end_ms": 417.51107573509216,
+          "stage_ms": 36.11436486244202,
+          "peak_allocated_bytes": 5355137024,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 5335543808,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 5335543808,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 420.66298238933086,
+          "end_ms": 428.2986633479595,
+          "stage_ms": 7.6356809586286545,
+          "peak_allocated_bytes": 5962592256,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 5962592256,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 5962592256,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 430.65018206834793,
+          "end_ms": 717.8957890719175,
+          "stage_ms": 287.2456070035696,
+          "peak_allocated_bytes": 8348462080,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 5962592256,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 5962592256,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 720.2569395303726,
+          "end_ms": 748.7872522324324,
+          "stage_ms": 28.530312702059746,
+          "peak_allocated_bytes": 5982185472,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 5962592256,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              64
+            ],
+            [
+              2449029,
+              64
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 5962592256,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 751.1716801673174,
+          "end_ms": 756.8407747894526,
+          "stage_ms": 5.669094622135162,
+          "peak_allocated_bytes": 7216689152,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 759.9731143563986,
+          "end_ms": 769.2060843110085,
+          "stage_ms": 9.232969954609871,
+          "peak_allocated_bytes": 4718291968,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            47
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 771.5786956250668,
+          "end_ms": 780.7757873088121,
+          "stage_ms": 9.197091683745384,
+          "peak_allocated_bytes": 5629330432,
+          "peak_reserved_bytes": 9617539072,
+          "after": {
+            "allocated_bytes": 3914816000,
+            "reserved_bytes": 9617539072,
+            "free_bytes": 6754271232,
+            "total_bytes": 17071734784
+          }
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "self_width": 32,
+      "neighbor_width": 32,
+      "job_id": 1638877,
+      "status": "DONE",
+      "dependency": "done(1638727)",
+      "result": "profile.2.1638877.json",
+      "outcome": "ok",
+      "started": "2026-11-30T15:47:49+03:00",
+      "finished": "2026-11-30T15:49:04+03:00",
+      "result_sha256": "d4d459ac3173d12ffc6f4b20030e22d018ff2b2e6fd355057876285df46d972a",
+      "setup_seconds": {
+        "cpu_dataset_load": 1.6114524863660336,
+        "cpu_adjacency_preparation": 39.13681257329881,
+        "gpu_transfer_adjacency": 0.9539165459573269,
+        "gpu_transfer_features": 0.37806890346109867
+      },
+      "layer_shapes": [
+        {
+          "self_weight": [
+            32,
+            100
+          ],
+          "neighbor_weight": [
+            32,
+            100
+          ]
+        },
+        {
+          "self_weight": [
+            32,
+            64
+          ],
+          "neighbor_weight": [
+            32,
+            64
+          ]
+        }
+      ],
+      "parameters": 13935,
+      "ordinary_median_ms": 390.08025266230106,
+      "ordinary_samples_seconds": [
+        0.390136182308197,
+        0.38994367606937885,
+        0.39004689268767834,
+        0.39008025266230106,
+        0.3902019690722227
+      ],
+      "ordinary_peak_allocated_bytes": 6153465344,
+      "ordinary_peak_reserved_bytes": 6801063936,
+      "profile_pass_median_ms": 390.3112487792969,
+      "sparse_aggregation_median_ms": 277.0396728515625,
+      "diagnostic_peak_allocated_bytes": 6153465344,
+      "profile_stage_medians_ms": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "stage_ms": 24.7126407623291
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "stage_ms": 4.95795202255249
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "stage_ms": 138.52310180664062
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "stage_ms": 19.708768844604492
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "stage_ms": 2.7351040840148926
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "stage_ms": 22.42348861694336
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "stage_ms": 2.728032112121582
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "stage_ms": 138.51657104492188
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "stage_ms": 19.70947265625
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "stage_ms": 2.7343358993530273
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "stage_ms": 6.707903861999512
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "stage_ms": 6.5432000160217285
+        }
+      ],
+      "profile_stage_memory": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 3454311936,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1.0916255414485931,
+          "end_ms": 25.838907808065414,
+          "stage_ms": 24.74728226661682,
+          "peak_allocated_bytes": 3787381248,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 3767788032,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 3767788032,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 28.21330912411213,
+          "end_ms": 33.2400593906641,
+          "stage_ms": 5.026750266551971,
+          "peak_allocated_bytes": 4081264128,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4081264128,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4081264128,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 36.25153191387653,
+          "end_ms": 174.82315003871918,
+          "stage_ms": 138.57161812484264,
+          "peak_allocated_bytes": 5526416896,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4081264128,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4081264128,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 177.18742042779922,
+          "end_ms": 196.94769568741322,
+          "stage_ms": 19.76027525961399,
+          "peak_allocated_bytes": 4100857344,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4081264128,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              32
+            ],
+            [
+              2449029,
+              32
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 4081264128,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 200.74944756925106,
+          "end_ms": 203.5339381545782,
+          "stage_ms": 2.7844905853271484,
+          "peak_allocated_bytes": 4708312576,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4081360384,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4081360384,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 207.75954984128475,
+          "end_ms": 230.25726713240147,
+          "stage_ms": 22.497717291116714,
+          "peak_allocated_bytes": 4414429696,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4394836480,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4394836480,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 233.38609002530575,
+          "end_ms": 236.1849993467331,
+          "stage_ms": 2.7989093214273453,
+          "peak_allocated_bytes": 4708312576,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4708312576,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4708312576,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 238.53562958538532,
+          "end_ms": 377.09093652665615,
+          "stage_ms": 138.55530694127083,
+          "peak_allocated_bytes": 6153465344,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4708312576,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4708312576,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 379.67733666300774,
+          "end_ms": 399.4994405657053,
+          "stage_ms": 19.822103902697563,
+          "peak_allocated_bytes": 4727905792,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4708312576,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              32
+            ],
+            [
+              2449029,
+              32
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 4708312576,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 401.8948208540678,
+          "end_ms": 404.6811927109957,
+          "stage_ms": 2.7863718569278717,
+          "peak_allocated_bytes": 5335361024,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4081360384,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            64
+          ],
+          "before": {
+            "allocated_bytes": 4081360384,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 407.85203501582146,
+          "end_ms": 414.65278528630733,
+          "stage_ms": 6.800750270485878,
+          "peak_allocated_bytes": 4091156992,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 4081360384,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "input_shape": [
+            2449029,
+            64
+          ],
+          "output_shape": [
+            2449029,
+            47
+          ],
+          "before": {
+            "allocated_bytes": 4081360384,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 417.02517680823803,
+          "end_ms": 423.66851307451725,
+          "stage_ms": 6.643336266279221,
+          "peak_allocated_bytes": 5002195456,
+          "peak_reserved_bytes": 6801063936,
+          "after": {
+            "allocated_bytes": 3914729472,
+            "reserved_bytes": 6801063936,
+            "free_bytes": 9570746368,
+            "total_bytes": 17071734784
+          }
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "self_width": 32,
+      "neighbor_width": 96,
+      "job_id": 1638878,
+      "status": "DONE",
+      "dependency": "done(1638877)",
+      "result": "profile.3.1638878.json",
+      "outcome": "ok",
+      "started": "2026-11-30T15:49:04+03:00",
+      "finished": "2026-11-30T15:50:21+03:00",
+      "result_sha256": "40c120e41f0d089d47f5ed5cf9c60c523f2ba4d1e708a0031e41e1777cea16e1",
+      "setup_seconds": {
+        "cpu_dataset_load": 5.3813436813652515,
+        "cpu_adjacency_preparation": 39.23810790292919,
+        "gpu_transfer_adjacency": 0.9594272077083588,
+        "gpu_transfer_features": 0.37983908876776695
+      },
+      "layer_shapes": [
+        {
+          "self_weight": [
+            32,
+            100
+          ],
+          "neighbor_weight": [
+            96,
+            100
+          ]
+        },
+        {
+          "self_weight": [
+            32,
+            128
+          ],
+          "neighbor_weight": [
+            96,
+            128
+          ]
+        }
+      ],
+      "parameters": 36015,
+      "ordinary_median_ms": 1068.7577221542597,
+      "ordinary_samples_seconds": [
+        1.0687577221542597,
+        1.0689483564347029,
+        1.0684495475143194,
+        1.0684677865356207,
+        1.0689560621976852
+      ],
+      "ordinary_peak_allocated_bytes": 9288404992,
+      "ordinary_peak_reserved_bytes": 10563354624,
+      "profile_pass_median_ms": 1068.82373046875,
+      "sparse_aggregation_median_ms": 892.1785583496094,
+      "diagnostic_peak_allocated_bytes": 9288404992,
+      "profile_stage_medians_ms": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "stage_ms": 24.739072799682617
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "stage_ms": 12.952223777770996
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "stage_ms": 446.1889343261719
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "stage_ms": 36.93552017211914
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "stage_ms": 5.851967811584473
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "stage_ms": 23.828447341918945
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "stage_ms": 10.923871994018555
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "stage_ms": 446.0455017089844
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "stage_ms": 36.93584060668945
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "stage_ms": 5.857408046722412
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "stage_ms": 9.157343864440918
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "stage_ms": 9.100799560546875
+        }
+      ],
+      "profile_stage_memory": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 3454398464,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1.0932795703411102,
+          "end_ms": 25.833023712038994,
+          "stage_ms": 24.739744141697884,
+          "peak_allocated_bytes": 3787467776,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 3767874560,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 3767874560,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 28.2279159873724,
+          "end_ms": 41.24359413981438,
+          "stage_ms": 13.015678152441978,
+          "peak_allocated_bytes": 4708301824,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            96
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 44.280098751187325,
+          "end_ms": 490.6660430133343,
+          "stage_ms": 446.38594426214695,
+          "peak_allocated_bytes": 8034308096,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            96
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 493.0357616394758,
+          "end_ms": 530.0203282386065,
+          "stage_ms": 36.98456659913063,
+          "peak_allocated_bytes": 4727895040,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              32
+            ],
+            [
+              2449029,
+              96
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 532.4025992304087,
+          "end_ms": 538.32165338099,
+          "stage_ms": 5.91905415058136,
+          "peak_allocated_bytes": 5962398720,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 540.8231280744076,
+          "end_ms": 564.7254455834627,
+          "stage_ms": 23.902317509055138,
+          "peak_allocated_bytes": 5041564672,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 5021971456,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 5021971456,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 567.8866691887379,
+          "end_ms": 578.879876062274,
+          "stage_ms": 10.99320687353611,
+          "peak_allocated_bytes": 5962398720,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            96
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 581.2328550964594,
+          "end_ms": 1027.7991481125355,
+          "stage_ms": 446.5662930160761,
+          "peak_allocated_bytes": 9288404992,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            96
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1030.1691442728043,
+          "end_ms": 1067.1538412570953,
+          "stage_ms": 36.98469698429108,
+          "peak_allocated_bytes": 5981991936,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              32
+            ],
+            [
+              2449029,
+              96
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1069.5337373763323,
+          "end_ms": 1075.4348281770945,
+          "stage_ms": 5.9010908007621765,
+          "peak_allocated_bytes": 7216495616,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1078.5866398364305,
+          "end_ms": 1087.8195762634277,
+          "stage_ms": 9.232936426997185,
+          "peak_allocated_bytes": 4718291968,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            47
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1090.1946406811476,
+          "end_ms": 1099.3629172444344,
+          "stage_ms": 9.168276563286781,
+          "peak_allocated_bytes": 5629330432,
+          "peak_reserved_bytes": 10563354624,
+          "after": {
+            "allocated_bytes": 3914816000,
+            "reserved_bytes": 10563354624,
+            "free_bytes": 5808455680,
+            "total_bytes": 17071734784
+          }
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "self_width": 96,
+      "neighbor_width": 32,
+      "job_id": 1638879,
+      "status": "DONE",
+      "dependency": "done(1638878)",
+      "result": "profile.4.1638879.json",
+      "outcome": "ok",
+      "started": "2026-11-30T15:50:22+03:00",
+      "finished": "2026-11-30T15:51:37+03:00",
+      "result_sha256": "9f2274d0492461f3496024b2ea85aed44296683870ea889a9045111f04ac79b7",
+      "setup_seconds": {
+        "cpu_dataset_load": 4.922889502719045,
+        "cpu_adjacency_preparation": 37.625780791044235,
+        "gpu_transfer_adjacency": 1.050732208415866,
+        "gpu_transfer_features": 0.4616755750030279
+      },
+      "layer_shapes": [
+        {
+          "self_weight": [
+            96,
+            100
+          ],
+          "neighbor_weight": [
+            32,
+            100
+          ]
+        },
+        {
+          "self_weight": [
+            96,
+            128
+          ],
+          "neighbor_weight": [
+            32,
+            128
+          ]
+        }
+      ],
+      "parameters": 36015,
+      "ordinary_median_ms": 453.55680398643017,
+      "ordinary_samples_seconds": [
+        0.453440984711051,
+        0.4535737317055464,
+        0.45374977216124535,
+        0.45355680398643017,
+        0.4534693229943514
+      ],
+      "ordinary_peak_allocated_bytes": 7407551488,
+      "ordinary_peak_reserved_bytes": 8682209280,
+      "profile_pass_median_ms": 453.782470703125,
+      "sparse_aggregation_median_ms": 277.22218322753906,
+      "diagnostic_peak_allocated_bytes": 7407551488,
+      "profile_stage_medians_ms": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "stage_ms": 49.96022415161133
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "stage_ms": 4.989855766296387
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "stage_ms": 138.58998107910156
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "stage_ms": 19.714624404907227
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "stage_ms": 5.83955192565918
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "stage_ms": 47.839168548583984
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "stage_ms": 4.124671936035156
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "stage_ms": 138.6162567138672
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "stage_ms": 19.715360641479492
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "stage_ms": 5.835904121398926
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "stage_ms": 9.149375915527344
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "stage_ms": 9.087039947509766
+        }
+      ],
+      "profile_stage_memory": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 3454398464,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1.087615266442299,
+          "end_ms": 51.05708912014961,
+          "stage_ms": 49.96947385370731,
+          "peak_allocated_bytes": 4414418944,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 4394825728,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4394825728,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 53.456809371709824,
+          "end_ms": 58.51124972105026,
+          "stage_ms": 5.054440349340439,
+          "peak_allocated_bytes": 4708301824,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 61.551712453365326,
+          "end_ms": 200.17128624022007,
+          "stage_ms": 138.61957378685474,
+          "peak_allocated_bytes": 6153454592,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 202.54230871796608,
+          "end_ms": 222.30910882353783,
+          "stage_ms": 19.766800105571747,
+          "peak_allocated_bytes": 4727895040,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              96
+            ],
+            [
+              2449029,
+              32
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 4708301824,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 224.69444200396538,
+          "end_ms": 230.5663339793682,
+          "stage_ms": 5.871891975402832,
+          "peak_allocated_bytes": 5962398720,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            96
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 233.08473266661167,
+          "end_ms": 280.99160082638264,
+          "stage_ms": 47.906868159770966,
+          "peak_allocated_bytes": 5668515840,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 5648922624,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 5648922624,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 284.13921035826206,
+          "end_ms": 288.3345652371645,
+          "stage_ms": 4.195354878902435,
+          "peak_allocated_bytes": 5962398720,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 290.69321043789387,
+          "end_ms": 429.30062115192413,
+          "stage_ms": 138.60741071403027,
+          "peak_allocated_bytes": 7407551488,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            32
+          ],
+          "output_shape": [
+            2449029,
+            32
+          ],
+          "before": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 431.67414888739586,
+          "end_ms": 451.4340404421091,
+          "stage_ms": 19.75989155471325,
+          "peak_allocated_bytes": 5981991936,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              96
+            ],
+            [
+              2449029,
+              32
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 5962398720,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 453.8346864283085,
+          "end_ms": 459.7056917846203,
+          "stage_ms": 5.871005356311798,
+          "peak_allocated_bytes": 7216495616,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 462.85224333405495,
+          "end_ms": 472.07346372306347,
+          "stage_ms": 9.221220389008522,
+          "peak_allocated_bytes": 4718291968,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            47
+          ],
+          "before": {
+            "allocated_bytes": 4708495360,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 474.4568541646004,
+          "end_ms": 483.6174752563238,
+          "stage_ms": 9.160621091723442,
+          "peak_allocated_bytes": 5629330432,
+          "peak_reserved_bytes": 8682209280,
+          "after": {
+            "allocated_bytes": 3914816000,
+            "reserved_bytes": 8682209280,
+            "free_bytes": 7689601024,
+            "total_bytes": 17071734784
+          }
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "self_width": 128,
+      "neighbor_width": 128,
+      "job_id": 1638880,
+      "status": "DONE",
+      "dependency": "done(1638879)",
+      "result": "profile.5.1638880.json",
+      "outcome": "ok",
+      "started": "2026-11-30T15:51:38+03:00",
+      "finished": "2026-11-30T15:53:05+03:00",
+      "result_sha256": "dacb760b3368825bb72cd535c4a208a96c94b46c10cfb3e3948b3d2cc04eb9eb",
+      "setup_seconds": {
+        "cpu_dataset_load": 5.034288804978132,
+        "cpu_adjacency_preparation": 38.095952751114964,
+        "gpu_transfer_adjacency": 0.9718964975327253,
+        "gpu_transfer_features": 0.3780900686979294
+      },
+      "layer_shapes": [
+        {
+          "self_weight": [
+            128,
+            100
+          ],
+          "neighbor_weight": [
+            128,
+            100
+          ]
+        },
+        {
+          "self_weight": [
+            128,
+            256
+          ],
+          "neighbor_weight": [
+            128,
+            256
+          ]
+        }
+      ],
+      "parameters": 104751,
+      "ordinary_median_ms": 1481.2296107411385,
+      "ordinary_samples_seconds": [
+        1.481567544862628,
+        1.4807615131139755,
+        1.4812296107411385,
+        1.4799558948725462,
+        1.481426877900958
+      ],
+      "ordinary_peak_allocated_bytes": 12738073088,
+      "ordinary_peak_reserved_bytes": 15260975104,
+      "profile_pass_median_ms": 1480.95556640625,
+      "sparse_aggregation_median_ms": 1169.7227783203125,
+      "diagnostic_peak_allocated_bytes": 12738073088,
+      "profile_stage_medians_ms": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "stage_ms": 61.96166229248047
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "stage_ms": 16.831199645996094
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "stage_ms": 584.8174438476562
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "stage_ms": 45.07427215576172
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "stage_ms": 11.439935684204102
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "stage_ms": 68.21961975097656
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "stage_ms": 23.130847930908203
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "stage_ms": 584.8447265625
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "stage_ms": 45.0777587890625
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "stage_ms": 11.410911560058594
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "stage_ms": 14.187359809875488
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "stage_ms": 13.561856269836426
+        }
+      ],
+      "profile_stage_memory": [
+        {
+          "layer": 1,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 3454670336,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1.1249314993619919,
+          "end_ms": 63.08802217245102,
+          "stage_ms": 61.96309067308903,
+          "peak_allocated_bytes": 4728360448,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 4708767232,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            100
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 4708767232,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 65.50897844135761,
+          "end_ms": 82.41017907857895,
+          "stage_ms": 16.901200637221336,
+          "peak_allocated_bytes": 5962864128,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 85.46441048383713,
+          "end_ms": 670.5171316862106,
+          "stage_ms": 585.0527212023735,
+          "peak_allocated_bytes": 10229879296,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 672.9146987199783,
+          "end_ms": 718.0350106209517,
+          "stage_ms": 45.12031190097332,
+          "peak_allocated_bytes": 5982457344,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 1,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              128
+            ],
+            [
+              2449029,
+              128
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            256
+          ],
+          "before": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 720.4304542392492,
+          "end_ms": 731.9323904812336,
+          "stage_ms": 11.501936241984367,
+          "peak_allocated_bytes": 8471057920,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "self_projection_normalization",
+          "input_shape": [
+            2449029,
+            256
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 734.4719860702753,
+          "end_ms": 802.7636166661978,
+          "stage_ms": 68.29163059592247,
+          "peak_allocated_bytes": 7236554240,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 7216961024,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_projection",
+          "input_shape": [
+            2449029,
+            256
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 7216961024,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 805.9485405683517,
+          "end_ms": 829.160476103425,
+          "stage_ms": 23.21193553507328,
+          "peak_allocated_bytes": 8471057920,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 8471057920,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "sparse_aggregation",
+          "adjacency_shape": [
+            2449029,
+            2449029
+          ],
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 8471057920,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 831.525756046176,
+          "end_ms": 1416.2544775754213,
+          "stage_ms": 584.7287215292454,
+          "peak_allocated_bytes": 12738073088,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 8471057920,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "neighbor_normalization",
+          "input_shape": [
+            2449029,
+            128
+          ],
+          "output_shape": [
+            2449029,
+            128
+          ],
+          "before": {
+            "allocated_bytes": 8471057920,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1418.638251721859,
+          "end_ms": 1463.7664705514908,
+          "stage_ms": 45.128218829631805,
+          "peak_allocated_bytes": 8490651136,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 8471057920,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": 2,
+          "operation": "concatenation",
+          "input_shapes": [
+            [
+              2449029,
+              128
+            ],
+            [
+              2449029,
+              128
+            ]
+          ],
+          "output_shape": [
+            2449029,
+            256
+          ],
+          "before": {
+            "allocated_bytes": 8471057920,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1466.1627430468798,
+          "end_ms": 1477.6365011930466,
+          "stage_ms": 11.473758146166801,
+          "peak_allocated_bytes": 10979251712,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "embedding_normalization",
+          "input_shape": [
+            2449029,
+            256
+          ],
+          "output_shape": [
+            2449029,
+            256
+          ],
+          "before": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1480.7875957340002,
+          "end_ms": 1495.0627237558365,
+          "stage_ms": 14.27512802183628,
+          "peak_allocated_bytes": 5972660736,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        },
+        {
+          "layer": null,
+          "operation": "classification",
+          "input_shape": [
+            2449029,
+            256
+          ],
+          "output_shape": [
+            2449029,
+            47
+          ],
+          "before": {
+            "allocated_bytes": 5962864128,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          },
+          "start_ms": 1497.44707159698,
+          "end_ms": 1511.0806562006474,
+          "stage_ms": 13.63358460366726,
+          "peak_allocated_bytes": 6883699200,
+          "peak_reserved_bytes": 15260975104,
+          "after": {
+            "allocated_bytes": 3915087872,
+            "reserved_bytes": 15260975104,
+            "free_bytes": 1110835200,
+            "total_bytes": 17071734784
+          }
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "self_width": 192,
+      "neighbor_width": 192,
+      "job_id": 1638881,
+      "status": "DONE",
+      "dependency": "done(1638880)",
+      "result": "profile.6.1638881.json",
+      "outcome": "cuda_oom",
+      "started": "2026-11-30T15:53:10+03:00",
+      "finished": "2026-11-30T15:54:20+03:00",
+      "result_sha256": "b1316f3c5dc7272e31fdc3c728e09500c7fd204b0e308bd88de9360cbb243d5e",
+      "setup_seconds": {
+        "cpu_dataset_load": 5.0615687649697065,
+        "cpu_adjacency_preparation": 37.289425760507584,
+        "gpu_transfer_adjacency": 0.9402390159666538,
+        "gpu_transfer_features": 0.37756681628525257
+      },
+      "layer_shapes": [
+        {
+          "self_weight": [
+            192,
+            100
+          ],
+          "neighbor_weight": [
+            192,
+            100
+          ]
+        },
+        {
+          "self_weight": [
+            192,
+            384
+          ],
+          "neighbor_weight": [
+            192,
+            384
+          ]
+        }
+      ],
+      "parameters": 206255,
+      "oom": {
+        "phase": "ordinary_warmup",
+        "shape": [
+          2449029,
+          100
+        ],
+        "before": {
+          "allocated_bytes": 3455079424,
+          "reserved_bytes": 3458203648,
+          "free_bytes": 13020561408,
+          "total_bytes": 17071734784
+        },
+        "pass_index": 1,
+        "error": "CUDA out of memory. Tried to allocate 1.75 GiB (GPU 0; 15.90 GiB total capacity; 14.20 GiB already allocated; 1.03 GiB free; 14.21 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF",
+        "memory_after_unwind": {
+          "allocated_bytes": 9098515456,
+          "reserved_bytes": 15260975104,
+          "free_bytes": 1110835200,
+          "total_bytes": 17071734784
+        }
+      }
+    },
+    {
+      "order": 7,
+      "self_width": 256,
+      "neighbor_width": 256,
+      "job_id": 1638882,
+      "status": "DONE",
+      "dependency": "done(1638881)",
+      "result": "profile.7.1638882.json",
+      "outcome": "cuda_oom",
+      "started": "2026-11-30T15:54:25+03:00",
+      "finished": "2026-11-30T15:55:30+03:00",
+      "result_sha256": "564d7db5626ed0bb0ffb4b9f22d67ae9db758be45e8575e3bbdcfb7b078d0c13",
+      "setup_seconds": {
+        "cpu_dataset_load": 4.662822917103767,
+        "cpu_adjacency_preparation": 37.63377442583442,
+        "gpu_transfer_adjacency": 0.9588590264320374,
+        "gpu_transfer_features": 0.3797685131430626
+      },
+      "layer_shapes": [
+        {
+          "self_weight": [
+            256,
+            100
+          ],
+          "neighbor_weight": [
+            256,
+            100
+          ]
+        },
+        {
+          "self_weight": [
+            256,
+            512
+          ],
+          "neighbor_weight": [
+            256,
+            512
+          ]
+        }
+      ],
+      "parameters": 340527,
+      "oom": {
+        "phase": "ordinary_warmup",
+        "shape": [
+          2449029,
+          100
+        ],
+        "before": {
+          "allocated_bytes": 3455613440,
+          "reserved_bytes": 3458203648,
+          "free_bytes": 13020561408,
+          "total_bytes": 17071734784
+        },
+        "pass_index": 1,
+        "error": "CUDA out of memory. Tried to allocate 2.34 GiB (GPU 0; 15.90 GiB total capacity; 13.03 GiB already allocated; 2.20 GiB free; 13.04 GiB reserved in total by PyTorch) If reserved memory is >> allocated memory try setting max_split_size_mb to avoid fragmentation.  See documentation for Memory Management and PYTORCH_CUDA_ALLOC_CONF",
+        "memory_after_unwind": {
+          "allocated_bytes": 5963807232,
+          "reserved_bytes": 14006878208,
+          "free_bytes": 2364932096,
+          "total_bytes": 17071734784
+        }
+      }
+    }
+  ]
+}

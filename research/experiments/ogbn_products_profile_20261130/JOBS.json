@@ -1,0 +1,158 @@
+{
+  "observed_at_utc": "2026-11-30T12:48:02Z",
+  "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+  "queue": "normal",
+  "exclusive_node": true,
+  "resource": "span[hosts=1] rusage[mem=16384]",
+  "gpu": "num=1:mode=shared:j_exclusive=yes",
+  "slots": 4,
+  "ram_limit_mib": 65536,
+  "walltime_minutes": 30,
+  "jobs": [
+    {
+      "order": 1,
+      "self_width": 64,
+      "neighbor_width": 64,
+      "job_id": 1638727,
+      "status": "DONE",
+      "dependency": null,
+      "result": "profile.1.1638727.json"
+    },
+    {
+      "order": 2,
+      "self_width": 32,
+      "neighbor_width": 32,
+      "job_id": 1638877,
+      "status": "RUN",
+      "dependency": "done(1638727)",
+      "result": "profile.2.1638877.json"
+    },
+    {
+      "order": 3,
+      "self_width": 32,
+      "neighbor_width": 96,
+      "job_id": 1638878,
+      "status": "PEND",
+      "dependency": "done(1638877)",
+      "result": "profile.3.1638878.json"
+    },
+    {
+      "order": 4,
+      "self_width": 96,
+      "neighbor_width": 32,
+      "job_id": 1638879,
+      "status": "PEND",
+      "dependency": "done(1638878)",
+      "result": "profile.4.1638879.json"
+    },
+    {
+      "order": 5,
+      "self_width": 128,
+      "neighbor_width": 128,
+      "job_id": 1638880,
+      "status": "PEND",
+      "dependency": "done(1638879)",
+      "result": "profile.5.1638880.json"
+    },
+    {
+      "order": 6,
+      "self_width": 192,
+      "neighbor_width": 192,
+      "job_id": 1638881,
+      "status": "PEND",
+      "dependency": "done(1638880)",
+      "result": "profile.6.1638881.json"
+    },
+    {
+      "order": 7,
+      "self_width": 256,
+      "neighbor_width": 256,
+      "job_id": 1638882,
+      "status": "PEND",
+      "dependency": "done(1638881)",
+      "result": "profile.7.1638882.json"
+    }
+  ],
+  "baseline": {
+    "ordinary_median_ms": 750.8465256541967,
+    "ordinary_peak_gib": 7.775111198425293,
+    "resident_gib": 3.2171592712402344,
+    "diagnostic_peak_gib": 7.775111198425293,
+    "diagnostic_peak_stages": [
+      [
+        2,
+        "sparse_aggregation"
+      ]
+    ],
+    "setup_seconds": {
+      "cpu_dataset_load": 4.770671995356679,
+      "cpu_adjacency_preparation": 38.47054170630872,
+      "gpu_transfer_adjacency": 0.9398601949214935,
+      "gpu_transfer_features": 0.461795212700963
+    },
+    "stage_medians_ms": [
+      [
+        1,
+        "self_projection_normalization",
+        37.52988815307617
+      ],
+      [
+        1,
+        "neighbor_projection",
+        8.998496055603027
+      ],
+      [
+        1,
+        "sparse_aggregation",
+        286.9723815917969
+      ],
+      [
+        1,
+        "neighbor_normalization",
+        28.481983184814453
+      ],
+      [
+        1,
+        "concatenation",
+        5.60700798034668
+      ],
+      [
+        2,
+        "self_projection_normalization",
+        36.0398063659668
+      ],
+      [
+        2,
+        "neighbor_projection",
+        7.566112041473389
+      ],
+      [
+        2,
+        "sparse_aggregation",
+        287.03167724609375
+      ],
+      [
+        2,
+        "neighbor_normalization",
+        28.480512619018555
+      ],
+      [
+        2,
+        "concatenation",
+        5.6091837882995605
+      ],
+      [
+        null,
+        "embedding_normalization",
+        9.151776313781738
+      ],
+      [
+        null,
+        "classification",
+        9.115455627441406
+      ]
+    ],
+    "profile_median_span_ms": 751.0852661132812,
+    "result_sha256": "c7dc82152ef8677a1695886ac1c9ddd254454722c0290a804c58c001ac134b23"
+  }
+}

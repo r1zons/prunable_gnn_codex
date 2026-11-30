@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+export LC_ALL=C LANG=C
+cd "${PRODUCTS_RUN:?}"
+sha256sum --quiet -c source.sha256
+source "$HOME/gnn-p100-20261110/activate-p100.sh"
+export PYTHONPATH="$PWD/src:$PWD/deps" OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MKL_NUM_THREADS=4
+case "${PRODUCTS_STAGE:?}" in
+  sample) data="$PWD/sample"; set -- --sample ;;
+  full) data="$PWD/full"; set -- ;;
+  *) exit 2 ;;
+esac
+exec python -u scripts/run_products_inference.py --root "$data" --device cuda "$@" --output "$PRODUCTS_STAGE.$LSB_JOBID.json"

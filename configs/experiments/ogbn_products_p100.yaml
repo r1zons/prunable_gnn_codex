@@ -1,0 +1,8 @@
+seed: 101
+model:
+  name: graphsage_zhou
+  hidden_channels: 64  # per branch, 128 after concatenation
+  num_layers: 2
+  dropout: 0.0
+warmup: 2
+repeats: 5

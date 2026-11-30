@@ -1,5 +1,9 @@
 # Experiment campaign registry
 
+**OGBN-PRODUCTS-PROFILE-20261130** — результаты всех семи заданий на C4 собраны и проверены. Пять полных профилей, два CUDA OOM на обычном прогреве. При суммарной ширине 128 вариант 96+32 быстрее 32+96 в 2,36 раза. [Итоговый отчёт](ogbn_products_profile_20261130/RESULTS.md) · [Снимок отправки](ogbn_products_profile_20261130/REPORT.md).
+
+**OGBN-PRODUCTS-P100-20261130** — полный инференс GraphSAGE Zhou на одной P100, LSF 1638606 DONE. [Отчёт](ogbn_products_p100_20261130/REPORT.md).
+
 **FLICKR-ZHOU-FINETUNE-20261123** — LSF 1625990 DONE. Три маски Flickr 4× дообучены по одному протоколу. Разрыв test Micro-F1 сократился с 14,65 до 0,73 п.п. [Отчёт и результаты](flickr_zhou_finetune_20261123/REPORT.md).
 
 **FLICKR-ZHOU-PRUNING-20261123** — 21/21 условий DONE. Семь методов V5 при ширинах 2×, 4× и 8×. Static Random лидировал по validation Micro-F1 при всех бюджетах. Lookahead и Greedy дали одинаковые итоговые checkpoint при 2× и 4×. [Отчёт и результаты](flickr_zhou_pruning_20261123/REPORT.md).
