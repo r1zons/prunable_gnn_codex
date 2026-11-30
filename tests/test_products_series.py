@@ -1,6 +1,7 @@
 """Independently verify physical Zhou masks and train-to-results integration."""
 
 from pathlib import Path
+import copy
 
 import pytest
 import torch
@@ -89,3 +90,26 @@ def test_end_to_end(fixture,tmp_path,monkeypatch):
     ft = runner["finetune_path"](cfg,rows,graph,batches,masks,tmp_path/"finetune",False)
     assert len(ft)==7 and len({row["schedule_sha256"] for row in ft})==1
     assert all([r["update"] for r in row["history"]]==[0,1,2] for row in ft)
+
+
+def test_optimizer_and_dropout_resume(fixture,tmp_path):
+    model,x,adj,y,splits = fixture
+    device = torch.device("cpu")
+    graph = Graph(x,adj,y,splits,device)
+    batches = Batches(adj,splits["train"],5,[2,2],101)
+    settings = dict(updates=3,evaluate=[0,1,2,3],learning_rates=[[1,.01],[3,.005]])
+    cfg = dict(weight_decay=0.,gradient_clip=5.)
+    uninterrupted = copy.deepcopy(model)
+
+    def interrupt(step):
+        if step==2:
+            raise InterruptedError()
+        return batches.at(step)
+
+    with pytest.raises(InterruptedError):
+        train(copy.deepcopy(model),graph,interrupt,settings,cfg,tmp_path/"resumed",101)
+    train(model,graph,batches.at,settings,cfg,tmp_path/"resumed",101)
+    train(uninterrupted,graph,batches.at,settings,cfg,tmp_path/"uninterrupted",101)
+    assert model.state_dict().keys()==uninterrupted.state_dict().keys()
+    for name, actual in model.state_dict().items():
+        torch.testing.assert_close(actual,uninterrupted.state_dict()[name],rtol=0,atol=0)

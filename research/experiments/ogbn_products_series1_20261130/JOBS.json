@@ -1,0 +1,54 @@
+{
+  "jobs": [
+    {
+      "stage": "dense",
+      "id": "1639163",
+      "status": "DONE",
+      "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+      "visible_gpu": "0",
+      "runtime_seconds": 358,
+      "started_msk": "2026-11-30T20:28:09",
+      "finished_msk": "2026-11-30T20:34:03",
+      "archive_sha256": "fa18a6ea11c019fb6c057411cd6bef3f93082229fc0e680c5b2680256570a782",
+      "verified_files": 17
+    },
+    {
+      "stage": "masks",
+      "id": "1639188",
+      "status": "DONE",
+      "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+      "visible_gpu": "0",
+      "runtime_seconds": 370,
+      "started_msk": "2026-11-30T20:34:29",
+      "finished_msk": "2026-11-30T20:40:37",
+      "archive_sha256": "7c6d6115418664e04baa87b3b9c00fdaaac80004a528b6256fbd959f64fccac0",
+      "verified_files": 118
+    },
+    {
+      "stage": "finetune",
+      "id": "1639190",
+      "status": "DONE",
+      "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+      "visible_gpu": "0",
+      "runtime_seconds": 551,
+      "started_msk": "2026-11-30T20:41:03",
+      "finished_msk": "2026-11-30T20:50:10",
+      "archive_sha256": "a9693e23544c6785a5a32762f5d0b97feb26906b3cf1226433f56adaa07f9d18",
+      "verified_files": 216
+    },
+    {
+      "stage": "test",
+      "id": "1639196",
+      "status": "DONE",
+      "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+      "visible_gpu": "0",
+      "runtime_seconds": 134,
+      "started_msk": "2026-11-30T20:50:36",
+      "finished_msk": "2026-11-30T20:52:47",
+      "archive_sha256": "d7915c57b2e56db67f85d936db435471d68470bafd0c217a575a15a797b2707f",
+      "verified_files": 12
+    }
+  ],
+  "source_commit": "5b90ee83d438ce54e0324f6a51ad4a9a08022666",
+  "frozen_test_selection_sha256": "6fb21dbb473464eb2a311ff0c4ddd19e239d6c7deca0ab0dd00e94eb4345ee09"
+}

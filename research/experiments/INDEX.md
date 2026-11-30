@@ -1,5 +1,7 @@
 # Experiment campaign registry
 
+**OGBN-PRODUCTS-SERIES1-20261130** — четыре задания DONE на C4. Trained Dense 128+128 дал 92,04% validation и 78,84% test accuracy. Сверены 14 конфигураций Stage A, 50 уникальных масок и 42 траектории дообучения. [Отчёт, рисунки и таблица](ogbn_products_series1_20261130/REPORT.md).
+
 **OGBN-PRODUCTS-PROFILE-20261130** — результаты всех семи заданий на C4 собраны и проверены. Пять полных профилей, два CUDA OOM на обычном прогреве. При суммарной ширине 128 вариант 96+32 быстрее 32+96 в 2,36 раза. [Итоговый отчёт](ogbn_products_profile_20261130/RESULTS.md) · [Снимок отправки](ogbn_products_profile_20261130/REPORT.md).
 
 **OGBN-PRODUCTS-P100-20261130** — полный инференс GraphSAGE Zhou на одной P100, LSF 1638606 DONE. [Отчёт](ogbn_products_p100_20261130/REPORT.md).
