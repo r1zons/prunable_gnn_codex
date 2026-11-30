@@ -1,0 +1,11 @@
+warmup: 2
+repeats: 5
+paired_repeats: 10
+close_fraction: 0.03
+logits_atol: 0.00005
+logits_rtol: 0.0001
+comparison_chunk: 32768
+rank_pairs: [[32, 32], [32, 64], [64, 32], [64, 64]]
+reference_checkpoint_sha256: 4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a
+reference_validation_correct: 36193
+reference_validation_count: 39323
