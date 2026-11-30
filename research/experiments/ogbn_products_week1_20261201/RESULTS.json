@@ -1,0 +1,385 @@
+{
+  "status": "PASS",
+  "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+  "job": "1639483",
+  "device": "Tesla P100-SXM2-16GB",
+  "gpu_visible": "0",
+  "torch": "1.13.1+polus.cu102.power8",
+  "cuda": "10.2",
+  "pyg": "2.4.0",
+  "ogb": "1.3.6",
+  "gpu_inventory": [
+    "0, Tesla P100-SXM2-16GB, GPU-5f859168-5304-6032-bf11-71b7536c0d4d, 440.33.01",
+    "1, Tesla P100-SXM2-16GB, GPU-5bd380ed-5ef1-c013-96a0-bf31354c20e1, 440.33.01"
+  ],
+  "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+  "tensor_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76",
+  "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+  "split_counts": {
+    "train": 196615,
+    "valid": 39323,
+    "test": 2213091
+  },
+  "source_manifest_sha256": "4187e60be1ac0e679d71470f25fce74a6be45e50c1a0b12293ea7e21f9dd50bb",
+  "nodes": 2449029,
+  "adjacency_nnz": 123718152,
+  "config": {
+    "warmup": 2,
+    "repeats": 5,
+    "paired_repeats": 10,
+    "close_fraction": 0.03,
+    "logits_atol": 5e-05,
+    "logits_rtol": 0.0001,
+    "comparison_chunk": 32768,
+    "rank_pairs": [
+      [
+        32,
+        32
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        64,
+        32
+      ],
+      [
+        64,
+        64
+      ]
+    ],
+    "reference_checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+    "reference_validation_correct": 36193,
+    "reference_validation_count": 39323
+  },
+  "setup_seconds": 48.3979128729552,
+  "svd_seconds": 0.15880904346704483,
+  "factor_preparation_seconds": 0.0016380194574594498,
+  "fastest_exact": "HWA/HWA",
+  "fastest_exact_seconds": 1.4806826021522284,
+  "exact_alternation": null,
+  "svd_alternation": null,
+  "rows": [
+    {
+      "id": "HWA/HWA",
+      "kind": "exact",
+      "orders": [
+        "HWA",
+        "HWA"
+      ],
+      "edge_widths": [
+        128,
+        128
+      ],
+      "validation": {
+        "correct": 36193,
+        "count": 39323,
+        "accuracy": 0.920402817689393
+      },
+      "equivalence": {
+        "verified": true,
+        "max_abs": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "out_of_tolerance": 0,
+        "all_disagreements": 0,
+        "validation_disagreements": 0
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          1.4815745241940022,
+          1.480670614168048,
+          1.4807961136102676,
+          1.4806826021522284,
+          1.4803917724639177
+        ],
+        "median_seconds": 1.4806826021522284,
+        "stdev_seconds": 0.00044564604758570134,
+        "peak_allocated_bytes": 12759836160
+      },
+      "accuracy_loss_pp": 0.0,
+      "speedup_vs_fastest_exact": 1.0
+    },
+    {
+      "id": "HWA/AHW",
+      "kind": "exact",
+      "orders": [
+        "HWA",
+        "AHW"
+      ],
+      "edge_widths": [
+        128,
+        256
+      ],
+      "equivalence": {
+        "max_abs": 3.814697265625e-06,
+        "max_tolerance_ratio": 0.016260901466012,
+        "out_of_tolerance": 0,
+        "all_disagreements": 1,
+        "validation_disagreements": 0,
+        "maximum_disagreement_margin": 0.0,
+        "disagreements_beyond_error_bound": 0,
+        "examples": [
+          {
+            "vertex": 662923,
+            "logit_gap": 0.0,
+            "fp32_error_bound": 9.5367431640625e-07
+          }
+        ],
+        "verified": true
+      },
+      "validation": {
+        "correct": 36193,
+        "count": 39323,
+        "accuracy": 0.920402817689393
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          2.2074281703680754,
+          2.210766701027751,
+          2.210762031376362,
+          2.210519377142191,
+          2.209574082866311
+        ],
+        "median_seconds": 2.210519377142191,
+        "stdev_seconds": 0.0014189455408066597,
+        "peak_allocated_bytes": 15268029952
+      },
+      "accuracy_loss_pp": 0.0,
+      "speedup_vs_fastest_exact": 0.669834708287646
+    },
+    {
+      "id": "AHW/HWA",
+      "kind": "exact",
+      "orders": [
+        "AHW",
+        "HWA"
+      ],
+      "edge_widths": [
+        100,
+        128
+      ],
+      "equivalence": {
+        "max_abs": 6.67572021484375e-06,
+        "max_tolerance_ratio": 0.09573090076446533,
+        "out_of_tolerance": 0,
+        "all_disagreements": 1,
+        "validation_disagreements": 0,
+        "maximum_disagreement_margin": 0.0,
+        "disagreements_beyond_error_bound": 0,
+        "examples": [
+          {
+            "vertex": 662923,
+            "logit_gap": 0.0,
+            "fp32_error_bound": 9.5367431640625e-07
+          }
+        ],
+        "verified": true
+      },
+      "validation": {
+        "correct": 36193,
+        "count": 39323,
+        "accuracy": 0.920402817689393
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          3.662411581724882,
+          3.6626832392066717,
+          3.6623456217348576,
+          3.6620032489299774,
+          3.6617355719208717
+        ],
+        "median_seconds": 3.6623456217348576,
+        "stdev_seconds": 0.00036995607487423627,
+        "peak_allocated_bytes": 12759836160
+      },
+      "accuracy_loss_pp": 0.0,
+      "speedup_vs_fastest_exact": 0.4042989807856603
+    },
+    {
+      "id": "AHW/AHW",
+      "kind": "exact",
+      "orders": [
+        "AHW",
+        "AHW"
+      ],
+      "edge_widths": [
+        100,
+        256
+      ],
+      "equivalence": {
+        "max_abs": 6.67572021484375e-06,
+        "max_tolerance_ratio": 0.09573090076446533,
+        "out_of_tolerance": 0,
+        "all_disagreements": 1,
+        "validation_disagreements": 0,
+        "maximum_disagreement_margin": 0.0,
+        "disagreements_beyond_error_bound": 0,
+        "examples": [
+          {
+            "vertex": 662923,
+            "logit_gap": 0.0,
+            "fp32_error_bound": 9.5367431640625e-07
+          }
+        ],
+        "verified": true
+      },
+      "validation": {
+        "correct": 36193,
+        "count": 39323,
+        "accuracy": 0.920402817689393
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          4.3903986513614655,
+          4.387567952275276,
+          4.39245443046093,
+          4.3904010728001595,
+          4.388440120965242
+        ],
+        "median_seconds": 4.3903986513614655,
+        "stdev_seconds": 0.001909399668729153,
+        "peak_allocated_bytes": 15268029952
+      },
+      "accuracy_loss_pp": 0.0,
+      "speedup_vs_fastest_exact": 0.337254705035286
+    },
+    {
+      "id": "svd-32-32",
+      "kind": "svd",
+      "ranks": [
+        32,
+        32
+      ],
+      "edge_widths": [
+        32,
+        32
+      ],
+      "validation": {
+        "correct": 35525,
+        "count": 39323,
+        "accuracy": 0.9034153040205478
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          0.5737551208585501,
+          0.5738902036100626,
+          0.5740211699157953,
+          0.5740619208663702,
+          0.5740661397576332
+        ],
+        "median_seconds": 0.5740211699157953,
+        "stdev_seconds": 0.00013438409393727515,
+        "peak_allocated_bytes": 11001093120
+      },
+      "accuracy_loss_pp": 1.698751366884521,
+      "speedup_vs_fastest_exact": 2.5794912796847433
+    },
+    {
+      "id": "svd-32-64",
+      "kind": "svd",
+      "ranks": [
+        32,
+        64
+      ],
+      "edge_widths": [
+        32,
+        64
+      ],
+      "validation": {
+        "correct": 35511,
+        "count": 39323,
+        "accuracy": 0.9030592782849731
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          0.7301894947886467,
+          0.7301042452454567,
+          0.7301237415522337,
+          0.7304891105741262,
+          0.7303715795278549
+        ],
+        "median_seconds": 0.7301894947886467,
+        "stdev_seconds": 0.00016781183223562487,
+        "peak_allocated_bytes": 11000948736
+      },
+      "accuracy_loss_pp": 1.7343539404419905,
+      "speedup_vs_fastest_exact": 2.0278059499894776
+    },
+    {
+      "id": "svd-64-32",
+      "kind": "svd",
+      "ranks": [
+        64,
+        32
+      ],
+      "edge_widths": [
+        64,
+        32
+      ],
+      "validation": {
+        "correct": 36093,
+        "count": 39323,
+        "accuracy": 0.9178597767210029
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          0.7286651637405157,
+          0.7289147842675447,
+          0.7289677504450083,
+          0.728929789736867,
+          0.7290976643562317
+        ],
+        "median_seconds": 0.728929789736867,
+        "stdev_seconds": 0.00015715105093685357,
+        "peak_allocated_bytes": 11001122304
+      },
+      "accuracy_loss_pp": 0.2543040968390087,
+      "speedup_vs_fastest_exact": 2.031310316850589
+    },
+    {
+      "id": "svd-64-64",
+      "kind": "svd",
+      "ranks": [
+        64,
+        64
+      ],
+      "edge_widths": [
+        64,
+        64
+      ],
+      "validation": {
+        "correct": 36108,
+        "count": 39323,
+        "accuracy": 0.9182412328662615
+      },
+      "status": "ok",
+      "timing": {
+        "seconds": [
+          0.8847002014517784,
+          0.8844467084854841,
+          0.8843577038496733,
+          0.8842579238116741,
+          0.8844887968152761
+        ],
+        "median_seconds": 0.8844467084854841,
+        "stdev_seconds": 0.00016547528423472682,
+        "peak_allocated_bytes": 11001171456
+      },
+      "accuracy_loss_pp": 0.2161584823131557,
+      "speedup_vs_fastest_exact": 1.6741343349988056
+    }
+  ],
+  "lsf_run_seconds": 206,
+  "lsf_turnaround_seconds": 3099,
+  "source_commit": "4bb2e9e6708e4949fccac957b199845a62fb1ccf",
+  "raw_archive_sha256": "719d8ffc1ab384414ddb9ed59e23c8f26b43003883cd94bba9da486ed0ffe7f0",
+  "verified_raw_files": 11
+}

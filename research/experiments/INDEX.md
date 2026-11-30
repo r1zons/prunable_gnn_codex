@@ -1,5 +1,7 @@
 # Experiment campaign registry
 
+**OGBN-PRODUCTS-WEEK1-20261201** — LSF 1639483 DONE. Все восемь путей обученной GraphSAGE измерены на одной P100. Исходный порядок лучший среди точных. SVD 64/32 даёт 2,03× ускорения при потере 0,25 п.п. validation accuracy. [Отчёт и измерения](ogbn_products_week1_20261201/REPORT.md).
+
 **OGBN-PRODUCTS-SERIES1-20261130** — четыре задания DONE на C4. Trained Dense 128+128 дал 92,04% validation и 78,84% test accuracy. Сверены 14 конфигураций Stage A, 50 уникальных масок и 42 траектории дообучения. [Отчёт, рисунки и таблица](ogbn_products_series1_20261130/REPORT.md).
 
 **OGBN-PRODUCTS-PROFILE-20261130** — результаты всех семи заданий на C4 собраны и проверены. Пять полных профилей, два CUDA OOM на обычном прогреве. При суммарной ширине 128 вариант 96+32 быстрее 32+96 в 2,36 раза. [Итоговый отчёт](ogbn_products_profile_20261130/RESULTS.md) · [Снимок отправки](ogbn_products_profile_20261130/REPORT.md).
