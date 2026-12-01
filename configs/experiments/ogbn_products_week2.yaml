@@ -1,0 +1,17 @@
+warmup: 2
+repeats: 5
+paired_repeats: 10
+close_fraction: 0.03
+calibration_chunk: 16384
+calibration_error_relative_tolerance: 1.0e-10
+checkpoint_sha256: 4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a
+tensor_sha256: a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76
+split_sha256: 45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40
+validation_count: 39323
+test_count: 2213091
+calibration_count: 196615
+validation_controls:
+  dense: 36193
+  svd-64-32: 36093
+  svd-32-32: 35525
+locked_test: [dense, svd-64-32]
