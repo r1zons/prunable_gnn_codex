@@ -75,3 +75,30 @@ def test_sampler_determinism_and_exact_single_neighbor_rows(fixture):
     with torch.inference_mode():
         actual = GCNPath(model).eval()(data.x[nodes], local_adj)[local_roots]
         torch.testing.assert_close(actual, model(data)[roots], rtol=1e-5, atol=1e-6)
+
+
+@pytest.mark.parametrize("compressed_layer", [0, 1])
+def test_one_compressed_layer_preserves_exact_other_layer(fixture, compressed_layer):
+    model, data, csr = fixture
+    adj = to_torch_coo(csr)
+    first, second = [conv.lin.weight.detach().T for conv in model.convs]
+    train_ids = torch.tensor([0, 1, 2, 4, 5, 6, 8, 11, 12, 14])
+    dense = adj.to_dense()
+    with torch.inference_mode():
+        first_signal = dense @ (data.x @ first)
+        _, _, basis = calibration_basis(first_signal, train_ids, 3, 4)
+        spectrum = torch.linalg.svd(second.double(), full_matrices=False)
+        second_svd, = factors_for([spectrum], (2,), data.x.device, data.x.dtype)
+        if compressed_layer == 0:
+            factors = (activation_factors(first, basis), None)
+            first_signal = (first_signal.double() @ basis @ basis.T).float()
+        else:
+            factors = (None, second_svd)
+        hidden = (first_signal + model.convs[0].bias).relu()
+        if compressed_layer == 1:
+            left, right = second_svd
+            expected = (dense @ (hidden @ left)) @ right + model.convs[1].bias
+        else:
+            expected = dense @ (hidden @ second) + model.convs[1].bias
+        actual = GCNPath(model, factors=factors).eval()(data.x, adj)
+    torch.testing.assert_close(actual, expected, rtol=1e-5, atol=1e-6)
