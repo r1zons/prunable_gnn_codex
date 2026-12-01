@@ -1,0 +1,16 @@
+{
+  "job": "1639577",
+  "checkpoint_sha256": "5563711c891229dadc01619f5f2b25ca84dc676079f0bcbccdc7f034175dc138",
+  "archive_sha256": "8e0b0b7c67f93c211b9741752085eb3e1f3cb0eac39e0ce4e8be4b995c7da8da",
+  "source_commit": "cb1d00e0e8aa5eee56cd02ee9ecafa8d2bf02eb2",
+  "strict_reload": true,
+  "second_layer_exact_equal": true,
+  "minimum_correct": 35633,
+  "candidate_passed": false,
+  "net_recovered": 17,
+  "switches": {
+    "wrong_to_correct": 272,
+    "correct_to_wrong": 255
+  },
+  "median_paired_latency_difference_ms": -0.018036924302577972
+}

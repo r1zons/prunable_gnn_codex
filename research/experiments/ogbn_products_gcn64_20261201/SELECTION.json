@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "correct": 35515,
+  "minimum_correct": 35633,
+  "test_models": [],
+  "diagnostics": [
+    "activation-64-exact",
+    "exact-svd-32"
+  ],
+  "checkpoint_sha256": "5563711c891229dadc01619f5f2b25ca84dc676079f0bcbccdc7f034175dc138",
+  "tensor_sha256": "146e6c5739cdc6187a58b99dce00e9fbf2f64e6a119cf9afdd466e01930f1856",
+  "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+  "orders": [
+    "HWA",
+    "HWA"
+  ],
+  "ranks": [
+    64,
+    32
+  ],
+  "calibrated_factor_hashes": [
+    "4e391ffc56e2a06b1f55418f291dc5632177340bc73aa5c321a55e0d949ba636",
+    "ec1def75b9aeb92fb56d60dff1ec9bed14f81a11679c2d976e992d56fa262c49"
+  ],
+  "net_recovered": 17
+}

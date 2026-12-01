@@ -1,5 +1,7 @@
 # Experiment campaign registry
 
+**OGBN-PRODUCTS-GCN64-20261201** — LSF 1639577 DONE. Калибровка 64/32 вернула 17 из 135 нужных ответов. Обе однослойные диагностики прошли допуск 0,5 п.п., самая быстрая дала 1,472×. [Отчёт и измерения](ogbn_products_gcn64_20261201/REPORT.md).
+
 **OGBN-PRODUCTS-WEEK3-20261201** — LSF 1639495 DONE. Стандартный GCN 100→128→47 на P100. SVD 64/32 ускорилась в 1,995× при потере 0,842 п.п. validation accuracy. Ни один вариант не уложился в допуск 0,5 п.п. [Отчёт и измерения](ogbn_products_week3_20261201/REPORT.md).
 
 **OGBN-PRODUCTS-WEEK2-20261201** — LSF 1639494 DONE. SVD 64/32 на официальном test уступила dense на 0,3221 п.п. Калибровка первого слоя 32/32 прибавила 0,2009 п.п. validation accuracy при той же задержке, macro-F1 снизился. [Отчёт и измерения](ogbn_products_week2_20261201/REPORT.md).
