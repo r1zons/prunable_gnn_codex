@@ -84,12 +84,7 @@ class ZhouGraphSAGE(BaseNodeClassifier):
         features, adj = (data.x, data.adj) if adj is None else (data, adj)
         for layer in self.layers:
             features = layer(features, adj)
-        if not self.training and not torch.is_grad_enabled():
-            features = F.normalize(features, p=2, dim=1, out=features)
-        else:
-            features = F.normalize(features, p=2, dim=1)
-        features = F.dropout(features, p=self.dropout, training=self.training)
-        return self.classifier(features) + self.classifier_bias
+        return _classify(self, features)
 
     @property
     def branch_widths(self):
@@ -109,3 +104,39 @@ class ZhouGraphSAGE(BaseNodeClassifier):
         if self.branch_widths != ((self.hidden_channels,) * 2,) * 2:
             config["branch_widths"] = [list(pair) for pair in self.branch_widths]
         return config
+
+
+def _classify(model, features):
+    if not model.training and not torch.is_grad_enabled():
+        features = F.normalize(features, p=2, dim=1, out=features)
+    else:
+        features = F.normalize(features, p=2, dim=1)
+    features = F.dropout(features, p=model.dropout, training=model.training)
+    return model.classifier(features) + model.classifier_bias
+
+
+class ZhouOneHop(BaseNodeClassifier):
+    """One Zhou layer followed by the same normalized embedding classifier."""
+
+    def __init__(self, in_channels, hidden_channels, out_channels, dropout=.3):
+        super().__init__(dropout)
+        if hidden_channels <= 0:
+            raise ValueError("Both branches require a positive width")
+        self.in_channels = in_channels
+        self.hidden_channels = hidden_channels
+        self.out_channels = out_channels
+        self.layer = ZhouLayer(in_channels, (hidden_channels, hidden_channels), dropout)
+        self.classifier = nn.Linear(2 * hidden_channels, out_channels, bias=False)
+        nn.init.xavier_uniform_(self.classifier.weight)
+        self.classifier_bias = nn.Parameter(torch.zeros(out_channels))
+
+    def forward(self, data, adj=None):
+        """Use exactly one normalized neighbor aggregation before classification."""
+        features, adj = (data.x, data.adj) if adj is None else (data, adj)
+        return _classify(self, self.layer(features, adj))
+
+    def export_architecture_config(self):
+        """Describe the student for strict checkpoint reconstruction."""
+        return dict(name="graphsage_zhou_onehop", in_channels=self.in_channels,
+                    hidden_channels=self.hidden_channels, out_channels=self.out_channels,
+                    dropout=self.dropout)

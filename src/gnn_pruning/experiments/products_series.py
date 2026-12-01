@@ -80,7 +80,7 @@ def reload_model(path, device):
 
 
 class Batches:
-    """Deterministic train-root batches with disjoint layer-2 and context row sampling."""
+    """Deterministic train-root sampling with an optional second hop."""
 
     def __init__(self, adjacency, train_ids, roots, fanouts, seed):
         ij = adjacency.indices().numpy()
@@ -102,12 +102,13 @@ class Batches:
             return np.repeat(active, fanout), source, np.full(len(source), 1./fanout, dtype=np.float32)
 
         dst, src, values = sample(roots, self.fanouts[0])
-        context = np.setdiff1d(src, roots)
-        other_dst, other_src, other_val = sample(context, self.fanouts[1])
-        dst, src = np.r_[dst,other_dst], np.r_[src,other_src]
+        if len(self.fanouts) > 1:
+            context = np.setdiff1d(src, roots)
+            other_dst, other_src, other_val = sample(context, self.fanouts[1])
+            dst, src, values = np.r_[dst, other_dst], np.r_[src, other_src], np.r_[values, other_val]
         nodes = np.unique(np.r_[roots,src])
         return (nodes, np.stack((np.searchsorted(nodes,dst),np.searchsorted(nodes,src))),
-                np.r_[values,other_val], np.searchsorted(nodes,roots))
+                values, np.searchsorted(nodes,roots))
 
 
 class Graph:
@@ -169,7 +170,7 @@ def schedule_hash(batches):
     return digest([tensors_hash({str(i):torch.from_numpy(a) for i,a in enumerate(batch)}) for batch in batches])
 
 
-def train(model, graph, schedule, run_cfg, settings, out, seed):
+def train(model, graph, schedule, run_cfg, settings, out, seed, objective=None):
     """Train with fixed evaluation updates and save a resumable state at each one."""
     out.mkdir(parents=True, exist_ok=True)
     previous_history = out/"history.json"
@@ -221,7 +222,10 @@ def train(model, graph, schedule, run_cfg, settings, out, seed):
         adj = torch.sparse_coo_tensor(ij,values,(len(nodes),len(nodes)),device=device).coalesce()
         model.train()
         optim.zero_grad(set_to_none=True)
-        loss = F.cross_entropy(model(graph.x[nodes],adj)[roots],graph.y[nodes[roots]])
+        root_ids = nodes[roots]
+        logits = model(graph.x[nodes], adj)[roots]
+        labels = graph.y[root_ids]
+        loss = F.cross_entropy(logits, labels) if objective is None else objective(logits, labels, root_ids)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(),settings["gradient_clip"],error_if_nonfinite=True)
         optim.step()

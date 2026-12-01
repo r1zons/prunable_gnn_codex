@@ -32,13 +32,13 @@ def timing_summary(seconds, peak_bytes):
                 stdev_seconds=statistics.stdev(seconds), peak_allocated_bytes=peak_bytes)
 
 
-def paired_timing(graph, models, cfg):
+def paired_timing(graph, models, cfg, names=PAIR):
     """Alternate the first position and measure each variant's allocated GPU peak."""
-    seconds = {name: [] for name in PAIR}
-    peaks = {name: 0 for name in PAIR}
+    seconds = {name: [] for name in names}
+    peaks = {name: 0 for name in names}
     pairs = []
     for i in range(-cfg["warmup"], cfg["paired_repeats"]):
-        order = PAIR if i % 2 == 0 else PAIR[::-1]
+        order = names if i % 2 == 0 else names[::-1]
         pair = dict(order=list(order), seconds={})
         for name in order:
             graph.sync()
@@ -53,7 +53,7 @@ def paired_timing(graph, models, cfg):
                 pair["seconds"][name] = elapsed
         if i >= 0:
             pairs.append(pair)
-    return {name: timing_summary(seconds[name], peaks[name]) for name in PAIR}, pairs
+    return {name: timing_summary(seconds[name], peaks[name]) for name in names}, pairs
 
 
 def score(graph, model, ids, truth):

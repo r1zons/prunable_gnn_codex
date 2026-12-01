@@ -6,7 +6,7 @@ from typing import Any, Callable, Dict
 
 from .gcn import GCNNodeClassifier
 from .graphsage import GraphSAGENodeClassifier
-from .graphsage_zhou import ZhouGraphSAGE
+from .graphsage_zhou import ZhouGraphSAGE, ZhouOneHop
 
 ModelBuilder = Callable[..., Any]
 
@@ -14,6 +14,7 @@ MODEL_REGISTRY: Dict[str, ModelBuilder] = {
     "gcn": GCNNodeClassifier,
     "graphsage": GraphSAGENodeClassifier,
     "graphsage_zhou": ZhouGraphSAGE,
+    "graphsage_zhou_onehop": ZhouOneHop,
     # Extension points for future work:
     # "gat": GATNodeClassifier,
     # "gin": GINNodeClassifier,

@@ -1,0 +1,27 @@
+seeds: [101, 202, 303]
+student_width: 128
+dropout: 0.3
+batch_roots: 1024
+fanouts: [15]
+weight_decay: 0.0
+gradient_clip: 5.0
+alpha: 0.5
+temperature: 2.0
+dense:
+  updates: 1600
+  evaluate: [0, 100, 200, 400, 600, 800, 1000, 1200, 1400, 1600]
+  learning_rates: [[1, 0.008], [801, 0.003], [1201, 0.001]]
+late_gain_flag_pp: 0.5
+warmup: 2
+repeats: 5
+paired_repeats: 10
+close_fraction: 0.03
+teacher_checkpoint_sha256: 4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a
+teacher_tensor_sha256: a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76
+graph_cache_sha256: 15e70f656f1751fd914066ab07ec604317d48b54e4fdfbb9e44b4059c314f3b9
+split_sha256: 45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40
+train_ids_sha256: ee73ba55714b9d1b3831b0635d76f2a9f177a5f1b5c228971adabc053f261496
+validation_count: 39323
+dense_correct: 36193
+svd_correct: 36093
+minimum_correct: 35997
