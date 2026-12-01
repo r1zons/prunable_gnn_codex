@@ -1,0 +1,23 @@
+{
+  "job": "1639495",
+  "checkpoint_sha256": "5563711c891229dadc01619f5f2b25ca84dc676079f0bcbccdc7f034175dc138",
+  "archive_sha256": "e13887afd7c052570e1001853bb967c2f59b658d648aa703047081a2212d05de",
+  "source_commit": "6b8616c7f4b268e905f02bfc54db45c52e256933",
+  "strict_reload": true,
+  "parameters": 18991,
+  "training_history_sha256": "28990c6f01584e56b6b5390b98876abf57667d6d0d981b36d3a14ab1ad911fa7",
+  "checked_validation_counts": {
+    "dense": 35829,
+    "svd-64-32": 35498,
+    "svd-32-32": 33670,
+    "svd-32-16": 31159,
+    "svd-16-32": 27093,
+    "activation-32-32": 34463
+  },
+  "verified_candidate": null,
+  "calibration_switches": {
+    "wrong_to_correct": 1700,
+    "correct_to_wrong": 907
+  },
+  "median_paired_latency_difference_ms": 0.018067657947540283
+}
