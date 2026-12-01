@@ -1,0 +1,29 @@
+{
+  "job": "1639595",
+  "archive_sha256": "737160fff64695048704f7ec8c7d3bd51ac9b53c37c2702c776ea9d3f18683c5",
+  "source_commit": "e5e6ebdd82aaf9963bc88bbd646caf1467dda01e",
+  "strict_reloads": 6,
+  "verified_pairs": 3,
+  "verified_full_batch_schedule_match": true,
+  "verified_macro_f1_from_confusion": true,
+  "teacher_targets_sha256": "1d41cf191018581b700a4cfc8fb89270d7d7dee49cf87cf58dd2338a040ca6b1",
+  "contrasts": {
+    "101": {
+      "corrected": 231,
+      "newly_wrong": 507,
+      "delta_accuracy_pp": -0.7018793072756402
+    },
+    "202": {
+      "corrected": 247,
+      "newly_wrong": 550,
+      "delta_accuracy_pp": -0.7705414134221702
+    },
+    "303": {
+      "corrected": 302,
+      "newly_wrong": 493,
+      "delta_accuracy_pp": -0.48572082496249014
+    }
+  },
+  "selected_for_test": null,
+  "test_checkpoint_count": 0
+}
