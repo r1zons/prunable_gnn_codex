@@ -1,0 +1,25 @@
+seed: 101
+hidden_width: 128
+dropout: 0.3
+batch_roots: 1024
+fanouts: [15, 8]
+weight_decay: 0.0
+gradient_clip: 5.0
+dense:
+  updates: 3200
+  evaluate: [0, 100, 200, 400, 800, 1200, 1600, 2000, 2400, 2800, 3200]
+  learning_rates: [[1, 0.008], [1601, 0.003], [2401, 0.001]]
+  minimum_validation_accuracy: 0.50
+  max_late_gain_pp: 0.5
+warmup: 2
+repeats: 5
+paired_repeats: 10
+close_fraction: 0.03
+logits_atol: 0.00005
+logits_rtol: 0.0001
+comparison_chunk: 32768
+calibration_chunk: 16384
+calibration_error_relative_tolerance: 1.0e-10
+validation_tolerance_pp: 0.5
+rank_pairs: [[64, 32], [32, 32], [32, 16], [16, 32]]
+split_sha256: 45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40
