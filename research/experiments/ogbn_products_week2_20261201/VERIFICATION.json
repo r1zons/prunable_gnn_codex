@@ -1,0 +1,29 @@
+{
+  "job": "1639494",
+  "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+  "archive_sha256": "df501d52be18d94ef28bcff224954c11b02bb24bbc1c525c9adb58fe67b29cd8",
+  "source_commit": "25e5b6e7234c82962fe06d80992d6bf8836b7dd6",
+  "mask_counts_verified": true,
+  "eigenspace_and_factor_orientation_verified": true,
+  "validation_switches": {
+    "wrong_to_correct": 635,
+    "correct_to_wrong": 556
+  },
+  "locked_test_switches": {
+    "wrong_to_correct": 16929,
+    "correct_to_wrong": 24057
+  },
+  "paired_latency_difference_ms": [
+    -0.09340047836303711,
+    0.12100115418434143,
+    -0.1233518123626709,
+    0.0653490424156189,
+    -0.031117349863052368,
+    -0.10900013148784637,
+    -0.12610293924808502,
+    -0.07440149784088135,
+    -0.4451889544725418,
+    0.03455206751823425
+  ],
+  "median_paired_latency_difference_ms": -0.08390098810195923
+}

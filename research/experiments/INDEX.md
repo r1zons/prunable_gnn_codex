@@ -1,5 +1,7 @@
 # Experiment campaign registry
 
+**OGBN-PRODUCTS-WEEK2-20261201** — LSF 1639494 DONE. SVD 64/32 на официальном test уступила dense на 0,3221 п.п. Калибровка первого слоя 32/32 прибавила 0,2009 п.п. validation accuracy при той же задержке, macro-F1 снизился. [Отчёт и измерения](ogbn_products_week2_20261201/REPORT.md).
+
 **OGBN-PRODUCTS-WEEK1-20261201** — LSF 1639483 DONE. Все восемь путей обученной GraphSAGE измерены на одной P100. Исходный порядок лучший среди точных. SVD 64/32 даёт 2,03× ускорения при потере 0,25 п.п. validation accuracy. [Отчёт и измерения](ogbn_products_week1_20261201/REPORT.md).
 
 **OGBN-PRODUCTS-SERIES1-20261130** — четыре задания DONE на C4. Trained Dense 128+128 дал 92,04% validation и 78,84% test accuracy. Сверены 14 конфигураций Stage A, 50 уникальных масок и 42 траектории дообучения. [Отчёт, рисунки и таблица](ogbn_products_series1_20261130/REPORT.md).

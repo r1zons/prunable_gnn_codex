@@ -1,0 +1,316 @@
+{
+  "status": "PASS",
+  "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+  "job": "1639494",
+  "device": "Tesla P100-SXM2-16GB",
+  "gpu_visible": "0",
+  "torch": "1.13.1+polus.cu102.power8",
+  "cuda": "10.2",
+  "pyg": "2.4.0",
+  "ogb": "1.3.6",
+  "gpu_inventory": [
+    "0, Tesla P100-SXM2-16GB, GPU-5f859168-5304-6032-bf11-71b7536c0d4d, 440.33.01",
+    "1, Tesla P100-SXM2-16GB, GPU-5bd380ed-5ef1-c013-96a0-bf31354c20e1, 440.33.01"
+  ],
+  "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+  "tensor_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76",
+  "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+  "split_counts": {
+    "train": 196615,
+    "valid": 39323,
+    "test": 2213091
+  },
+  "nodes": 2449029,
+  "adjacency_nnz": 123718152,
+  "source_manifest_sha256": "c538a8d46e138633bd74febfb50e659918a5b2a8574772d45503073b3a8744e2",
+  "config": {
+    "warmup": 2,
+    "repeats": 5,
+    "paired_repeats": 10,
+    "close_fraction": 0.03,
+    "calibration_chunk": 16384,
+    "calibration_error_relative_tolerance": 1e-10,
+    "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+    "tensor_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76",
+    "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+    "validation_count": 39323,
+    "test_count": 2213091,
+    "calibration_count": 196615,
+    "validation_controls": {
+      "dense": 36193,
+      "svd-64-32": 36093,
+      "svd-32-32": 35525
+    },
+    "locked_test": [
+      "dense",
+      "svd-64-32"
+    ]
+  },
+  "setup_seconds": 46.6764412522316,
+  "ordinary_svd_and_factor_seconds": 0.023944135755300522,
+  "calibration": {
+    "count": 196615,
+    "split": "train",
+    "train_indices_sha256": "ee73ba55714b9d1b3831b0635d76f2a9f177a5f1b5c228971adabc053f261496",
+    "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+    "label_free": true,
+    "centered": false,
+    "teacher_dtype": "torch.float32",
+    "covariance_dtype": "torch.float64",
+    "wall_seconds": 1.4069525599479675,
+    "gpu_allocated_baseline_bytes": 3476619264,
+    "gpu_peak_allocated_bytes": 8997731328,
+    "process_rss_highwater_before_kib": 13509248,
+    "process_rss_highwater_after_kib": 13509248,
+    "train_teacher_squared_norm": 42856016.34878515,
+    "train_svd_squared_error": 7712969.071554906,
+    "train_calibrated_squared_error": 4059079.9997299593,
+    "training_gate_tolerance": 0.004285601634878515,
+    "basis_max_abs_orthogonality_error": 1.9984014443252818e-15,
+    "relative_eigen_residual": 1.1502691985041144e-15,
+    "basis_sha256": "716cd316c46dac189c6c55e3029bea387ab109d20ca41682f3d2208f7270ae30",
+    "validation_reconstruction": {
+      "svd-32-32": {
+        "teacher_squared_norm": 10005004.755689334,
+        "squared_error": 1967426.6630041127,
+        "relative_error": 0.44344588244473093
+      },
+      "activation-32-32": {
+        "teacher_squared_norm": 10005004.755689334,
+        "squared_error": 1070772.363474748,
+        "relative_error": 0.3271447288487677
+      }
+    }
+  },
+  "rows": {
+    "dense": {
+      "aggregated_widths": [
+        128,
+        128
+      ],
+      "validation": {
+        "correct": 36193,
+        "count": 39323,
+        "accuracy": 0.920402817689393,
+        "macro_f1": 0.590522510147208
+      },
+      "timing": {
+        "seconds": [
+          1.4808949306607246,
+          1.4805907029658556,
+          1.481316652148962,
+          1.4811128620058298,
+          1.4809554517269135
+        ],
+        "median_seconds": 1.4809554517269135,
+        "stdev_seconds": 0.0002693537150296809,
+        "peak_allocated_bytes": 12760051200
+      }
+    },
+    "svd-64-32": {
+      "aggregated_widths": [
+        64,
+        32
+      ],
+      "factors_sha256": "dbb5501c8b8bf76c765a861868880abf43c4621eab629454a8caa4247590b0ac",
+      "validation": {
+        "correct": 36093,
+        "count": 39323,
+        "accuracy": 0.9178597767210029,
+        "macro_f1": 0.5834110471678419
+      },
+      "timing": {
+        "seconds": [
+          0.7290334086865187,
+          0.7288861013948917,
+          0.7290761899203062,
+          0.728710476309061,
+          0.7287045549601316
+        ],
+        "median_seconds": 0.7288861013948917,
+        "stdev_seconds": 0.0001743259509637556,
+        "peak_allocated_bytes": 11001229824
+      }
+    },
+    "svd-32-32": {
+      "aggregated_widths": [
+        32,
+        32
+      ],
+      "factors_sha256": "d179ee20b601d56bf84b54e5759c37740c4d6a859af0de8a4cda77318250854c",
+      "validation": {
+        "correct": 35525,
+        "count": 39323,
+        "accuracy": 0.9034153040205478,
+        "macro_f1": 0.549830164320413
+      },
+      "timing": {
+        "seconds": [
+          0.574166975915432,
+          0.5740888621658087,
+          0.5741445198655128,
+          0.5740194842219353,
+          0.5740754436701536,
+          0.5741822738200426,
+          0.5740928370505571,
+          0.5741929728537798,
+          0.5744946096092463,
+          0.5740373581647873
+        ],
+        "median_seconds": 0.574118678458035,
+        "stdev_seconds": 0.00013509121329516817,
+        "peak_allocated_bytes": 11001229824
+      }
+    },
+    "activation-32-32": {
+      "aggregated_widths": [
+        32,
+        32
+      ],
+      "factors_sha256": "54f46fc395b91aa5eacf627c8e202cd05e673fa3ccbb59426c3a5766ab578ea5",
+      "validation": {
+        "correct": 35604,
+        "count": 39323,
+        "accuracy": 0.9054243063855759,
+        "macro_f1": 0.544677791183615
+      },
+      "timing": {
+        "seconds": [
+          0.5740735754370689,
+          0.574209863319993,
+          0.5740211680531502,
+          0.5740848332643509,
+          0.5740443263202906,
+          0.5740732736885548,
+          0.573966734111309,
+          0.5741185713559389,
+          0.5740494206547737,
+          0.5740719102323055
+        ],
+        "median_seconds": 0.5740725919604301,
+        "stdev_seconds": 6.349142198237257e-05,
+        "peak_allocated_bytes": 11001229824
+      }
+    }
+  },
+  "paired_timings": [
+    {
+      "order": [
+        "svd-32-32",
+        "activation-32-32"
+      ],
+      "seconds": {
+        "svd-32-32": 0.574166975915432,
+        "activation-32-32": 0.5740735754370689
+      }
+    },
+    {
+      "order": [
+        "activation-32-32",
+        "svd-32-32"
+      ],
+      "seconds": {
+        "activation-32-32": 0.574209863319993,
+        "svd-32-32": 0.5740888621658087
+      }
+    },
+    {
+      "order": [
+        "svd-32-32",
+        "activation-32-32"
+      ],
+      "seconds": {
+        "svd-32-32": 0.5741445198655128,
+        "activation-32-32": 0.5740211680531502
+      }
+    },
+    {
+      "order": [
+        "activation-32-32",
+        "svd-32-32"
+      ],
+      "seconds": {
+        "activation-32-32": 0.5740848332643509,
+        "svd-32-32": 0.5740194842219353
+      }
+    },
+    {
+      "order": [
+        "svd-32-32",
+        "activation-32-32"
+      ],
+      "seconds": {
+        "svd-32-32": 0.5740754436701536,
+        "activation-32-32": 0.5740443263202906
+      }
+    },
+    {
+      "order": [
+        "activation-32-32",
+        "svd-32-32"
+      ],
+      "seconds": {
+        "activation-32-32": 0.5740732736885548,
+        "svd-32-32": 0.5741822738200426
+      }
+    },
+    {
+      "order": [
+        "svd-32-32",
+        "activation-32-32"
+      ],
+      "seconds": {
+        "svd-32-32": 0.5740928370505571,
+        "activation-32-32": 0.573966734111309
+      }
+    },
+    {
+      "order": [
+        "activation-32-32",
+        "svd-32-32"
+      ],
+      "seconds": {
+        "activation-32-32": 0.5741185713559389,
+        "svd-32-32": 0.5741929728537798
+      }
+    },
+    {
+      "order": [
+        "svd-32-32",
+        "activation-32-32"
+      ],
+      "seconds": {
+        "svd-32-32": 0.5744946096092463,
+        "activation-32-32": 0.5740494206547737
+      }
+    },
+    {
+      "order": [
+        "activation-32-32",
+        "svd-32-32"
+      ],
+      "seconds": {
+        "activation-32-32": 0.5740719102323055,
+        "svd-32-32": 0.5740373581647873
+      }
+    }
+  ],
+  "validation_switches": {
+    "wrong_to_correct": 635,
+    "correct_to_wrong": 556
+  },
+  "locked_test": {
+    "dense": {
+      "correct": 1744881,
+      "count": 2213091,
+      "accuracy": 0.788436173659375,
+      "macro_f1": 0.3712475615278248
+    },
+    "svd-64-32": {
+      "correct": 1737753,
+      "count": 2213091,
+      "accuracy": 0.785215339089084,
+      "macro_f1": 0.36550579760535984
+    }
+  }
+}
