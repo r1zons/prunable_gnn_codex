@@ -17,12 +17,12 @@ mkdir "$receipt"
 printf 'stage=%s\nhost=%s\nwalltime=%s\ndependency=%s\ncreated=%s\n' \
   "$RANK_CAP_STAGE" "$(cat host.txt)" "$wall" "$dep" "$(date -u +%FT%TZ)" > "$receipt/INTENT"
 sha256sum source.sha256 >> "$receipt/INTENT"
-dependency=()
-if [[ -n $dep ]]; then dependency=(-w "done($dep)"); fi
+set --
+if [[ -n $dep ]]; then set -- -w "done($dep)"; fi
 rc=0
 bsub -J "zhou-rank-cap-$RANK_CAP_STAGE" -q normal -m "$(cat host.txt)" -x -n 4 -W "$wall" \
   -R 'span[hosts=1] rusage[mem=16384]' -M 65536 -gpu 'num=1:mode=shared:j_exclusive=yes' \
-  -cwd "$PWD" -o "$PWD/lsf.%J.out" -e "$PWD/lsf.%J.err" "${dependency[@]}" \
+  -cwd "$PWD" -o "$PWD/lsf.%J.out" -e "$PWD/lsf.%J.err" "$@" \
   < scripts/run_zhou_rank_cap.lsf > "$receipt/bsub.out" 2> "$receipt/bsub.err" || rc=$?
 printf '%s\n' "$rc" > "$receipt/exit-code"
 cat "$receipt/bsub.out" "$receipt/bsub.err" >&2
