@@ -1,0 +1,28 @@
+seeds: [101, 202, 303]
+caps: [4, 16, 64, all]
+close_fraction: 0.03
+paired_repeats: 10
+pilot_seed: 101
+products:
+  ranks: [16, 32, 64, exact]
+  svd_control: [64, 32]
+  warmup: 2
+  repeats: 5
+  correct: 36193
+  count: 39323
+  atol: 0.00005
+  rtol: 0.0001
+  checkpoint: 4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a
+  weights: a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76
+  data: 15e70f656f1751fd914066ab07ec604317d48b54e4fdfbb9e44b4059c314f3b9
+  split: 45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40
+flickr:
+  ranks: [32, 64, 128, exact]
+  svd_control: [128, 64]
+  warmup: 5
+  repeats: 20
+  correct: 11362
+  count: 22312
+  atol: 0.00002
+  rtol: 0.00002
+  checkpoint: b0d27ca8824db884750f8187a87de20808665f54f5b887f469848dd3d3e24490

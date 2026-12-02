@@ -31,17 +31,21 @@ class OperatorPath(nn.Module):
     def forward(self, x, adj):
         if self.training or torch.is_grad_enabled():
             raise RuntimeError("The benchmark path requires eval and disabled gradients")
-        for i, (layer, order) in enumerate(zip(self.base.layers,self.orders)):
+        adjacencies = adj if isinstance(adj, (tuple, list)) else (adj,) * len(self.orders)
+        if len(adjacencies) != len(self.orders):
+            raise ValueError("Expected one adjacency per graph layer")
+        for i, (layer, order, matrix) in enumerate(zip(self.base.layers, self.orders, adjacencies)):
             features = layer.dropout(x)
             own = layer.self_branch.normalize(layer.self_branch.projection(features))
             neighbor = layer.neighbor_branch
-            if self.factors is not None:
-                left,right = self.factors[i]
-                projected = torch.sparse.mm(adj,features @ left) @ right
+            factor = None if self.factors is None else self.factors[i]
+            if factor is not None:
+                left, right = factor
+                projected = torch.sparse.mm(matrix,features @ left) @ right
             elif order == "AHW":
-                projected = neighbor.projection(torch.sparse.mm(adj,features))
+                projected = neighbor.projection(torch.sparse.mm(matrix,features))
             else:
-                projected = torch.sparse.mm(adj,neighbor.projection(features))
+                projected = torch.sparse.mm(matrix,neighbor.projection(features))
             combined = torch.cat((own,neighbor.normalize(projected)),dim=1)
             del features,own,projected
             x = combined
