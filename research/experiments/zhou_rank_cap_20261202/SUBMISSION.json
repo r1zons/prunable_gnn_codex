@@ -1,0 +1,189 @@
+{
+  "source_commit": "eb13c5d0ae1a869f71f44a288dd1637766739ed2",
+  "pilot_job_id": "1643616",
+  "actual_pilot_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+  "queue": "normal",
+  "exclusive_node": true,
+  "gpus": 1,
+  "requested_cpu_tasks": 4,
+  "ram_limit_mib": 65536,
+  "requested_reservation_mib": 16384,
+  "pilot_capacity": {
+    "products": {
+      "pilot": {
+        "seconds": [
+          1.5132489241659641,
+          1.5124759674072266,
+          1.5124994330108166,
+          1.5122081115841866,
+          1.5127836242318153
+        ],
+        "median_seconds": 1.5124994330108166,
+        "stdev_seconds": 0.0003951450196522411,
+        "peak_allocated_bytes": 12738662400
+      },
+      "worst_pilot_row_seconds": 13.094026818871498,
+      "conservative_unsharded_minutes": 203.60171286283682,
+      "grid_wall_minutes": 90,
+      "grid": [
+        "grid-products-101",
+        "grid-products-202",
+        "grid-products-303"
+      ],
+      "final": "final-products",
+      "dense_correct": 36193,
+      "svd_correct": 36093,
+      "mixed_edges": {
+        "full": [
+          30032917,
+          9047095
+        ]
+      },
+      "parity": {
+        "max_abs": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "out_of_tolerance": 0,
+        "all_disagreements": 0,
+        "validation_disagreements": 0,
+        "maximum_disagreement_margin": 0.0,
+        "disagreements_beyond_error_bound": 0,
+        "examples": [],
+        "verified": true,
+        "historical_correctness_mask_equal": true
+      }
+    },
+    "flickr": {
+      "pilot": {
+        "seconds": [
+          0.06093469262123108,
+          0.06080477871000767,
+          0.06086096167564392,
+          0.06074061430990696,
+          0.06083591654896736,
+          0.06090007163584232,
+          0.060744982212781906,
+          0.06074066460132599,
+          0.060791971161961555,
+          0.060799652710556984,
+          0.060829395428299904,
+          0.06080510467290878,
+          0.060819776728749275,
+          0.060806069523096085,
+          0.06086216680705547,
+          0.06077137589454651,
+          0.06086616404354572,
+          0.06084716133773327,
+          0.06072784774005413,
+          0.06091109663248062
+        ],
+        "median_seconds": 0.06081292312592268,
+        "stdev_seconds": 5.869560859052592e-05,
+        "peak_allocated_bytes": 847371264
+      },
+      "worst_pilot_row_seconds": 1.5893709771335125,
+      "conservative_unsharded_minutes": 33.464443418762336,
+      "grid_wall_minutes": 45,
+      "grid": [
+        "grid-flickr"
+      ],
+      "final": "final-flickr",
+      "dense_correct": 11362,
+      "svd_correct": 11369,
+      "mixed_edges": {
+        "validation": [
+          393020,
+          249191
+        ],
+        "full": [
+          674115,
+          356972
+        ]
+      },
+      "parity": {
+        "max_abs": 0.0,
+        "max_tolerance_ratio": 0.0,
+        "out_of_tolerance": 0,
+        "all_disagreements": 0,
+        "validation_disagreements": 0,
+        "maximum_disagreement_margin": 0.0,
+        "disagreements_beyond_error_bound": 0,
+        "examples": [],
+        "verified": true
+      }
+    }
+  },
+  "jobs": [
+    {
+      "stage": "grid-products-101",
+      "job_id": "1644581",
+      "dependency": null,
+      "accepted": true,
+      "wall_minutes": 90,
+      "status": "DONE",
+      "exec_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+      "submit_to_start_seconds": 909,
+      "run_seconds": 1635
+    },
+    {
+      "stage": "grid-products-202",
+      "job_id": "1644582",
+      "dependency": "1644581",
+      "accepted": true,
+      "wall_minutes": 90,
+      "status": "DONE",
+      "exec_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+      "submit_to_start_seconds": 2545,
+      "run_seconds": 1518
+    },
+    {
+      "stage": "grid-products-303",
+      "job_id": "1644583",
+      "dependency": "1644582",
+      "accepted": true,
+      "wall_minutes": 90,
+      "status": "DONE",
+      "exec_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+      "submit_to_start_seconds": 4066,
+      "run_seconds": 1520
+    },
+    {
+      "stage": "grid-flickr",
+      "job_id": "1644584",
+      "dependency": "1644583",
+      "accepted": true,
+      "wall_minutes": 45,
+      "status": "DONE",
+      "exec_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+      "submit_to_start_seconds": 6097,
+      "run_seconds": 689
+    },
+    {
+      "stage": "final-products",
+      "job_id": "1644585",
+      "dependency": "1644584",
+      "accepted": true,
+      "wall_minutes": 35,
+      "status": "DONE",
+      "exec_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+      "submit_to_start_seconds": 6787,
+      "run_seconds": 402
+    },
+    {
+      "stage": "final-flickr",
+      "job_id": "1644586",
+      "dependency": "1644585",
+      "accepted": true,
+      "wall_minutes": 20,
+      "status": "DONE",
+      "exec_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+      "submit_to_start_seconds": 7189,
+      "run_seconds": 57
+    }
+  ],
+  "pilot_scheduler": {
+    "status": "DONE",
+    "exec_host": "polus-c2-ib.bmc.hpc.cs.msu.ru",
+    "submit_to_start_seconds": 27815,
+    "run_seconds": 207
+  }
+}

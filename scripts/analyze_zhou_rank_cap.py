@@ -38,7 +38,7 @@ def collect_grid(paths, dataset, cfg):
                 assert validation["count"] == cfg[dataset]["count"]
                 assert validation["accuracy"] == validation["correct"] / validation["count"]
                 assert timing["median_seconds"] == statistics.median(timing["seconds"])
-                assert timing["stdev_seconds"] == statistics.stdev(timing["seconds"])
+                assert math.isclose(timing["stdev_seconds"], statistics.stdev(timing["seconds"]), rel_tol=1e-12)
                 assert len(timing["seconds"]) == cfg[dataset]["repeats"] and min(timing["seconds"]) > 0
             else:
                 assert row["status"] == "OOM"

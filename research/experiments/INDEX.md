@@ -1,5 +1,7 @@
 # Experiment campaign registry
 
+**ZHOU-RANK-CAP-20261202** — семь заданий на C2 DONE, 736/736 строк на каждом графе. Комбинации ранга и cap ускорили Products в 3,125× и Flickr в 2,639× при допуске 0,5 п.п. на validation. [Отчёт, сетки и фронты](zhou_rank_cap_20261202/REPORT.md).
+
 **OGBN-PRODUCTS-ONEHOP-20261201** — LSF 1639595 DONE. Один слой GraphSAGE ускорил Dense в 1,98× и остался на 2,7% медленнее SVD 64/32. Дистилляция ухудшила validation accuracy на 0,653 п.п. по трём парам. Допуск не пройден. [Отчёт и измерения](ogbn_products_onehop_20261201/REPORT.md).
 
 **OGBN-PRODUCTS-GCN64-20261201** — LSF 1639577 DONE. Калибровка 64/32 вернула 17 из 135 нужных ответов. Обе однослойные диагностики прошли допуск 0,5 п.п., самая быстрая дала 1,472×. [Отчёт и измерения](ogbn_products_gcn64_20261201/REPORT.md).
