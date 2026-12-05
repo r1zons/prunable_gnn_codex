@@ -110,7 +110,7 @@ def predict(point, measurements):
                        dense.seconds + sum(m.seconds-dense.seconds for m in singles))
 
 
-def sensitivity(lookup, orders):
+def sensitivity(lookup, orders, before_joint=None):
     """Use the initial 13 observations to allocate three joint probes."""
     dense = lookup.observed[DENSE]
     for i, levels in enumerate(orders):
@@ -126,6 +126,9 @@ def sensitivity(lookup, orders):
         return violation, estimate.seconds, key(point)
 
     joint = sorted(estimates, key=priority)[:lookup.remaining]
+    if before_joint is not None:
+        before_joint(key(initial), [dict(configuration=key(point), predicted=metrics(estimates[point], dense))
+                                    for point in joint])
     evidence = []
     for point in joint:
         estimate = estimates[point]
@@ -172,13 +175,13 @@ def outcome(point, seen, dense):
                 speedup=float(dense.seconds/selected.seconds), evaluations=len(seen))
 
 
-def execute(strategy, orders, measure, seed=None):
+def execute(strategy, orders, measure, seed=None, before_joint=None):
     """Run a strategy with its own lookup before opening any exhaustive evidence."""
     lookup = Lookup(measure)
     dense = lookup.query(DENSE, "dense")
     details = {}
     if strategy == "sensitivity":
-        details = sensitivity(lookup, orders)
+        details = sensitivity(lookup, orders, before_joint=before_joint)
     elif strategy == "greedy":
         details = greedy(lookup, orders)
     else:

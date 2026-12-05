@@ -1,0 +1,31 @@
+seed: 101
+dense_width: 128
+dropout: 0.3
+batch_roots: 1024
+fanouts: [15, 8]
+weight_decay: 0.0
+gradient_clip: 5.0
+dense:
+  updates: 1600
+  evaluate: [0, 100, 200, 400, 600, 800, 1000, 1200, 1400, 1600]
+  learning_rates: [[1, 0.008], [801, 0.003], [1201, 0.001]]
+  minimum_validation_accuracy: 0.50
+dataset:
+  name: ogbn-arxiv
+  download_url: https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip
+  split: time
+  nodes: 169343
+  raw_edges: 1166243
+  features: 128
+  classes: 40
+  counts: {train: 90941, valid: 29799, test: 48603}
+  adjacency: symmetric_unique_mean_no_self_loops
+ranks: [exact, 64, 32, 16]
+caps: [all, 64, 16, 4]
+graph_seeds: [101, 202, 303]
+warmup: 5
+repeats: 20
+paired_repeats: 10
+practical_time_band: 0.03
+parity_atol: 0.00005
+parity_rtol: 0.0001
