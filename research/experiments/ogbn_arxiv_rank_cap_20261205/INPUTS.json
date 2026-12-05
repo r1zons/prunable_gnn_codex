@@ -1,0 +1,47 @@
+{
+  "official": {
+    "archive_bytes": 83058288,
+    "members": {
+      "arxiv/RELEASE_v1.txt": {
+        "bytes": 71,
+        "sha256": "e3187440866fa78010168ee76ed60eb791458b7056d5a2e63f525b1bfd0c0623"
+      },
+      "arxiv/raw/edge.csv": {
+        "bytes": 14773350,
+        "sha256": "c05be87ca4f47f02ba394cb70310a52b6412f9be6146b55125b4220a07e89226"
+      },
+      "arxiv/raw/node-feat.csv": {
+        "bytes": 203009115,
+        "sha256": "ece6e1f31bc3b93e3cb95e3fea4914399a13fe33be4feece3e18d30bf2d9ccbb"
+      },
+      "arxiv/raw/node-label.csv": {
+        "bytes": 477779,
+        "sha256": "7d16a4e399d6f89d2204735ca01e8e4667efae291ab154b56c2bd9110c47767c"
+      },
+      "arxiv/raw/node_year.csv": {
+        "bytes": 846715,
+        "sha256": "13452b823775699dad58fb0060bbf410e2606dfcf7ab5860676545e75c9a16c1"
+      },
+      "arxiv/split/time/test.csv": {
+        "bytes": 308744,
+        "sha256": "da90637c4a701d967ce823f633a958ea75e1c8e0b15885ffe819ed56ff5e13b7"
+      },
+      "arxiv/split/time/train.csv": {
+        "bytes": 576690,
+        "sha256": "0d51d5618490311856262eb9902fd6952cdc87701cdd6854d71e96905275b4da"
+      },
+      "arxiv/split/time/valid.csv": {
+        "bytes": 188857,
+        "sha256": "8e1c348de86658fb01892fbbdfd9a12f70fb23601de3f580e2419b4c3fd09c4e"
+      }
+    },
+    "url": "https://snap.stanford.edu/ogb/data/nodeproppred/arxiv.zip"
+  },
+  "transport": {
+    "url": "https://raw.githubusercontent.com/LemonZyb/NLGT/main/arxiv.zip",
+    "archive_bytes": 86939162,
+    "archive_sha256": "58ecc292b18dec279be6741e9b553313e629da468d13763a53b1fca6824ff9fe",
+    "normalization": "Rewrapped each byte-identical CSV with gzip -n on POLUS"
+  },
+  "verification": "SHA-256 of all eight uncompressed inputs matched the official Stanford archive"
+}
