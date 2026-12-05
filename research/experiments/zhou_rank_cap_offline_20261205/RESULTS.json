@@ -1,0 +1,1756 @@
+{
+  "distinct_budget": 16,
+  "tolerance_pp": 0.5,
+  "datasets": {
+    "products": {
+      "source_sha256": "b5b043b1281c3bcc6db804a8ed9eb2620d77414e15ae8578ae77219fb1e18aab",
+      "grid_points": 256,
+      "levels": [
+        [
+          "exact",
+          64,
+          32,
+          16
+        ],
+        [
+          "exact",
+          64,
+          32,
+          16
+        ],
+        [
+          "all",
+          64,
+          16,
+          4
+        ],
+        [
+          "all",
+          64,
+          16,
+          4
+        ]
+      ],
+      "feasible_points": 78,
+      "dense": {
+        "configuration": "exact-exact-all-all",
+        "accuracy": 0.920402817689393,
+        "loss_pp": 0.0,
+        "median_seconds": 1.512129120528698,
+        "feasible": true,
+        "speedup": 1.0,
+        "evaluations": 1
+      },
+      "exhaustive": {
+        "configuration": "64-32-4-64",
+        "accuracy": 0.9159694496011664,
+        "loss_pp": 0.44333680882266,
+        "median_seconds": 0.4839236158877611,
+        "feasible": true,
+        "speedup": 3.124726859536886,
+        "evaluations": 256
+      },
+      "strategies": {
+        "sensitivity": {
+          "result": {
+            "configuration": "64-32-4-64",
+            "accuracy": 0.9159694496011664,
+            "loss_pp": 0.44333680882266,
+            "median_seconds": 0.4839236158877611,
+            "feasible": true,
+            "speedup": 3.124726859536886,
+            "evaluations": 16,
+            "initial": {
+              "configuration": "exact-16-all-all",
+              "accuracy": 0.9180632199984742,
+              "loss_pp": 0.23395976909188,
+              "median_seconds": 1.0370143167674541,
+              "feasible": true,
+              "speedup": 1.4581564555851607,
+              "evaluations": 13
+            },
+            "joint_improvement_seconds": 0.553090700879693,
+            "gap_percent": 0.0
+          },
+          "joint": [
+            {
+              "configuration": "64-32-4-64",
+              "predicted": {
+                "accuracy": 0.9159101119785705,
+                "loss_pp": 0.44927057108225,
+                "median_seconds": 0.2032914999872446,
+                "feasible": true
+              },
+              "measured": {
+                "accuracy": 0.9159694496011664,
+                "loss_pp": 0.44333680882266,
+                "median_seconds": 0.4839236158877611,
+                "feasible": true
+              },
+              "feasibility_error": false
+            },
+            {
+              "configuration": "exact-32-4-16",
+              "predicted": {
+                "accuracy": 0.9158677279624307,
+                "loss_pp": 0.45350897269623,
+                "median_seconds": 0.2698267996311187,
+                "feasible": true
+              },
+              "measured": {
+                "accuracy": 0.9133246869940408,
+                "loss_pp": 0.70781306953522,
+                "median_seconds": 0.5150540843605995,
+                "feasible": false
+              },
+              "feasibility_error": true
+            },
+            {
+              "configuration": "64-32-4-all",
+              "predicted": {
+                "accuracy": 0.9162237536980053,
+                "loss_pp": 0.41790639913877,
+                "median_seconds": 0.2821330539882183,
+                "feasible": true
+              },
+              "measured": {
+                "accuracy": 0.9165373954174402,
+                "loss_pp": 0.38654222719528,
+                "median_seconds": 0.5135377645492554,
+                "feasible": true
+              },
+              "feasibility_error": false
+            }
+          ]
+        },
+        "svd_only": {
+          "result": {
+            "configuration": "64-16-all-all",
+            "accuracy": 0.9162830913206012,
+            "loss_pp": 0.41197263687918,
+            "median_seconds": 0.7329337857663631,
+            "feasible": true,
+            "speedup": 2.0631183196823164,
+            "evaluations": 16,
+            "gap_percent": 51.45650299000002
+          }
+        },
+        "symmetric": {
+          "result": {
+            "configuration": "64-64-16-16",
+            "accuracy": 0.9155964702591358,
+            "loss_pp": 0.48063474302572,
+            "median_seconds": 0.5989826563745737,
+            "feasible": true,
+            "speedup": 2.5244956668379532,
+            "evaluations": 16,
+            "gap_percent": 23.77628136120946
+          }
+        },
+        "greedy": {
+          "result": {
+            "configuration": "64-32-64-all",
+            "accuracy": 0.9183344777017691,
+            "loss_pp": 0.20683399876239,
+            "median_seconds": 0.6924851201474667,
+            "feasible": true,
+            "speedup": 2.1836268773640737,
+            "evaluations": 16,
+            "gap_percent": 43.09802154976424
+          },
+          "moves": [
+            "exact-exact-all-all",
+            "exact-64-all-all",
+            "64-64-all-all",
+            "64-32-all-all",
+            "64-32-64-all"
+          ],
+          "stop": "budget"
+        }
+      },
+      "random": {
+        "percentiles": {
+          "median_seconds": {
+            "p10": 0.5135377645492554,
+            "p50": 0.6265785116702318,
+            "p90": 0.805286068469286
+          },
+          "loss_pp": {
+            "p10": 0.20683399876239,
+            "p50": 0.37467470267612,
+            "p90": 0.48063474302570997
+          },
+          "speedup": {
+            "p10": 1.8777539805239674,
+            "p50": 2.4133114882888473,
+            "p90": 2.9445334402153085
+          },
+          "gap_percent": {
+            "p10": 6.119591540736641,
+            "p50": 29.47880431930757,
+            "p90": 66.40768130151767
+          }
+        },
+        "trials": 1000,
+        "dense_only": 4,
+        "exact_winner_hits": 48,
+        "median_example": {
+          "seed": 1,
+          "configuration": "64-64-4-64",
+          "accuracy": 0.9166560706626318,
+          "loss_pp": 0.37467470267612,
+          "median_seconds": 0.6265785116702318,
+          "feasible": true,
+          "speedup": 2.4133114882888473,
+          "evaluations": 16,
+          "gap_percent": 29.47880431930757
+        }
+      },
+      "diagnostics": {
+        "by_changed_coordinates": {
+          "2": {
+            "same_layer": {
+              "count": 18,
+              "accuracy_mae_pp": 0.14095040034057998,
+              "time_mae_ms": 182.48259110583197,
+              "false_feasible": 1,
+              "false_infeasible": 0
+            },
+            "different_layers": {
+              "count": 36,
+              "accuracy_mae_pp": 0.11161124250155972,
+              "time_mae_ms": 0.19215859679713335,
+              "false_feasible": 2,
+              "false_infeasible": 0
+            }
+          },
+          "3": {
+            "same_layer": {
+              "count": 108,
+              "accuracy_mae_pp": 0.27824321706612815,
+              "time_mae_ms": 182.55610922696414,
+              "false_feasible": 4,
+              "false_infeasible": 2
+            }
+          },
+          "4": {
+            "same_layer": {
+              "count": 81,
+              "accuracy_mae_pp": 0.4646962599192989,
+              "time_mae_ms": 365.03759603717447,
+              "false_feasible": 0,
+              "false_infeasible": 4
+            }
+          }
+        },
+        "one_rank_one_cap": {
+          "same_layer": {
+            "count": 18,
+            "accuracy_mae_pp": 0.14095040034057998,
+            "time_mae_ms": 182.48259110583197,
+            "false_feasible": 1,
+            "false_infeasible": 0,
+            "rows": [
+              {
+                "configuration": "16-exact-4-all",
+                "predicted": {
+                  "accuracy": 0.852444286210784,
+                  "loss_pp": 6.79585314786089,
+                  "median_seconds": 0.5839956477284431,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.8627859861489036,
+                  "loss_pp": 5.76168315404894,
+                  "median_seconds": 0.9176047183573246,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -1.03416999381195,
+                "signed_time_error_ms": 333.6090706288814
+              },
+              {
+                "configuration": "16-exact-16-all",
+                "predicted": {
+                  "accuracy": 0.8538514355466266,
+                  "loss_pp": 6.65513821427664,
+                  "median_seconds": 0.7259490769356489,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.8587425510091634,
+                  "loss_pp": 6.16602666802296,
+                  "median_seconds": 0.9389717970043421,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.48911154625368,
+                "signed_time_error_ms": 213.0227200686932
+              },
+              {
+                "configuration": "16-exact-64-all",
+                "predicted": {
+                  "accuracy": 0.8540972628402376,
+                  "loss_pp": 6.63055548491554,
+                  "median_seconds": 0.9631519839167595,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.8544617653790403,
+                  "loss_pp": 6.59410523103527,
+                  "median_seconds": 0.9884791262447834,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.03645025388027,
+                "signed_time_error_ms": 25.3271423280239
+              },
+              {
+                "configuration": "32-exact-4-all",
+                "predicted": {
+                  "accuracy": 0.9014995464910273,
+                  "loss_pp": 1.89032711983657,
+                  "median_seconds": 0.591328300535679,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.905390399172664,
+                  "loss_pp": 1.5012418516729,
+                  "median_seconds": 0.9386771824210882,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.38908526816367,
+                "signed_time_error_ms": 347.3488818854092
+              },
+              {
+                "configuration": "32-exact-16-all",
+                "predicted": {
+                  "accuracy": 0.9029066958268698,
+                  "loss_pp": 1.74961218625232,
+                  "median_seconds": 0.7332817297428847,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.9052971543371563,
+                  "loss_pp": 1.51056633522367,
+                  "median_seconds": 0.9778472371399403,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.23904585102865,
+                "signed_time_error_ms": 244.5655073970556
+              },
+              {
+                "configuration": "32-exact-64-all",
+                "predicted": {
+                  "accuracy": 0.9031525231204808,
+                  "loss_pp": 1.72502945689122,
+                  "median_seconds": 0.9704846367239953,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.9038221905754902,
+                  "loss_pp": 1.65806271139028,
+                  "median_seconds": 1.0192463546991348,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.06696674550094,
+                "signed_time_error_ms": 48.7617179751395
+              },
+              {
+                "configuration": "64-exact-4-all",
+                "predicted": {
+                  "accuracy": 0.9164526273851605,
+                  "loss_pp": 0.39501903042325,
+                  "median_seconds": 0.7502700593322515,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9172155396756775,
+                  "loss_pp": 0.31872780137155,
+                  "median_seconds": 0.9817952066659927,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.0762912290517,
+                "signed_time_error_ms": 231.5251473337411
+              },
+              {
+                "configuration": "64-exact-16-all",
+                "predicted": {
+                  "accuracy": 0.917859776721003,
+                  "loss_pp": 0.254304096839,
+                  "median_seconds": 0.8922234885394573,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9185633513889242,
+                  "loss_pp": 0.18394663004688,
+                  "median_seconds": 1.0574443209916353,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.07035746679212,
+                "signed_time_error_ms": 165.220832452178
+              },
+              {
+                "configuration": "64-exact-64-all",
+                "predicted": {
+                  "accuracy": 0.918105604014614,
+                  "loss_pp": 0.2297213674779,
+                  "median_seconds": 1.129426395520568,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9183175240953132,
+                  "loss_pp": 0.20852935940798,
+                  "median_seconds": 1.1609811075031757,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.02119200806992,
+                "signed_time_error_ms": 31.5547119826078
+              },
+              {
+                "configuration": "exact-16-all-4",
+                "predicted": {
+                  "accuracy": 0.904373182785308,
+                  "loss_pp": 1.6029634904085,
+                  "median_seconds": 0.5789417661726474,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.9045003348337275,
+                  "loss_pp": 1.59024828556655,
+                  "median_seconds": 0.9129152484238148,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.01271520484195,
+                "signed_time_error_ms": 333.9734822511674
+              },
+              {
+                "configuration": "exact-16-all-16",
+                "predicted": {
+                  "accuracy": 0.9154947486204003,
+                  "loss_pp": 0.49080690689927,
+                  "median_seconds": 0.7205998674035071,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.915070908459002,
+                  "loss_pp": 0.5331909230391,
+                  "median_seconds": 0.9339311774820089,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.04238401613983,
+                "signed_time_error_ms": 213.3313100785018
+              },
+              {
+                "configuration": "exact-16-all-64",
+                "predicted": {
+                  "accuracy": 0.9177495782790394,
+                  "loss_pp": 0.26532394103536,
+                  "median_seconds": 0.9581727627664804,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.917868253524231,
+                  "loss_pp": 0.2534564165162,
+                  "median_seconds": 0.9836653862148523,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.01186752451916,
+                "signed_time_error_ms": 25.4926234483719
+              },
+              {
+                "configuration": "exact-32-all-4",
+                "predicted": {
+                  "accuracy": 0.9064839067890716,
+                  "loss_pp": 1.39189109003214,
+                  "median_seconds": 0.585919564589858,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.9063821851503361,
+                  "loss_pp": 1.40206325390569,
+                  "median_seconds": 0.9333556592464447,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.01017216387355,
+                "signed_time_error_ms": 347.4360946565867
+              },
+              {
+                "configuration": "exact-32-all-16",
+                "predicted": {
+                  "accuracy": 0.9176054726241639,
+                  "loss_pp": 0.27973450652291,
+                  "median_seconds": 0.7275776658207177,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9176054726241639,
+                  "loss_pp": 0.27973450652291,
+                  "median_seconds": 0.9724707286804914,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.0,
+                "signed_time_error_ms": 244.8930628597737
+              },
+              {
+                "configuration": "exact-32-all-64",
+                "predicted": {
+                  "accuracy": 0.919860302282803,
+                  "loss_pp": 0.054251540659,
+                  "median_seconds": 0.965150561183691,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9197416270376115,
+                  "loss_pp": 0.06611906517815,
+                  "median_seconds": 1.0141101703047752,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.01186752451915,
+                "signed_time_error_ms": 48.9596091210842
+              },
+              {
+                "configuration": "exact-64-all-4",
+                "predicted": {
+                  "accuracy": 0.9066873500665429,
+                  "loss_pp": 1.37154676228501,
+                  "median_seconds": 0.7458045911043883,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.906653442853631,
+                  "loss_pp": 1.3749374835762,
+                  "median_seconds": 0.9777309857308865,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.00339072129119,
+                "signed_time_error_ms": 231.9263946264982
+              },
+              {
+                "configuration": "exact-64-all-16",
+                "predicted": {
+                  "accuracy": 0.9178089159016352,
+                  "loss_pp": 0.25939017877578,
+                  "median_seconds": 0.887462692335248,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9176987174596716,
+                  "loss_pp": 0.27041002297214,
+                  "median_seconds": 1.053528556600213,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.01101984419636,
+                "signed_time_error_ms": 166.065864264965
+              },
+              {
+                "configuration": "exact-64-all-64",
+                "predicted": {
+                  "accuracy": 0.9200637455602743,
+                  "loss_pp": 0.03390721291187,
+                  "median_seconds": 1.1250355876982212,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9201739440022378,
+                  "loss_pp": 0.02288736871552,
+                  "median_seconds": 1.1567080542445183,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.01101984419635,
+                "signed_time_error_ms": 31.672466546297
+              }
+            ]
+          },
+          "different_layers": {
+            "count": 18,
+            "accuracy_mae_pp": 0.10478270656791888,
+            "time_mae_ms": 0.19837388147912222,
+            "false_feasible": 1,
+            "false_infeasible": 0,
+            "rows": [
+              {
+                "configuration": "16-exact-all-4",
+                "predicted": {
+                  "accuracy": 0.8404919936593511,
+                  "loss_pp": 7.99108240300419,
+                  "median_seconds": 0.5836739633232355,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.8314811518280226,
+                  "loss_pp": 8.89216658613704,
+                  "median_seconds": 0.5839634034782648,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.90108418313285,
+                "signed_time_error_ms": 0.2894401550293
+              },
+              {
+                "configuration": "16-exact-all-16",
+                "predicted": {
+                  "accuracy": 0.8516135594944434,
+                  "loss_pp": 6.87892581949496,
+                  "median_seconds": 0.7253320645540952,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.8496130339326433,
+                  "loss_pp": 7.07897837567497,
+                  "median_seconds": 0.7255025170743465,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.20005255618001,
+                "signed_time_error_ms": 0.1704525202513
+              },
+              {
+                "configuration": "16-exact-all-64",
+                "predicted": {
+                  "accuracy": 0.8538683891530825,
+                  "loss_pp": 6.65344285363105,
+                  "median_seconds": 0.9629049599170685,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.853758190711119,
+                  "loss_pp": 6.6644626978274,
+                  "median_seconds": 0.9634501989930868,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.01101984419635,
+                "signed_time_error_ms": 0.5452390760183
+              },
+              {
+                "configuration": "32-exact-all-4",
+                "predicted": {
+                  "accuracy": 0.8895472539395943,
+                  "loss_pp": 3.08555637497987,
+                  "median_seconds": 0.5910066161304713,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.8879112309165967,
+                  "loss_pp": 3.24915867727963,
+                  "median_seconds": 0.5909501127898693,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.16360230229976,
+                "signed_time_error_ms": -0.056503340602
+              },
+              {
+                "configuration": "32-exact-all-16",
+                "predicted": {
+                  "accuracy": 0.9006688197746866,
+                  "loss_pp": 1.97339979147064,
+                  "median_seconds": 0.732664717361331,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.9001686883842366,
+                  "loss_pp": 2.02341293051564,
+                  "median_seconds": 0.7325908076018095,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.050013139045,
+                "signed_time_error_ms": -0.0739097595215
+              },
+              {
+                "configuration": "32-exact-all-64",
+                "predicted": {
+                  "accuracy": 0.9029236494333257,
+                  "loss_pp": 1.74791682560673,
+                  "median_seconds": 0.9702376127243043,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.903110139104341,
+                  "loss_pp": 1.7292678585052,
+                  "median_seconds": 0.9704429283738136,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.01864896710153,
+                "signed_time_error_ms": 0.2053156495093
+              },
+              {
+                "configuration": "64-exact-all-4",
+                "predicted": {
+                  "accuracy": 0.9045003348337275,
+                  "loss_pp": 1.59024828556655,
+                  "median_seconds": 0.7499483749270439,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.905127618272597,
+                  "loss_pp": 1.5275199416796,
+                  "median_seconds": 0.7497189454734325,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.06272834388695,
+                "signed_time_error_ms": -0.2294294536114
+              },
+              {
+                "configuration": "64-exact-all-16",
+                "predicted": {
+                  "accuracy": 0.9156219006688198,
+                  "loss_pp": 0.47809170205732,
+                  "median_seconds": 0.8916064761579036,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9159016351753427,
+                  "loss_pp": 0.45011825140503,
+                  "median_seconds": 0.8914079964160919,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.02797345065229,
+                "signed_time_error_ms": -0.1984797418117
+              },
+              {
+                "configuration": "64-exact-all-64",
+                "predicted": {
+                  "accuracy": 0.9178767303274589,
+                  "loss_pp": 0.25260873619341,
+                  "median_seconds": 1.1291793715208769,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9181649416372097,
+                  "loss_pp": 0.22378760521833,
+                  "median_seconds": 1.1291340682655573,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.02882113097508,
+                "signed_time_error_ms": -0.0453032553196
+              },
+              {
+                "configuration": "exact-16-4-all",
+                "predicted": {
+                  "accuracy": 0.916325475336741,
+                  "loss_pp": 0.4077342352652,
+                  "median_seconds": 0.5792634505778551,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9143673337910807,
+                  "loss_pp": 0.60354838983123,
+                  "median_seconds": 0.5795584619045258,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.19581415456603,
+                "signed_time_error_ms": 0.2950113266707
+              },
+              {
+                "configuration": "exact-16-16-all",
+                "predicted": {
+                  "accuracy": 0.9177326246725835,
+                  "loss_pp": 0.26701930168095,
+                  "median_seconds": 0.7212168797850608,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9170629572175741,
+                  "loss_pp": 0.33398604718189,
+                  "median_seconds": 0.7213670089840889,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.06696674550094,
+                "signed_time_error_ms": 0.1501291990281
+              },
+              {
+                "configuration": "exact-16-64-all",
+                "predicted": {
+                  "accuracy": 0.9179784519661945,
+                  "loss_pp": 0.24243657231985,
+                  "median_seconds": 0.9584197867661715,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9175207045918843,
+                  "loss_pp": 0.28821130975087,
+                  "median_seconds": 0.9588052555918694,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.04577473743102,
+                "signed_time_error_ms": 0.385468825698
+              },
+              {
+                "configuration": "exact-32-4-all",
+                "predicted": {
+                  "accuracy": 0.9184361993405046,
+                  "loss_pp": 0.19666183488884,
+                  "median_seconds": 0.5862412489950657,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9181903720468937,
+                  "loss_pp": 0.22124456424993,
+                  "median_seconds": 0.5861429702490568,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.02458272936109,
+                "signed_time_error_ms": -0.0982787460089
+              },
+              {
+                "configuration": "exact-32-16-all",
+                "predicted": {
+                  "accuracy": 0.9198433486763471,
+                  "loss_pp": 0.05594690130459,
+                  "median_seconds": 0.7281946782022714,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9195212301536845,
+                  "loss_pp": 0.08815875357085,
+                  "median_seconds": 0.7278798520565033,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.03221185226626,
+                "signed_time_error_ms": -0.3148261457681
+              },
+              {
+                "configuration": "exact-32-64-all",
+                "predicted": {
+                  "accuracy": 0.9200891759699581,
+                  "loss_pp": 0.03136417194349,
+                  "median_seconds": 0.965397585183382,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.919868779086031,
+                  "loss_pp": 0.0534038603362,
+                  "median_seconds": 0.9652440436184406,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.02203968839271,
+                "signed_time_error_ms": -0.1535415649414
+              },
+              {
+                "configuration": "exact-64-4-all",
+                "predicted": {
+                  "accuracy": 0.9186396426179759,
+                  "loss_pp": 0.17631750714171,
+                  "median_seconds": 0.746126275509596,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.918614212208292,
+                  "loss_pp": 0.1788605481101,
+                  "median_seconds": 0.746065454557538,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.00254304096839,
+                "signed_time_error_ms": -0.060820952058
+              },
+              {
+                "configuration": "exact-64-16-all",
+                "predicted": {
+                  "accuracy": 0.9200467919538184,
+                  "loss_pp": 0.03560257355746,
+                  "median_seconds": 0.8880797047168018,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9198433486763472,
+                  "loss_pp": 0.05594690130458,
+                  "median_seconds": 0.8879226706922054,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.02034432774712,
+                "signed_time_error_ms": -0.1570340245963
+              },
+              {
+                "configuration": "exact-64-64-all",
+                "predicted": {
+                  "accuracy": 0.9202926192474294,
+                  "loss_pp": 0.01101984419636,
+                  "median_seconds": 1.1252826116979122,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.9201739440022378,
+                  "loss_pp": 0.02288736871552,
+                  "median_seconds": 1.1254241578280926,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.01186752451916,
+                "signed_time_error_ms": 0.1415461301803
+              }
+            ]
+          }
+        }
+      }
+    },
+    "flickr": {
+      "source_sha256": "b468cd57d611a9442c4e01c9a9f4e3e20eceed85e093446954ef7dfa8b8427e7",
+      "grid_points": 256,
+      "levels": [
+        [
+          "exact",
+          128,
+          64,
+          32
+        ],
+        [
+          "exact",
+          128,
+          64,
+          32
+        ],
+        [
+          "all",
+          64,
+          16,
+          4
+        ],
+        [
+          "all",
+          64,
+          16,
+          4
+        ]
+      ],
+      "feasible_points": 166,
+      "dense": {
+        "configuration": "exact-exact-all-all",
+        "accuracy": 0.5092326998924346,
+        "loss_pp": 0.0,
+        "median_seconds": 0.06069444306194782,
+        "feasible": true,
+        "speedup": 1.0,
+        "evaluations": 1
+      },
+      "exhaustive": {
+        "configuration": "32-32-16-16",
+        "accuracy": 0.5050346599737062,
+        "loss_pp": 0.41980399187284,
+        "median_seconds": 0.022915647365152836,
+        "feasible": true,
+        "speedup": 2.648602594323567,
+        "evaluations": 256
+      },
+      "strategies": {
+        "sensitivity": {
+          "result": {
+            "configuration": "32-32-16-16",
+            "accuracy": 0.5050346599737062,
+            "loss_pp": 0.41980399187284,
+            "median_seconds": 0.022915647365152836,
+            "feasible": true,
+            "speedup": 2.648602594323567,
+            "evaluations": 16,
+            "initial": {
+              "configuration": "exact-32-all-all",
+              "accuracy": 0.5095464324130513,
+              "loss_pp": -0.03137325206167,
+              "median_seconds": 0.04257899057120085,
+              "feasible": true,
+              "speedup": 1.425455189231276,
+              "evaluations": 13
+            },
+            "joint_improvement_seconds": 0.019663343206048015,
+            "gap_percent": 0.0
+          },
+          "joint": [
+            {
+              "configuration": "32-32-64-4",
+              "predicted": {
+                "accuracy": 0.5050944185490617,
+                "loss_pp": 0.41382813433729,
+                "median_seconds": 0.01063200645148755,
+                "feasible": true
+              },
+              "measured": {
+                "accuracy": 0.5036751523843672,
+                "loss_pp": 0.55575475080674,
+                "median_seconds": 0.022802048362791538,
+                "feasible": false
+              },
+              "feasibility_error": true
+            },
+            {
+              "configuration": "32-32-16-16",
+              "predicted": {
+                "accuracy": 0.5057816421656506,
+                "loss_pp": 0.3451057726784,
+                "median_seconds": 0.011434452608227737,
+                "feasible": true
+              },
+              "measured": {
+                "accuracy": 0.5050346599737062,
+                "loss_pp": 0.41980399187284,
+                "median_seconds": 0.022915647365152836,
+                "feasible": true
+              },
+              "feasibility_error": false
+            },
+            {
+              "configuration": "32-32-64-16",
+              "predicted": {
+                "accuracy": 0.5081122266045176,
+                "loss_pp": 0.1120473287917,
+                "median_seconds": 0.012537796050310145,
+                "feasible": true
+              },
+              "measured": {
+                "accuracy": 0.5074100633440899,
+                "loss_pp": 0.18226365483447,
+                "median_seconds": 0.02296198531985283,
+                "feasible": true
+              },
+              "feasibility_error": false
+            }
+          ]
+        },
+        "svd_only": {
+          "result": {
+            "configuration": "32-32-all-all",
+            "accuracy": 0.5091430620294012,
+            "loss_pp": 0.00896378630334,
+            "median_seconds": 0.02454440202564001,
+            "feasible": true,
+            "speedup": 2.472842605761758,
+            "evaluations": 16,
+            "gap_percent": 7.107609200532446
+          }
+        },
+        "symmetric": {
+          "result": {
+            "configuration": "32-32-16-16",
+            "accuracy": 0.5050346599737062,
+            "loss_pp": 0.41980399187284,
+            "median_seconds": 0.022915647365152836,
+            "feasible": true,
+            "speedup": 2.648602594323567,
+            "evaluations": 16,
+            "gap_percent": 0.0
+          }
+        },
+        "greedy": {
+          "result": {
+            "configuration": "64-64-all-all",
+            "accuracy": 0.5085604159196845,
+            "loss_pp": 0.06722839727501,
+            "median_seconds": 0.029410998336970806,
+            "feasible": true,
+            "speedup": 2.0636648360777494,
+            "evaluations": 16,
+            "gap_percent": 28.344610424121218
+          },
+          "moves": [
+            "exact-exact-all-all",
+            "exact-128-all-all",
+            "128-128-all-all",
+            "128-64-all-all",
+            "64-64-all-all"
+          ],
+          "stop": "budget"
+        }
+      },
+      "random": {
+        "percentiles": {
+          "median_seconds": {
+            "p10": 0.022956264205276966,
+            "p50": 0.024536894634366035,
+            "p90": 0.027799779549241066
+          },
+          "loss_pp": {
+            "p10": 0.010457750687220001,
+            "p50": 0.2196127644317,
+            "p90": 0.41831002748895
+          },
+          "speedup": {
+            "p10": 2.183270660633881,
+            "p50": 2.473599205049364,
+            "p90": 2.64391638461784
+          },
+          "gap_percent": {
+            "p10": 0.17724500415334046,
+            "p50": 7.074848217810259,
+            "p90": 21.313524799283606
+          }
+        },
+        "trials": 1000,
+        "dense_only": 0,
+        "exact_winner_hits": 54,
+        "median_example": {
+          "seed": 6,
+          "configuration": "64-32-16-64",
+          "accuracy": 0.5053185132066452,
+          "loss_pp": 0.39141866857894,
+          "median_seconds": 0.024536894634366035,
+          "feasible": true,
+          "speedup": 2.473599205049364,
+          "evaluations": 16,
+          "gap_percent": 7.074848217810259
+        }
+      },
+      "diagnostics": {
+        "by_changed_coordinates": {
+          "2": {
+            "same_layer": {
+              "count": 18,
+              "accuracy_mae_pp": 0.028302325272565834,
+              "time_mae_ms": 4.821485477603143,
+              "false_feasible": 0,
+              "false_infeasible": 0
+            },
+            "different_layers": {
+              "count": 36,
+              "accuracy_mae_pp": 0.029007808453843528,
+              "time_mae_ms": 0.02050389432244764,
+              "false_feasible": 0,
+              "false_infeasible": 0
+            }
+          },
+          "3": {
+            "same_layer": {
+              "count": 108,
+              "accuracy_mae_pp": 0.04945298770743472,
+              "time_mae_ms": 4.8220744787680845,
+              "false_feasible": 3,
+              "false_infeasible": 0
+            }
+          },
+          "4": {
+            "same_layer": {
+              "count": 81,
+              "accuracy_mae_pp": 0.055387346232327335,
+              "time_mae_ms": 9.646180810199837,
+              "false_feasible": 7,
+              "false_infeasible": 0
+            }
+          }
+        },
+        "one_rank_one_cap": {
+          "same_layer": {
+            "count": 18,
+            "accuracy_mae_pp": 0.028302325272565834,
+            "time_mae_ms": 4.821485477603143,
+            "false_feasible": 0,
+            "false_infeasible": 0,
+            "rows": [
+              {
+                "configuration": "32-exact-4-all",
+                "predicted": {
+                  "accuracy": 0.4979532687940719,
+                  "loss_pp": 1.12794310983627,
+                  "median_seconds": 0.034154356457293034,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.4975648380542608,
+                  "loss_pp": 1.16678618381738,
+                  "median_seconds": 0.04166215192526579,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.03884307398111,
+                "signed_time_error_ms": 7.507795467972755
+              },
+              {
+                "configuration": "32-exact-16-all",
+                "predicted": {
+                  "accuracy": 0.5054230907135173,
+                  "loss_pp": 0.38096091789173,
+                  "median_seconds": 0.03611380886286497,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5054529700011952,
+                  "loss_pp": 0.37797298912394,
+                  "median_seconds": 0.041823381558060646,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.00298792876779,
+                "signed_time_error_ms": 5.709572695195676
+              },
+              {
+                "configuration": "32-exact-64-all",
+                "predicted": {
+                  "accuracy": 0.5077536751523843,
+                  "loss_pp": 0.14790247400503,
+                  "median_seconds": 0.03721715230494738,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5074250029879288,
+                  "loss_pp": 0.18076969045058,
+                  "median_seconds": 0.04185133147984743,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.03286721644555,
+                "signed_time_error_ms": 4.63417917490005
+              },
+              {
+                "configuration": "64-exact-4-all",
+                "predicted": {
+                  "accuracy": 0.4974154416158718,
+                  "loss_pp": 1.18172582765628,
+                  "median_seconds": 0.036558203399181366,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.498222182383172,
+                  "loss_pp": 1.10105175092626,
+                  "median_seconds": 0.04304445441812277,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -0.08067407673002,
+                "signed_time_error_ms": 6.486251018941405
+              },
+              {
+                "configuration": "64-exact-16-all",
+                "predicted": {
+                  "accuracy": 0.5048852635353172,
+                  "loss_pp": 0.43474363571174,
+                  "median_seconds": 0.0385176558047533,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5055276682203896,
+                  "loss_pp": 0.3705031672045,
+                  "median_seconds": 0.0434003034606576,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.06424046850724,
+                "signed_time_error_ms": 4.8826476559043
+              },
+              {
+                "configuration": "64-exact-64-all",
+                "predicted": {
+                  "accuracy": 0.5072158479741842,
+                  "loss_pp": 0.20168519182504,
+                  "median_seconds": 0.03962099924683571,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5074548822756065,
+                  "loss_pp": 0.17778176168281,
+                  "median_seconds": 0.04361428041011095,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.02390343014223,
+                "signed_time_error_ms": 3.99328116327524
+              },
+              {
+                "configuration": "128-exact-4-all",
+                "predicted": {
+                  "accuracy": 0.4983118202462053,
+                  "loss_pp": 1.09208796462293,
+                  "median_seconds": 0.0416164780035615,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.49831182024620535,
+                  "loss_pp": 1.092087964622925,
+                  "median_seconds": 0.0459118252620101,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": -5e-15,
+                "signed_time_error_ms": 4.295347258448601
+              },
+              {
+                "configuration": "128-exact-16-all",
+                "predicted": {
+                  "accuracy": 0.5057816421656507,
+                  "loss_pp": 0.34510577267839,
+                  "median_seconds": 0.043575930409133434,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5057965818094897,
+                  "loss_pp": 0.34361180829449,
+                  "median_seconds": 0.04681756440550089,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.0014939643839,
+                "signed_time_error_ms": 3.241633996367456
+              },
+              {
+                "configuration": "128-exact-64-all",
+                "predicted": {
+                  "accuracy": 0.5081122266045177,
+                  "loss_pp": 0.11204732879169,
+                  "median_seconds": 0.044679273851215846,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.50794789052229,
+                  "loss_pp": 0.12848093701446,
+                  "median_seconds": 0.047356048598885536,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.01643360822277,
+                "signed_time_error_ms": 2.676774747669692
+              },
+              {
+                "configuration": "exact-32-all-4",
+                "predicted": {
+                  "accuracy": 0.506573443289112,
+                  "loss_pp": 0.26592566033226,
+                  "median_seconds": 0.03410929720848799,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5055127285765507,
+                  "loss_pp": 0.37199713158839,
+                  "median_seconds": 0.041611517779529095,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.10607147125613,
+                "signed_time_error_ms": 7.502220571041105
+              },
+              {
+                "configuration": "exact-32-all-16",
+                "predicted": {
+                  "accuracy": 0.509591251344568,
+                  "loss_pp": -0.03585514521333,
+                  "median_seconds": 0.03601508680731059,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5095016134815346,
+                  "loss_pp": -0.02689135891,
+                  "median_seconds": 0.04176586680114269,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.00896378630333,
+                "signed_time_error_ms": 5.750779993832104
+              },
+              {
+                "configuration": "exact-32-all-64",
+                "predicted": {
+                  "accuracy": 0.5095314927692124,
+                  "loss_pp": -0.02987928767778,
+                  "median_seconds": 0.03714182320982218,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5095464324130513,
+                  "loss_pp": -0.03137325206167,
+                  "median_seconds": 0.04180225729942322,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.00149396438389,
+                "signed_time_error_ms": 4.66043408960104
+              },
+              {
+                "configuration": "exact-64-all-4",
+                "predicted": {
+                  "accuracy": 0.5064838054260786,
+                  "loss_pp": 0.2748894466356,
+                  "median_seconds": 0.03657376952469349,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5059310386040397,
+                  "loss_pp": 0.33016612883949,
+                  "median_seconds": 0.043025411665439606,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.05527668220389,
+                "signed_time_error_ms": 6.451642140746116
+              },
+              {
+                "configuration": "exact-64-all-16",
+                "predicted": {
+                  "accuracy": 0.5095016134815346,
+                  "loss_pp": -0.02689135890999,
+                  "median_seconds": 0.03847955912351608,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5093820963308235,
+                  "loss_pp": -0.01493964383889,
+                  "median_seconds": 0.04334635101258755,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.0119517150711,
+                "signed_time_error_ms": 4.866791889071464
+              },
+              {
+                "configuration": "exact-64-all-64",
+                "predicted": {
+                  "accuracy": 0.509441854906179,
+                  "loss_pp": -0.02091550137444,
+                  "median_seconds": 0.03960629552602768,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5095016134815346,
+                  "loss_pp": -0.02689135891,
+                  "median_seconds": 0.04357959050685167,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.00597585753556,
+                "signed_time_error_ms": 3.97329498082399
+              },
+              {
+                "configuration": "exact-128-all-4",
+                "predicted": {
+                  "accuracy": 0.5068871758097288,
+                  "loss_pp": 0.23455240827059,
+                  "median_seconds": 0.04162880498915911,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5064091072068841,
+                  "loss_pp": 0.28235926855505,
+                  "median_seconds": 0.04588749818503857,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.04780686028446,
+                "signed_time_error_ms": 4.25869319587946
+              },
+              {
+                "configuration": "exact-128-all-16",
+                "predicted": {
+                  "accuracy": 0.5099049838651846,
+                  "loss_pp": -0.067228397275,
+                  "median_seconds": 0.04353459458798171,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5098004063583125,
+                  "loss_pp": -0.05677064658779,
+                  "median_seconds": 0.04677602369338274,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.01045775068721,
+                "signed_time_error_ms": 3.241429105401034
+              },
+              {
+                "configuration": "exact-128-all-64",
+                "predicted": {
+                  "accuracy": 0.5098452252898291,
+                  "loss_pp": -0.06125253973945,
+                  "median_seconds": 0.0446613309904933,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5098452252898291,
+                  "loss_pp": -0.06125253973945,
+                  "median_seconds": 0.047315300442278385,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.0,
+                "signed_time_error_ms": 2.653969451785085
+              }
+            ]
+          },
+          "different_layers": {
+            "count": 18,
+            "accuracy_mae_pp": 0.031041259976359724,
+            "time_mae_ms": 0.015923080758914056,
+            "false_feasible": 0,
+            "false_infeasible": 0,
+            "rows": [
+              {
+                "configuration": "32-exact-all-4",
+                "predicted": {
+                  "accuracy": 0.5059907971793952,
+                  "loss_pp": 0.32419027130394,
+                  "median_seconds": 0.03419478703290224,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5053633321381619,
+                  "loss_pp": 0.38693677542727,
+                  "median_seconds": 0.034167975187301636,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.06274650412333,
+                "signed_time_error_ms": -0.026811845600604
+              },
+              {
+                "configuration": "32-exact-all-16",
+                "predicted": {
+                  "accuracy": 0.5090086052348511,
+                  "loss_pp": 0.02240946575835,
+                  "median_seconds": 0.036100576631724834,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5091281223855624,
+                  "loss_pp": 0.01045775068722,
+                  "median_seconds": 0.03609927278012037,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.01195171507113,
+                "signed_time_error_ms": -0.001303851604466
+              },
+              {
+                "configuration": "32-exact-all-64",
+                "predicted": {
+                  "accuracy": 0.5089488466594956,
+                  "loss_pp": 0.0283853232939,
+                  "median_seconds": 0.03722731303423643,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5089787259471734,
+                  "loss_pp": 0.02539739452612,
+                  "median_seconds": 0.03720693662762642,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.00298792876778,
+                "signed_time_error_ms": -0.02037640661001
+              },
+              {
+                "configuration": "64-exact-all-4",
+                "predicted": {
+                  "accuracy": 0.505452970001195,
+                  "loss_pp": 0.37797298912395,
+                  "median_seconds": 0.03659863397479057,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.505333452850484,
+                  "loss_pp": 0.38992470419506,
+                  "median_seconds": 0.03658771235495806,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.01195171507111,
+                "signed_time_error_ms": -0.01092161983251
+              },
+              {
+                "configuration": "64-exact-all-16",
+                "predicted": {
+                  "accuracy": 0.508470778056651,
+                  "loss_pp": 0.07619218357836,
+                  "median_seconds": 0.03850442357361317,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5083960798374567,
+                  "loss_pp": 0.08366200549779,
+                  "median_seconds": 0.03852973133325577,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.00746982191943,
+                "signed_time_error_ms": 0.025307759642604
+              },
+              {
+                "configuration": "64-exact-all-64",
+                "predicted": {
+                  "accuracy": 0.5084110194812955,
+                  "loss_pp": 0.08216804111391,
+                  "median_seconds": 0.03963115997612476,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.50848571770049,
+                  "loss_pp": 0.07469821919446,
+                  "median_seconds": 0.039623537100851536,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -0.00746982191945,
+                "signed_time_error_ms": -0.007622875273224
+              },
+              {
+                "configuration": "128-exact-all-4",
+                "predicted": {
+                  "accuracy": 0.5063493486315286,
+                  "loss_pp": 0.2883351260906,
+                  "median_seconds": 0.041656908579170704,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5061850125493008,
+                  "loss_pp": 0.30476873431338,
+                  "median_seconds": 0.04164521396160126,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.01643360822278,
+                "signed_time_error_ms": -0.011694617569444
+              },
+              {
+                "configuration": "128-exact-all-16",
+                "predicted": {
+                  "accuracy": 0.5093671566869845,
+                  "loss_pp": -0.01344567945499,
+                  "median_seconds": 0.0435626981779933,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5090534241663679,
+                  "loss_pp": 0.01792757260667,
+                  "median_seconds": 0.04358931444585323,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.03137325206166,
+                "signed_time_error_ms": 0.02661626785993
+              },
+              {
+                "configuration": "128-exact-all-64",
+                "predicted": {
+                  "accuracy": 0.509307398111629,
+                  "loss_pp": -0.00746982191944,
+                  "median_seconds": 0.044689434580504894,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5093073981116291,
+                  "loss_pp": -0.00746982191945,
+                  "median_seconds": 0.04467648081481457,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": -1e-14,
+                "signed_time_error_ms": -0.012953765690324
+              },
+              {
+                "configuration": "exact-32-4-all",
+                "predicted": {
+                  "accuracy": 0.4985359149037887,
+                  "loss_pp": 1.06967849886459,
+                  "median_seconds": 0.03406886663287879,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.4978486912871997,
+                  "loss_pp": 1.13840086052349,
+                  "median_seconds": 0.03408932872116566,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.0687223616589,
+                "signed_time_error_ms": 0.020462088286875
+              },
+              {
+                "configuration": "exact-32-16-all",
+                "predicted": {
+                  "accuracy": 0.5060057368232341,
+                  "loss_pp": 0.32269630692005,
+                  "median_seconds": 0.03602831903845072,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5054977889327118,
+                  "loss_pp": 0.37349109597228,
+                  "median_seconds": 0.03605624474585056,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.05079478905223,
+                "signed_time_error_ms": 0.02792570739984
+              },
+              {
+                "configuration": "exact-32-64-all",
+                "predicted": {
+                  "accuracy": 0.5083363212621012,
+                  "loss_pp": 0.08963786303335,
+                  "median_seconds": 0.03713166248053313,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5077835544400622,
+                  "loss_pp": 0.14491454523724,
+                  "median_seconds": 0.037159944884479046,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.05527668220389,
+                "signed_time_error_ms": 0.028282403945916
+              },
+              {
+                "configuration": "exact-64-4-all",
+                "predicted": {
+                  "accuracy": 0.4984462770407553,
+                  "loss_pp": 1.07864228516793,
+                  "median_seconds": 0.03653333894908428,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.49811760487629975,
+                  "loss_pp": 1.111509501613485,
+                  "median_seconds": 0.036542230285704136,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.032867216445555,
+                "signed_time_error_ms": 0.008891336619851
+              },
+              {
+                "configuration": "exact-64-16-all",
+                "predicted": {
+                  "accuracy": 0.5059160989602007,
+                  "loss_pp": 0.33166009322339,
+                  "median_seconds": 0.03849279135465622,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.505482849288873,
+                  "loss_pp": 0.37498506035616,
+                  "median_seconds": 0.03848791588097811,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.04332496713277,
+                "signed_time_error_ms": -0.00487547367811
+              },
+              {
+                "configuration": "exact-64-64-all",
+                "predicted": {
+                  "accuracy": 0.5082466833990676,
+                  "loss_pp": 0.09860164933669,
+                  "median_seconds": 0.03959613479673863,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.50821680411139,
+                  "loss_pp": 0.10158957810446,
+                  "median_seconds": 0.03960312530398369,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.00298792876777,
+                "signed_time_error_ms": 0.00699050724506
+              },
+              {
+                "configuration": "exact-128-4-all",
+                "predicted": {
+                  "accuracy": 0.4988496474244054,
+                  "loss_pp": 1.03830524680292,
+                  "median_seconds": 0.04158837441354991,
+                  "feasible": false
+                },
+                "measured": {
+                  "accuracy": 0.498222182383172,
+                  "loss_pp": 1.10105175092626,
+                  "median_seconds": 0.04159859661012888,
+                  "feasible": false
+                },
+                "signed_loss_error_pp": 0.06274650412334,
+                "signed_time_error_ms": 0.010222196578975
+              },
+              {
+                "configuration": "exact-128-16-all",
+                "predicted": {
+                  "accuracy": 0.5063194693438507,
+                  "loss_pp": 0.29132305485838,
+                  "median_seconds": 0.04354782681912184,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5058264610971674,
+                  "loss_pp": 0.34062387952672,
+                  "median_seconds": 0.04353222716599703,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.04930082466834,
+                "signed_time_error_ms": -0.01559965312481
+              },
+              {
+                "configuration": "exact-128-64-all",
+                "predicted": {
+                  "accuracy": 0.5086500537827178,
+                  "loss_pp": 0.05826461097168,
+                  "median_seconds": 0.04465117026120425,
+                  "feasible": true
+                },
+                "measured": {
+                  "accuracy": 0.5082466833990678,
+                  "loss_pp": 0.09860164933668,
+                  "median_seconds": 0.04463141318410635,
+                  "feasible": true
+                },
+                "signed_loss_error_pp": 0.040337038365,
+                "signed_time_error_ms": -0.0197570770979
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
