@@ -1,0 +1,8 @@
+ranks: [exact, 64, 32, 16]
+caps: [all, 64, 16, 4]
+seeds: [101, 202, 303]
+tolerance_pp: 0.5
+paired_repeats: 10
+datasets:
+  arxiv: {warmup: 5, repeats: 20, prefix_key: [2, 0]}
+  products: {warmup: 2, repeats: 5, prefix_key: [0, 1]}
