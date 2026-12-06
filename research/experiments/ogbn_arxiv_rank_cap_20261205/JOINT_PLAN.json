@@ -1,0 +1,35 @@
+{
+  "plan": {
+    "initial": "exact-32-all-all",
+    "ordered_predictions": [
+      {
+        "configuration": "64-64-64-16",
+        "predicted": {
+          "accuracy": 0.7035359128382386,
+          "loss_pp": 0.42395158674226,
+          "median_seconds": 0.02102998830378056,
+          "feasible": true
+        }
+      },
+      {
+        "configuration": "64-64-64-64",
+        "predicted": {
+          "accuracy": 0.7041735181270067,
+          "loss_pp": 0.36019105786545,
+          "median_seconds": 0.02303590439260006,
+          "feasible": true
+        }
+      },
+      {
+        "configuration": "exact-32-16-64",
+        "predicted": {
+          "accuracy": 0.703166772934215,
+          "loss_pp": 0.46086557714462,
+          "median_seconds": 0.02550786174833775,
+          "feasible": true
+        }
+      }
+    ]
+  },
+  "committed_at_ns": 1796577291291298178
+}

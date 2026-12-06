@@ -1,0 +1,21 @@
+{
+  "job_id": 1649252,
+  "status": "DONE",
+  "host": "polus-c4-ib.bmc.hpc.cs.msu.ru",
+  "queue": "normal",
+  "submitted_at": "2026-12-05T23:41:45+03:00",
+  "started_at": "2026-12-06T20:11:53+03:00",
+  "ended_at": "2026-12-06T20:24:27+03:00",
+  "queue_seconds": 73808,
+  "wall_seconds": 754,
+  "lsf_run_seconds": 753,
+  "cpu_seconds": 727.85,
+  "lsf_max_memory_mb": 1891,
+  "empty_stderr": true,
+  "acceptance": "Job <1649252> is submitted to queue <normal>.",
+  "source_commit": "a668d2c0dd04a8bc9c98d5730e087d2787f18895",
+  "source_manifest_sha256": "0e09313568e08677c9041b0439af69b3f8897d7912e128075e6cf5cacff7f705",
+  "files_verified": 285,
+  "archive_sha256": "4d7e424724d57e74b7abb5de257b139aa203981f86410f6811d54343ea5ab75e",
+  "archive_path": "${GNN_ARTIFACT_ROOT}/ogbn-arxiv-rank-cap-20261205/collected/run.tar.gz"
+}

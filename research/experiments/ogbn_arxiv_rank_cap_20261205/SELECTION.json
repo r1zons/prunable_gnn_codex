@@ -1,0 +1,922 @@
+{
+  "sensitivity": {
+    "strategy": "sensitivity",
+    "seed": null,
+    "trace": [
+      {
+        "configuration": "exact-exact-all-all",
+        "phase": "dense",
+        "charged": true,
+        "distinct_so_far": 1,
+        "accuracy": 0.7077754287056612,
+        "median_seconds": 0.05981655418872833,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.5574056934565306
+      },
+      {
+        "configuration": "64-exact-all-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 2,
+        "accuracy": 0.7053927984160542,
+        "median_seconds": 0.04969548527151346,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.294050270691514
+      },
+      {
+        "configuration": "32-exact-all-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 3,
+        "accuracy": 0.6983455820665123,
+        "median_seconds": 0.04420576989650726,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1510313879698515
+      },
+      {
+        "configuration": "16-exact-all-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 4,
+        "accuracy": 0.5329037887177422,
+        "median_seconds": 0.04410045500844717,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1491467133164406
+      },
+      {
+        "configuration": "exact-64-all-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 5,
+        "accuracy": 0.7073391724554515,
+        "median_seconds": 0.04936933610588312,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.2861045934259892
+      },
+      {
+        "configuration": "exact-32-all-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 6,
+        "accuracy": 0.7054599147622403,
+        "median_seconds": 0.043747070245444775,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1395225916057825
+      },
+      {
+        "configuration": "exact-16-all-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 7,
+        "accuracy": 0.6992180945669317,
+        "median_seconds": 0.04366839583963156,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1373844556510448
+      },
+      {
+        "configuration": "exact-exact-64-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 8,
+        "accuracy": 0.7070595210130094,
+        "median_seconds": 0.05171939358115196,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 8.02506180666387
+      },
+      {
+        "configuration": "exact-exact-16-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 9,
+        "accuracy": 0.7055494032238219,
+        "median_seconds": 0.049692547880113125,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 5.456858731806278
+      },
+      {
+        "configuration": "exact-exact-4-all",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 10,
+        "accuracy": 0.6981777912010471,
+        "median_seconds": 0.04809654038399458,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 4.45141083933413
+      },
+      {
+        "configuration": "exact-exact-all-64",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 11,
+        "accuracy": 0.7077083123594752,
+        "median_seconds": 0.05170135200023651,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 8.002060160040855
+      },
+      {
+        "configuration": "exact-exact-all-16",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 12,
+        "accuracy": 0.7070707070707071,
+        "median_seconds": 0.04969543591141701,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 5.457026479765773
+      },
+      {
+        "configuration": "exact-exact-all-4",
+        "phase": "single",
+        "charged": true,
+        "distinct_so_far": 13,
+        "accuracy": 0.6995984205286531,
+        "median_seconds": 0.04810522682964802,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 4.450006913393736
+      },
+      {
+        "configuration": "64-64-64-16",
+        "phase": "joint",
+        "charged": true,
+        "distinct_so_far": 14,
+        "accuracy": 0.7040057272615412,
+        "median_seconds": 0.030456822365522385,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 2.408139856532216
+      },
+      {
+        "configuration": "64-64-64-64",
+        "phase": "joint",
+        "charged": true,
+        "distinct_so_far": 15,
+        "accuracy": 0.7046992628387977,
+        "median_seconds": 0.03133895993232727,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 2.4782901536673307
+      },
+      {
+        "configuration": "exact-32-16-64",
+        "phase": "joint",
+        "charged": true,
+        "distinct_so_far": 16,
+        "accuracy": 0.7045985883195185,
+        "median_seconds": 0.03177059628069401,
+        "cache_hit": false,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 2.508583327755332
+      }
+    ],
+    "result": {
+      "configuration": "64-64-64-16",
+      "accuracy": 0.7040057272615412,
+      "loss_pp": 0.376970144412,
+      "median_seconds": 0.030456822365522385,
+      "feasible": true,
+      "speedup": 1.96397882454217,
+      "evaluations": 16,
+      "initial": {
+        "configuration": "exact-32-all-all",
+        "accuracy": 0.7054599147622403,
+        "loss_pp": 0.23155139434209,
+        "median_seconds": 0.043747070245444775,
+        "feasible": true,
+        "speedup": 1.3673270884912987,
+        "evaluations": 13
+      },
+      "joint_improvement_seconds": 0.01329024787992239
+    },
+    "joint": [
+      {
+        "configuration": "64-64-64-16",
+        "predicted": {
+          "accuracy": 0.7035359128382386,
+          "loss_pp": 0.42395158674226,
+          "median_seconds": 0.02102998830378056,
+          "feasible": true
+        },
+        "measured": {
+          "accuracy": 0.7040057272615412,
+          "loss_pp": 0.376970144412,
+          "median_seconds": 0.030456822365522385,
+          "feasible": true
+        },
+        "feasibility_error": false
+      },
+      {
+        "configuration": "64-64-64-64",
+        "predicted": {
+          "accuracy": 0.7041735181270067,
+          "loss_pp": 0.36019105786545,
+          "median_seconds": 0.02303590439260006,
+          "feasible": true
+        },
+        "measured": {
+          "accuracy": 0.7046992628387977,
+          "loss_pp": 0.30761658668635,
+          "median_seconds": 0.03133895993232727,
+          "feasible": true
+        },
+        "feasibility_error": false
+      },
+      {
+        "configuration": "exact-32-16-64",
+        "predicted": {
+          "accuracy": 0.703166772934215,
+          "loss_pp": 0.46086557714462,
+          "median_seconds": 0.02550786174833775,
+          "feasible": true
+        },
+        "measured": {
+          "accuracy": 0.7045985883195185,
+          "loss_pp": 0.31768403861427,
+          "median_seconds": 0.03177059628069401,
+          "feasible": true
+        },
+        "feasibility_error": false
+      }
+    ],
+    "elapsed_seconds": 52.17706367187202,
+    "physical_evaluations": 16,
+    "physical_seconds": 51.952083975076675,
+    "standalone_point_seconds": 51.952083975076675,
+    "measurement_sha256": {
+      "exact-exact-all-all": "3f025227eaf24e30a1efb0125a703749891a7c39a9a4235bce3e759d3e520627",
+      "64-exact-all-all": "57b0e2d2e308dfd0fcdb66fc5942bf7c1bb82c113bb9acd6840bdd888eea8436",
+      "32-exact-all-all": "e881b83124af4182ed009199a195d762e8e20167617ff5f16dda503c42800391",
+      "16-exact-all-all": "b7d552cdac1fe0bf9364fa958c7f2468a5296b04ffecc29fac4816d8fa3b5a35",
+      "exact-64-all-all": "296160afd9b18d6ac6fb4b10652cf094c7164b0b801c42f1b8293bca23e89978",
+      "exact-32-all-all": "9276717c20c69534701183c64e04e6c82d78d1418e5d788643906c284fa92b55",
+      "exact-16-all-all": "af3330ee7e79a63b898c4ee3a9809f145bf1331f0aaf7e6ca53c14c14349f4d0",
+      "exact-exact-64-all": "6b866676cbc6adcccf091ddfb268fe8922c32a0543bcd450b89112f1a64c2019",
+      "exact-exact-16-all": "bcd088c4055227d886bd8fd9c28a62ef751f39551f0a2da6c68376bd3c4d99f9",
+      "exact-exact-4-all": "1809277f1dcb866f5267a5e00e4e41274edd47e05f28c5bcb030d2fcc43f6842",
+      "exact-exact-all-64": "0115f63abb3696df8b1161ae5edd406d2ab0ec9a7ff9b1c1ff44e623445ed385",
+      "exact-exact-all-16": "5f99abf7562d20e58c35bdb5d416e4118d688b855e1d98b3d26d59b0ef7e95b0",
+      "exact-exact-all-4": "734119ab17b289bbd8f242e9df955307fd3a5f3c34e12ef6d6cbbbfa56996109",
+      "64-64-64-16": "61ebf8c52acade7ea2d6846e313cfece41a7c51d145bb3c2900718c936617229",
+      "64-64-64-64": "6a01d645d8bdb259d0b4cf7568809102058f9cd63e21174ba000d6a3dd65120d",
+      "exact-32-16-64": "54b1a5288bf3edb13b4e4dd37d9f3e584f9cbe2ceeb14a7622720512fd0459ba"
+    }
+  },
+  "symmetric": {
+    "strategy": "symmetric",
+    "seed": null,
+    "trace": [
+      {
+        "configuration": "exact-exact-all-all",
+        "phase": "dense",
+        "charged": true,
+        "distinct_so_far": 1,
+        "accuracy": 0.7077754287056612,
+        "median_seconds": 0.05981655418872833,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.5574056934565306
+      },
+      {
+        "configuration": "exact-exact-64-64",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 2,
+        "accuracy": 0.7070483349553117,
+        "median_seconds": 0.04370767064392567,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 3.4415938686579466
+      },
+      {
+        "configuration": "exact-exact-16-16",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 3,
+        "accuracy": 0.7048223094734722,
+        "median_seconds": 0.03968500532209873,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 3.1207876596599817
+      },
+      {
+        "configuration": "exact-exact-4-4",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 4,
+        "accuracy": 0.6861751512914304,
+        "median_seconds": 0.036355236545205116,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 2.8517098519951105
+      },
+      {
+        "configuration": "64-64-all-all",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 5,
+        "accuracy": 0.704721634954193,
+        "median_seconds": 0.03928825072944164,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.0235764048993587
+      },
+      {
+        "configuration": "64-64-64-64",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 6,
+        "accuracy": 0.7046992628387977,
+        "median_seconds": 0.03133895993232727,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 2.4782901536673307
+      },
+      {
+        "configuration": "64-64-16-16",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 7,
+        "accuracy": 0.7023949349530745,
+        "median_seconds": 0.029571106657385826,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 2.330314790830016
+      },
+      {
+        "configuration": "64-64-4-4",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 8,
+        "accuracy": 0.6845643589829636,
+        "median_seconds": 0.02798462100327015,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 2.1977030001580715
+      },
+      {
+        "configuration": "32-32-all-all",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 9,
+        "accuracy": 0.6979093258163026,
+        "median_seconds": 0.02814315538853407,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 0.7337282821536064
+      },
+      {
+        "configuration": "32-32-64-64",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 10,
+        "accuracy": 0.6973835811045114,
+        "median_seconds": 0.024299723096191883,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.9266588911414146
+      },
+      {
+        "configuration": "32-32-16-16",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 11,
+        "accuracy": 0.6958399051422307,
+        "median_seconds": 0.023658190853893757,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.8689235728234053
+      },
+      {
+        "configuration": "32-32-4-4",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 12,
+        "accuracy": 0.67651039744063,
+        "median_seconds": 0.022895382717251778,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.8008874282240868
+      },
+      {
+        "configuration": "16-16-all-all",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 13,
+        "accuracy": 0.5686096848887546,
+        "median_seconds": 0.027979839593172073,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 0.729690058156848
+      },
+      {
+        "configuration": "16-16-64-64",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 14,
+        "accuracy": 0.5683859637348009,
+        "median_seconds": 0.022979605942964554,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.8237731792032719
+      },
+      {
+        "configuration": "16-16-16-16",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 15,
+        "accuracy": 0.568665615177243,
+        "median_seconds": 0.022150227800011635,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.7521364074200392
+      },
+      {
+        "configuration": "16-16-4-4",
+        "phase": "symmetric",
+        "charged": true,
+        "distinct_so_far": 16,
+        "accuracy": 0.5592916988265826,
+        "median_seconds": 0.021392672322690487,
+        "cache_hit": false,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.6833543181419373
+      }
+    ],
+    "result": {
+      "configuration": "64-64-64-64",
+      "accuracy": 0.7046992628387977,
+      "loss_pp": 0.30761658668635,
+      "median_seconds": 0.03133895993232727,
+      "feasible": true,
+      "speedup": 1.9086962144849418,
+      "evaluations": 16
+    },
+    "elapsed_seconds": 27.512157132849097,
+    "physical_evaluations": 14,
+    "physical_seconds": 27.284837713465095,
+    "standalone_point_seconds": 31.320533560588956,
+    "measurement_sha256": {
+      "exact-exact-all-all": "3f025227eaf24e30a1efb0125a703749891a7c39a9a4235bce3e759d3e520627",
+      "exact-exact-64-64": "56fd1ca0e149c99bb60f73da64a1cf9e8b664780216adc2c9498b11c66b975ca",
+      "exact-exact-16-16": "45a1cdddfc3368416ac53ec3187c11849d7ca5b6a728ace4fd81ae761aace951",
+      "exact-exact-4-4": "3da245e883d495a4b990e9ad7d3f7b3ad76131c16073c1af658d3cc6678227f6",
+      "64-64-all-all": "b74be6d4b2dfd1a62e9d8d9f54e13cb2292bb8880d7f62d6c43673e8ce273af1",
+      "64-64-64-64": "6a01d645d8bdb259d0b4cf7568809102058f9cd63e21174ba000d6a3dd65120d",
+      "64-64-16-16": "961d33ca9fba5be3d27502af8a21962f9d5f7636897d4fe378cad0dd6e334701",
+      "64-64-4-4": "b8c676b99c9b907257c89a1a465d2cc9d9fd3c7ceda0da3e56b15d40f46fabe4",
+      "32-32-all-all": "1d229210fe925b3ae042afcfe40ac9ff6785544d52e8f543106e473710b6e2d8",
+      "32-32-64-64": "f2b82b2d215fbfb3fadb154fde97af6f422041aacd1ace842273fdd9d6ee2eff",
+      "32-32-16-16": "f9d8722343d1774c376beb8ec9f394519dfb5668d1e0fd2fcbff79b9733af922",
+      "32-32-4-4": "2ee65964f0e508a4f9c7f4a385d5c312aaad56e99c9ca9423ce1ff3aa854cd70",
+      "16-16-all-all": "7925a7547b81758b211ff0c7bba5e6e7ac1e9a8c53c738dc1a8a0d1782501149",
+      "16-16-64-64": "3625d9cb1763caed1c167c6b34290118223ac926172f46450419c236a67ffd25",
+      "16-16-16-16": "f85bd4aad498d7da0248d12117292669b52fc968d170d009fa65f1a471532fc6",
+      "16-16-4-4": "03ceb263d5e581c149cfef387db917558ef3546dd95874b338648f23af89f8e3"
+    }
+  },
+  "svd_only": {
+    "strategy": "svd_only",
+    "seed": null,
+    "trace": [
+      {
+        "configuration": "exact-exact-all-all",
+        "phase": "dense",
+        "charged": true,
+        "distinct_so_far": 1,
+        "accuracy": 0.7077754287056612,
+        "median_seconds": 0.05981655418872833,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.5574056934565306
+      },
+      {
+        "configuration": "exact-64-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 2,
+        "accuracy": 0.7073391724554515,
+        "median_seconds": 0.04936933610588312,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.2861045934259892
+      },
+      {
+        "configuration": "exact-32-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 3,
+        "accuracy": 0.7054599147622403,
+        "median_seconds": 0.043747070245444775,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1395225916057825
+      },
+      {
+        "configuration": "exact-16-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 4,
+        "accuracy": 0.6992180945669317,
+        "median_seconds": 0.04366839583963156,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1373844556510448
+      },
+      {
+        "configuration": "64-exact-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 5,
+        "accuracy": 0.7053927984160542,
+        "median_seconds": 0.04969548527151346,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.294050270691514
+      },
+      {
+        "configuration": "64-64-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 6,
+        "accuracy": 0.704721634954193,
+        "median_seconds": 0.03928825072944164,
+        "cache_hit": true,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.0235764048993587
+      },
+      {
+        "configuration": "64-32-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 7,
+        "accuracy": 0.704084029665425,
+        "median_seconds": 0.033649954944849014,
+        "cache_hit": false,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.8772683162242174
+      },
+      {
+        "configuration": "64-16-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 8,
+        "accuracy": 0.6981442330279539,
+        "median_seconds": 0.03355508018285036,
+        "cache_hit": false,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.8744523543864489
+      },
+      {
+        "configuration": "32-exact-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 9,
+        "accuracy": 0.6983455820665123,
+        "median_seconds": 0.04420576989650726,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1510313879698515
+      },
+      {
+        "configuration": "32-64-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 10,
+        "accuracy": 0.6976744186046512,
+        "median_seconds": 0.03376825153827667,
+        "cache_hit": false,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.8800492119044065
+      },
+      {
+        "configuration": "32-32-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 11,
+        "accuracy": 0.6979093258163026,
+        "median_seconds": 0.02814315538853407,
+        "cache_hit": true,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 0.7337282821536064
+      },
+      {
+        "configuration": "32-16-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 12,
+        "accuracy": 0.6894862243699453,
+        "median_seconds": 0.028065604157745838,
+        "cache_hit": false,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.731808241456747
+      },
+      {
+        "configuration": "16-exact-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 13,
+        "accuracy": 0.5329037887177422,
+        "median_seconds": 0.04410045500844717,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1491467133164406
+      },
+      {
+        "configuration": "16-64-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 14,
+        "accuracy": 0.5247491526561294,
+        "median_seconds": 0.03370311018079519,
+        "cache_hit": false,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.8783525489270687
+      },
+      {
+        "configuration": "16-32-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 15,
+        "accuracy": 0.5283063190039934,
+        "median_seconds": 0.028066452592611313,
+        "cache_hit": false,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.7318230029195547
+      },
+      {
+        "configuration": "16-16-all-all",
+        "phase": "svd_only",
+        "charged": true,
+        "distinct_so_far": 16,
+        "accuracy": 0.5686096848887546,
+        "median_seconds": 0.027979839593172073,
+        "cache_hit": true,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 0.729690058156848
+      }
+    ],
+    "result": {
+      "configuration": "64-32-all-all",
+      "accuracy": 0.704084029665425,
+      "loss_pp": 0.36913990402362,
+      "median_seconds": 0.033649954944849014,
+      "feasible": true,
+      "speedup": 1.777611717066646,
+      "evaluations": 16
+    },
+    "elapsed_seconds": 5.016478139907122,
+    "physical_evaluations": 6,
+    "physical_seconds": 4.973753675818443,
+    "standalone_point_seconds": 16.17539412714541,
+    "measurement_sha256": {
+      "exact-exact-all-all": "3f025227eaf24e30a1efb0125a703749891a7c39a9a4235bce3e759d3e520627",
+      "exact-64-all-all": "296160afd9b18d6ac6fb4b10652cf094c7164b0b801c42f1b8293bca23e89978",
+      "exact-32-all-all": "9276717c20c69534701183c64e04e6c82d78d1418e5d788643906c284fa92b55",
+      "exact-16-all-all": "af3330ee7e79a63b898c4ee3a9809f145bf1331f0aaf7e6ca53c14c14349f4d0",
+      "64-exact-all-all": "57b0e2d2e308dfd0fcdb66fc5942bf7c1bb82c113bb9acd6840bdd888eea8436",
+      "64-64-all-all": "b74be6d4b2dfd1a62e9d8d9f54e13cb2292bb8880d7f62d6c43673e8ce273af1",
+      "64-32-all-all": "4e1e780b5d5ea7cd82fa140a681288d7481731c3fbed21690bacdb015b26cb26",
+      "64-16-all-all": "7f5154e269acb230c67658fbfd0752110a017cc58f77f0500eda24c56849c9f5",
+      "32-exact-all-all": "e881b83124af4182ed009199a195d762e8e20167617ff5f16dda503c42800391",
+      "32-64-all-all": "0d3ebe84278020019b670e53f43193b96da93aabbfc5f09413ad27116ef35e4e",
+      "32-32-all-all": "1d229210fe925b3ae042afcfe40ac9ff6785544d52e8f543106e473710b6e2d8",
+      "32-16-all-all": "dfdd83fb153f50f4132e20699a1df8402252ba3c1341b7f700512aba584c05a2",
+      "16-exact-all-all": "b7d552cdac1fe0bf9364fa958c7f2468a5296b04ffecc29fac4816d8fa3b5a35",
+      "16-64-all-all": "0a5d26f149ae806d84e36deef872ebbe60a0a7d2889807165ec35d228d863e43",
+      "16-32-all-all": "6ecb398db111d1a66d9e805158f7a237c5d3393d0ae59b40542d4ffd82f1005c",
+      "16-16-all-all": "7925a7547b81758b211ff0c7bba5e6e7ac1e9a8c53c738dc1a8a0d1782501149"
+    }
+  },
+  "greedy": {
+    "strategy": "greedy",
+    "seed": null,
+    "trace": [
+      {
+        "configuration": "exact-exact-all-all",
+        "phase": "dense",
+        "charged": true,
+        "distinct_so_far": 1,
+        "accuracy": 0.7077754287056612,
+        "median_seconds": 0.05981655418872833,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.5574056934565306
+      },
+      {
+        "configuration": "64-exact-all-all",
+        "phase": "neighbor_of:exact-exact-all-all",
+        "charged": true,
+        "distinct_so_far": 2,
+        "accuracy": 0.7053927984160542,
+        "median_seconds": 0.04969548527151346,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.294050270691514
+      },
+      {
+        "configuration": "exact-64-all-all",
+        "phase": "neighbor_of:exact-exact-all-all",
+        "charged": true,
+        "distinct_so_far": 3,
+        "accuracy": 0.7073391724554515,
+        "median_seconds": 0.04936933610588312,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.2861045934259892
+      },
+      {
+        "configuration": "exact-exact-64-all",
+        "phase": "neighbor_of:exact-exact-all-all",
+        "charged": true,
+        "distinct_so_far": 4,
+        "accuracy": 0.7070595210130094,
+        "median_seconds": 0.05171939358115196,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 8.02506180666387
+      },
+      {
+        "configuration": "exact-exact-all-64",
+        "phase": "neighbor_of:exact-exact-all-all",
+        "charged": true,
+        "distinct_so_far": 5,
+        "accuracy": 0.7077083123594752,
+        "median_seconds": 0.05170135200023651,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 8.002060160040855
+      },
+      {
+        "configuration": "64-64-all-all",
+        "phase": "neighbor_of:exact-64-all-all",
+        "charged": true,
+        "distinct_so_far": 6,
+        "accuracy": 0.704721634954193,
+        "median_seconds": 0.03928825072944164,
+        "cache_hit": true,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 1.0235764048993587
+      },
+      {
+        "configuration": "exact-32-all-all",
+        "phase": "neighbor_of:exact-64-all-all",
+        "charged": true,
+        "distinct_so_far": 7,
+        "accuracy": 0.7054599147622403,
+        "median_seconds": 0.043747070245444775,
+        "cache_hit": true,
+        "evaluated_in": "sensitivity",
+        "measurement_seconds": 1.1395225916057825
+      },
+      {
+        "configuration": "exact-64-64-all",
+        "phase": "neighbor_of:exact-64-all-all",
+        "charged": true,
+        "distinct_so_far": 8,
+        "accuracy": 0.7067463113974742,
+        "median_seconds": 0.041340033523738384,
+        "cache_hit": false,
+        "evaluated_in": "greedy",
+        "measurement_seconds": 3.2478520292788744
+      },
+      {
+        "configuration": "exact-64-all-64",
+        "phase": "neighbor_of:exact-64-all-all",
+        "charged": true,
+        "distinct_so_far": 9,
+        "accuracy": 0.7072720561092654,
+        "median_seconds": 0.04537358693778515,
+        "cache_hit": false,
+        "evaluated_in": "greedy",
+        "measurement_seconds": 3.5621020011603832
+      },
+      {
+        "configuration": "32-64-all-all",
+        "phase": "neighbor_of:64-64-all-all",
+        "charged": true,
+        "distinct_so_far": 10,
+        "accuracy": 0.6976744186046512,
+        "median_seconds": 0.03376825153827667,
+        "cache_hit": true,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.8800492119044065
+      },
+      {
+        "configuration": "64-32-all-all",
+        "phase": "neighbor_of:64-64-all-all",
+        "charged": true,
+        "distinct_so_far": 11,
+        "accuracy": 0.704084029665425,
+        "median_seconds": 0.033649954944849014,
+        "cache_hit": true,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.8772683162242174
+      },
+      {
+        "configuration": "64-64-64-all",
+        "phase": "neighbor_of:64-64-all-all",
+        "charged": true,
+        "distinct_so_far": 12,
+        "accuracy": 0.7047663791849839,
+        "median_seconds": 0.03530113399028778,
+        "cache_hit": false,
+        "evaluated_in": "greedy",
+        "measurement_seconds": 2.772547932341695
+      },
+      {
+        "configuration": "64-64-all-64",
+        "phase": "neighbor_of:64-64-all-all",
+        "charged": true,
+        "distinct_so_far": 13,
+        "accuracy": 0.704654518608007,
+        "median_seconds": 0.035300252959132195,
+        "cache_hit": false,
+        "evaluated_in": "greedy",
+        "measurement_seconds": 2.772606562823057
+      },
+      {
+        "configuration": "32-32-all-all",
+        "phase": "neighbor_of:64-32-all-all",
+        "charged": true,
+        "distinct_so_far": 14,
+        "accuracy": 0.6979093258163026,
+        "median_seconds": 0.02814315538853407,
+        "cache_hit": true,
+        "evaluated_in": "symmetric",
+        "measurement_seconds": 0.7337282821536064
+      },
+      {
+        "configuration": "64-16-all-all",
+        "phase": "neighbor_of:64-32-all-all",
+        "charged": true,
+        "distinct_so_far": 15,
+        "accuracy": 0.6981442330279539,
+        "median_seconds": 0.03355508018285036,
+        "cache_hit": true,
+        "evaluated_in": "svd_only",
+        "measurement_seconds": 0.8744523543864489
+      },
+      {
+        "configuration": "64-32-64-all",
+        "phase": "neighbor_of:64-32-all-all",
+        "charged": true,
+        "distinct_so_far": 16,
+        "accuracy": 0.704229448415495,
+        "median_seconds": 0.02967951074242592,
+        "cache_hit": false,
+        "evaluated_in": "greedy",
+        "measurement_seconds": 2.3339094296097755
+      }
+    ],
+    "result": {
+      "configuration": "64-32-64-all",
+      "accuracy": 0.704229448415495,
+      "loss_pp": 0.35459802901662,
+      "median_seconds": 0.02967951074242592,
+      "feasible": true,
+      "speedup": 2.0154157764879344,
+      "evaluations": 16
+    },
+    "moves": [
+      "exact-exact-all-all",
+      "exact-64-all-all",
+      "64-64-all-all",
+      "64-32-all-all",
+      "64-32-64-all"
+    ],
+    "stop": "budget",
+    "elapsed_seconds": 14.782406955957413,
+    "physical_evaluations": 5,
+    "physical_seconds": 14.689017955213785,
+    "standalone_point_seconds": 40.382297640666366,
+    "measurement_sha256": {
+      "exact-exact-all-all": "3f025227eaf24e30a1efb0125a703749891a7c39a9a4235bce3e759d3e520627",
+      "64-exact-all-all": "57b0e2d2e308dfd0fcdb66fc5942bf7c1bb82c113bb9acd6840bdd888eea8436",
+      "exact-64-all-all": "296160afd9b18d6ac6fb4b10652cf094c7164b0b801c42f1b8293bca23e89978",
+      "exact-exact-64-all": "6b866676cbc6adcccf091ddfb268fe8922c32a0543bcd450b89112f1a64c2019",
+      "exact-exact-all-64": "0115f63abb3696df8b1161ae5edd406d2ab0ec9a7ff9b1c1ff44e623445ed385",
+      "64-64-all-all": "b74be6d4b2dfd1a62e9d8d9f54e13cb2292bb8880d7f62d6c43673e8ce273af1",
+      "exact-32-all-all": "9276717c20c69534701183c64e04e6c82d78d1418e5d788643906c284fa92b55",
+      "exact-64-64-all": "49b9f877bbc0ea444832b27a8a4782330007a6d21e4529aa6abf3f06e4414c3e",
+      "exact-64-all-64": "8b4e6e7deb7d8557c8d48c8da3e272e8c0b0c3b915dc58d964295aa63df152a6",
+      "32-64-all-all": "0d3ebe84278020019b670e53f43193b96da93aabbfc5f09413ad27116ef35e4e",
+      "64-32-all-all": "4e1e780b5d5ea7cd82fa140a681288d7481731c3fbed21690bacdb015b26cb26",
+      "64-64-64-all": "3cddbe6936bb69b8232b40b9f03afff92eed1f44b89dc0a0f887bc38d59cd94f",
+      "64-64-all-64": "a5b61b1b482f89f852c86a877cf1d6a33b3f7e24665f38e172c5295eb9e4349d",
+      "32-32-all-all": "1d229210fe925b3ae042afcfe40ac9ff6785544d52e8f543106e473710b6e2d8",
+      "64-16-all-all": "7f5154e269acb230c67658fbfd0752110a017cc58f77f0500eda24c56849c9f5",
+      "64-32-64-all": "ef00485b13195ccbba383719085cf32d21a1c890b25e639b2c59bdd0296cc4ea"
+    }
+  }
+}
