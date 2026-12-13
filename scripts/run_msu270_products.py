@@ -196,7 +196,9 @@ def choose(cfg, out):
     assert len(rows) == 736
     choices, groups = {}, {}
     points = {}
-    orders = (tuple(cfg["products"]["ranks"]),)*2+(tuple(cfg["caps"]),)*2
+    rank_order = ("exact", *sorted((x for x in cfg["products"]["ranks"] if x != "exact"), reverse=True))
+    cap_order = ("all", *sorted((x for x in cfg["caps"] if x != "all"), reverse=True))
+    orders = (rank_order,rank_order,cap_order,cap_order)
     for condition in product(*orders):
         seeds = [None] if condition[2:] == ("all","all") else cfg["seeds"]
         cases = [rows[f"{key(condition)}-{seed}"] for seed in seeds]
