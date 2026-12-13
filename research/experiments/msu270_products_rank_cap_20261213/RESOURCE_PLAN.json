@@ -1,0 +1,19 @@
+{
+  "grid_rows": 736,
+  "groups": 46,
+  "graph_pair_upper_count": 9,
+  "max_row_seconds": 3.474673852324486,
+  "max_two_graph_build_seconds": 42.87267831340432,
+  "max_transfer_seconds": 0.5109306052327156,
+  "max_graph_evidence_seconds": 2.6025435850024223,
+  "safety_multiplier": 1.2,
+  "fixed_overhead_seconds": 600,
+  "grouped_forecast_minutes": 72,
+  "ungrouped_forecast_minutes": 658,
+  "requested_minutes": 90,
+  "pilot_job_id": 352789,
+  "gpu_slots": 1,
+  "cpus": 8,
+  "memory_gib": 64,
+  "node": "cn17"
+}
