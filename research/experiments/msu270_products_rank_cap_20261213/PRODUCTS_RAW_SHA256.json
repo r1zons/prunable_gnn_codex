@@ -1,0 +1,11 @@
+{
+  "split/sales_ranking/test.csv.gz": "74ba8a09d15f8e3e76d8010ebbe4bc9381db25108d83b3f8b7705711d5e8cc3d",
+  "split/sales_ranking/train.csv.gz": "55482384adc5e4568d28f2fc3595a1b59259f8662f9f285a41fdd4df1f02c4e7",
+  "split/sales_ranking/valid.csv.gz": "b91b2cb8cdfb7241fe997c1ef14611a9bd3e04f4b0ea0de28d2041200df592cd",
+  "raw/node-label.csv.gz": "484e7598f6aee524772878d544153762125f98e9da6fd4278bdc1941e82f6330",
+  "raw/num-node-list.csv.gz": "f66e2bf09ebe87dc4e35d91d270399f3892fd370671e72b43d18bdafb4a127d5",
+  "raw/num-edge-list.csv.gz": "a5a7a52da218dcacecc4005fbac865ade2679bab115366d4443131d57eb1cce7",
+  "raw/node-feat.csv.gz": "7b7d862087d183c9da85383a2b8b23203754ab745c3ba1868d04388728e8ec78",
+  "raw/edge.csv.gz": "e65dc2c030e09d727005ea631c6ab3e80d7994e722f376a97a497278e66bf6ad",
+  "RELEASE_v1.txt": "20e3f58547c4d9a0cb8415731b7d1f40edbc04422fba9e6a5de214c334049c46"
+}
