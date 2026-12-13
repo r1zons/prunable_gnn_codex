@@ -55,11 +55,12 @@ def supported_seed(condition, seed):
 class Dataset:
     """One graph and two checkpoint-aligned inference views."""
 
-    def __init__(self, dataset, cfg, out):
+    def __init__(self, dataset, cfg, out, *, job_id=None):
         self.dataset, self.cfg = dataset, cfg[dataset]
         self.seeds = cfg["seeds"]
         self.timing_cfg = {**self.cfg, "paired_repeats": cfg["paired_repeats"]}
-        self.provenance = dict(dataset=dataset, host=platform.node(), job=os.environ["LSB_JOBID"],
+        self.provenance = dict(dataset=dataset, host=platform.node(),
+                               job=os.environ["LSB_JOBID"] if job_id is None else job_id,
                                gpu=torch.cuda.get_device_name(DEVICE), torch=str(torch.__version__),
                                cuda=torch.version.cuda, source_manifest_sha256=sha(Path("source.sha256")))
         started = time.perf_counter()
