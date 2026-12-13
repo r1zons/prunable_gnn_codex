@@ -4,7 +4,7 @@ import csv
 from decimal import Decimal
 import gzip
 from hashlib import sha256
-from itertools import product
+from itertools import combinations, product
 import json
 import math
 from pathlib import Path
@@ -55,6 +55,11 @@ def check_timing(timing):
 
 
 def load_a100(raw, out):
+    source = read(raw/"stage-data.json")
+    expected_raw = read(Path("research/experiments/msu270_products_rank_cap_20261213/PRODUCTS_RAW_SHA256.json"))
+    assert source["raw_sha256"] == expected_raw
+    assert source["split_sha256"] == "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40"
+    assert source["shapes"] == {"x":[2449029,100],"edge_index":[2,123718280],"y":[2449029,1]}
     pilot=read(raw/"results/pilot/PILOT.json")
     assert pilot["accepted"] and not pilot["mismatches"] and pilot["parity"]["verified"]
     assert pilot["parity"]["historical_correctness_mask_equal"]
@@ -72,16 +77,21 @@ def load_a100(raw, out):
         for path in (raw/"results"/phase).glob("environment-*.json"):
             record=read(path)
             assert record["source_sha256"]==sha(manifest)
+            inputs=read(path.with_name(f"inputs-{record['job']}.json"))
+            assert inputs["tensor_sha256"]=="a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76"
+            assert inputs["cache_sha256"]==source["cache_sha256"] and inputs["split_sha256"]==source["split_sha256"]
+            assert inputs["original_edges"]=={"full":123718152}
             environments.append(record)
     env_by_job={r["job"]:r for r in environments}
     assert all(not r["tf32"] and not r["amp"] and "A100" in r["gpu"] and not r["other_compute_processes"]
                for r in environments)
     assert len({(e["gpu"],e["torch"],e["cuda"]) for e in environments})==1
-    old_edges={}
+    old_edges, old_correct={},{}
     with (P100/"products_runs.csv").open() as stream:
         for record in csv.DictReader(stream):
             seed=int(record["seed"]) if record["seed"] else None
             old_edges[record["config"],seed]=[int(record[f"full_edges_{layer}"]) for layer in (1,2)]
+            old_correct[record["config"],seed]=int(record["correct"])
     cases, identities={},{}
     for path in (directory/"grid").glob("*.json"):
         row=read(path)
@@ -100,6 +110,7 @@ def load_a100(raw, out):
     config_rows, run_rows = [], []
     points={}
     groups={}
+    quality_changes=[]
     for point in product(RANKS,RANKS,CAPS,CAPS):
         seeds=[None] if point[2:]==DENSE[2:] else [101,202,303]
         observations=[cases[point,s] for s in seeds]
@@ -109,6 +120,11 @@ def load_a100(raw, out):
         loss=100*(36193/39323-acc)
         total_correct=sum(r["validation"]["correct"] for r in observations)
         feasible=200*(len(seeds)*36193-total_correct)<=len(seeds)*39323
+        prior_correct=[old_correct[key(point),s] for s in seeds]
+        prior_feasible=200*(len(seeds)*36193-sum(prior_correct))<=len(seeds)*39323
+        quality_changes.append(dict(config=key(point),old_correct=prior_correct,new_correct=[o["validation"]["correct"]
+                                                                                          for o in observations],
+                                    old_feasible=prior_feasible,new_feasible=feasible))
         config_rows.append(dict(name=key(point),config=repr(point),status="OK",accuracy=acc,macro_f1=average_f1,
                                 median_seconds=sec,loss_pp=loss,within_tolerance=feasible))
         points[point]=Measurement(Decimal(str(acc)),Decimal(str(sec)))
@@ -129,10 +145,19 @@ def load_a100(raw, out):
         assert frozen["choices"][method]==execute(method,(RANKS,RANKS,CAPS,CAPS),points.__getitem__)
     write_csv(out/"a100_grid.csv",config_rows)
     write_csv(out/"a100_runs.csv",run_rows)
+    write_csv(out/"validation_transfer.csv",quality_changes)
     pairs=[]
+    finalists=list(dict.fromkeys(frozen["choices"][name]["result"]["configuration"]
+                                  for name in ("transfer","sensitivity","oracle")))
+    expected_pairs=set(combinations(finalists,2))
+    seen_pairs=set()
     for path in sorted(directory.glob("paired-*.json")):
         evidence=read(path)
         first,second=(evidence[k] for k in ("first","second"))
+        assert (first,second) in expected_pairs and (first,second) not in seen_pairs
+        seen_pairs.add((first,second))
+        pair_seeds=[None] if first.endswith("-all-all") and second.endswith("-all-all") else [101,202,303]
+        assert [sample["seed"] for sample in evidence["samples"]]==pair_seeds
         for sample in evidence["samples"]:
             times=sample["timing"]
             blocks=sample["blocks"]
@@ -152,6 +177,7 @@ def load_a100(raw, out):
                               practical_tie=evidence["practical_tie"],all_deltas_ms=differences))
     if pairs:
         write_csv(out/"paired.csv",pairs)
+    assert seen_pairs==expected_pairs
     profiles=[]
     for path in sorted(directory.glob("profile-*.json")):
         row=read(path)
@@ -166,20 +192,23 @@ def load_a100(raw, out):
                                  next(s["stage_ms"] for s in stages if (s["layer"],s["operation"])==(layer,name))
                                  for stages in row["passes"]) for layer,name in
                                  [(s["layer"],s["operation"]) for s in row["passes"][0]]}))
+    expected_profiles={key(DENSE),"64-32-all-all","exact-exact-4-64",key(TRANSFER),key(oracle)}
+    assert {row["config"] for row in profiles}==expected_profiles
     write_csv(out/"profiles.csv",profiles)
-    return dict(pilot=pilot,environments=environments,deterministic_choices=frozen["choices"],
+    return dict(pilot=pilot,environments=environments,input_provenance=source,deterministic_choices=frozen["choices"],
                 case_count=len(cases),total_graph_seconds=sum(r["graph_seconds"] for r in run_rows),
                 total_transfer_seconds=sum(r["transfer_seconds"] for r in run_rows),
                 total_graph_evidence_seconds=sum(r["graph_evidence_seconds"] for r in run_rows),
                 pairs=pairs,profiles=profiles)
 
 
-def scatter_and_queries(out, results, metrics):
+def scatter_and_queries(out, metrics):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig,axes=plt.subplots(1,2,figsize=(11.5,4.7))
+    fig,axes=plt.subplots(1,2,figsize=(11.5,5.0))
+    fig.suptitle("ogbn-products · Парето-фронты на P100 и A100", fontsize=15, weight="bold")
     styles={"dense":("Dense","#222222","o"),"transfer":("Перенос P100","#AA5724","s"),
             "sensitivity":("Выбор 16 проб","#5D4090","D"),"exhaustive":("Минимум сетки","#136855","*")}
     for ax,(device,path) in zip(axes, (("P100",P100/"products_grid.csv"),("A100",out/"a100_grid.csv"))):
@@ -198,11 +227,27 @@ def scatter_and_queries(out, results, metrics):
         for tag,(label,color,marker) in styles.items():
             ax.scatter(*rows[choices[tag]["configuration"]],marker=marker,s=90,color=color,
                        edgecolor="white",linewidth=.7,zorder=6,label=label)
-        ax.set(title=device,xlabel="Полный проход, мс",ylabel="Validation accuracy, %")
+        if device=="A100":
+            inset=ax.inset_axes([.51,.10,.46,.39])
+            local=rows[choices["sensitivity"]["configuration"]]
+            oracle=rows[choices["exhaustive"]["configuration"]]
+            cut=rows[key(DENSE)][1]-.5
+            inset.scatter(*zip(*rows.values()),s=8,color="#88A1AD",alpha=.7)
+            inset.plot(*zip(*frontier),color="#126855",linewidth=1)
+            inset.axhline(cut,color="#A55B2A",ls="--",lw=.8)
+            inset.scatter(*local,s=34,marker="D",color="#5D4090",edgecolor="white",linewidth=.4,zorder=4)
+            inset.scatter(*oracle,s=50,marker="*",color="#136855",edgecolor="white",linewidth=.4,zorder=4)
+            inset.set(xlim=(min(local[0],oracle[0])-3,max(local[0],oracle[0])+4),
+                      ylim=(min(cut,local[1],oracle[1])-.02,max(local[1],oracle[1])+.04),
+                      title="Финалисты A100")
+            inset.grid(alpha=.22)
+            inset.tick_params(labelsize=7)
+            inset.title.set_fontsize(8)
+        ax.set(title=device,xlabel="Полный проход, мс",ylabel="Точность на валидации, %")
         ax.grid(alpha=.22)
     handles,labels=axes[0].get_legend_handles_labels()
     fig.legend(handles,labels,ncol=3,loc="lower center",frameon=False)
-    fig.subplots_adjust(bottom=.24,wspace=.31)
+    fig.subplots_adjust(bottom=.225,top=.86,wspace=.31)
     fig.savefig(out/"pareto.png",dpi=180)
     plt.close(fig)
     fig,axes=plt.subplots(1,2,figsize=(11.5,4.3))
@@ -269,7 +314,7 @@ def main():
     write_csv(args.out/"comparison.csv",comparisons)
     with (args.out/"RESULTS.json").open("x") as stream:
         json.dump(dict(evidence=evidence,studies=studies,comparisons=comparisons),stream,indent=2)
-    scatter_and_queries(args.out,studies,results)
+    scatter_and_queries(args.out,results)
     print("Verified 736 A100 rows, historical replay and both comparisons")
 
 

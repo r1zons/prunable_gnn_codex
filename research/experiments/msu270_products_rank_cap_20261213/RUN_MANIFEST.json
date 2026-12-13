@@ -1,0 +1,87 @@
+{
+  "scheduler": "Slurm 23.02.4",
+  "partition": "batch",
+  "jobs": [
+    {
+      "phase": "prepare_first",
+      "job": 352774,
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:03:33",
+      "limit": "02:00:00",
+      "node": "cn17",
+      "allocated": "billing=8,cpu=8,mem=64G,node=1",
+      "submitted_utc": "2026-12-13T14:13:39Z",
+      "started_utc": "2026-12-13T14:14:51Z",
+      "ended_utc": "2026-12-13T14:18:24Z"
+    },
+    {
+      "phase": "prepare",
+      "job": 352777,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:56:53",
+      "limit": "02:00:00",
+      "node": "cn17",
+      "allocated": "billing=8,cpu=8,mem=64G,node=1",
+      "submitted_utc": "2026-12-13T14:21:22Z",
+      "started_utc": "2026-12-13T14:21:22Z",
+      "ended_utc": "2026-12-13T15:18:15Z"
+    },
+    {
+      "phase": "pilot_first",
+      "job": 352778,
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "elapsed": "00:00:05",
+      "limit": "01:00:00",
+      "node": "cn17",
+      "allocated": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+      "submitted_utc": "2026-12-13T14:22:22Z",
+      "started_utc": "2026-12-13T15:22:54Z",
+      "ended_utc": "2026-12-13T15:22:59Z"
+    },
+    {
+      "phase": "pilot",
+      "job": 352789,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:48",
+      "limit": "01:00:00",
+      "node": "cn17",
+      "allocated": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+      "submitted_utc": "2026-12-13T15:26:41Z",
+      "started_utc": "2026-12-13T15:29:29Z",
+      "ended_utc": "2026-12-13T15:31:17Z"
+    },
+    {
+      "phase": "grid",
+      "job": 352793,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:26:54",
+      "limit": "01:30:00",
+      "node": "cn17",
+      "allocated": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+      "submitted_utc": "2026-12-13T15:32:16Z",
+      "started_utc": "2026-12-13T15:32:17Z",
+      "ended_utc": "2026-12-13T15:59:11Z"
+    }
+  ],
+  "source_commit": "25f67abd9954c0a18c72b4cba1125b49d4d2d480",
+  "source_manifest_sha256": "e0aebd9e2ac4bc4e9a473424045fbd9ba039891e44b97505b845b32e601b495e",
+  "runtime_payload_sha256": "979ea4805d18b0d58181c5cf0955e9f8a03ffc5c403d97d5d44dddcf06419f48",
+  "grid_archive_sha256": "7b2c9319956de1891699384bb08be5dd599c29832064d20c14dfccd3902909eb",
+  "grid_verified_files": 766,
+  "pilot_archive_sha256": "7f8651e013b88aee86d3960e8b31b5c253409a0086f5431c521951f7011ee044",
+  "pilot_verified_files": 34,
+  "gpu_uuid": "GPU-f8880494-7817-7f7f-be49-8a450533d646",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "artifacts": "${GNN_ARTIFACT_ROOT}/msu270-products-rank-cap-20261213",
+  "submission_receipts": "grid-collected/verified/submission and pilot-collected/verified/prepare-r2/submission under artifacts",
+  "reproduction_commands": {
+    "prepare": "sbatch --parsable --account=\"$(id -un)\" --qos=\"$(id -un)\" -p batch -N 1 -n 1 -c 8 --mem=64G --time=02:00:00 -o prepare.%j.out -e prepare.%j.err scripts/prepare_msu270_products.slurm",
+    "pilot": "sbatch --parsable --account=\"$(id -un)\" --qos=\"$(id -un)\" -p batch -N 1 -n 1 -c 8 --mem=64G --gres=gpu:1 --time=01:00:00 -o pilot.%j.out -e pilot.%j.err scripts/run_msu270_products.slurm pilot",
+    "grid": "sbatch --parsable --account=\"$(id -un)\" --qos=\"$(id -un)\" -p batch -w cn17 -N 1 -n 1 -c 8 --mem=64G --gres=gpu:1 --time=01:30:00 -o grid.%j.out -e grid.%j.err scripts/run_msu270_products.slurm grid"
+  }
+}
