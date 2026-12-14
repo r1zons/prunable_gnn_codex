@@ -1,0 +1,499 @@
+{
+  "campaign": "msu270-depth-scaling-20261214",
+  "status": "completed_and_verified",
+  "finished_moscow": "2026-12-15T01:43:04+03:00",
+  "source_base_revision": "e5b99b68102fe1de0ae326ceec51a1d86f83eae9",
+  "source_manifest_sha256": "baf9e4542617cf388cd9e3ee97827ed74eb847946871279bc0ee9cf2c464397d",
+  "payload_sha256": "a4d622b2a7cbbb4168b80d18027dfaa7d9a87590a5bd902ffaec6597f5271fb8",
+  "local_submission_commit": "e872b58",
+  "plan_sha256": "1f79d065db6b5b850a1591ffc2227a474c920f2a15e65c62437cfe0737f52944",
+  "archived_input": {
+    "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+    "environment_lock_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af",
+    "historical_replay_costs_sha256": "d880e0596abccafab1ae5e0ffc8d0412cacc5cfb908beceec4ca9c9828a566ce",
+    "historical_replay_errors_sha256": "9aea15c55ec244d1e164b56b7c634c9994a790e7128bdc90f9b1ebf8f7b9d779",
+    "job": 353770,
+    "matrix_identities_sha256": "72343903a5548a1eb2f89aaad699528ef2714f64cc7fb700c0d5515dfb69e5fd",
+    "processed_cache_sha256": "55b6957450a0355c587dab6e15828f7c82bfc3090147053858f2e820dec653c8",
+    "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+    "stage_sha256": "c91c0950e586e9c8cee82ecb390565a62a871121a1f1af8f1e59f0b8a0acb723",
+    "validation_correct": 36193,
+    "validation_count": 39323,
+    "validation_mask_sha256": "80ca213e70618256d41dd0dbb89eced8f0737b7c7f9507d60d163354b52b23b8",
+    "weights_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76"
+  },
+  "placement": {
+    "initial_node": "cn13",
+    "execution_node": "cn46",
+    "time_utc": "2026-12-14T19:27:46Z",
+    "command_field": "ReqNodeList",
+    "reason": "QOSGrpNodeLimit",
+    "receipt_sha256": "c8be116cdaef5c675e7b371d8e0e16ca5657858cbcf8833e5b810dc12ac0df8a"
+  },
+  "sessions": [
+    {
+      "depth": 2,
+      "job": {
+        "JobIDRaw": "355369",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+        "NodeList": "cn46",
+        "Submit": "2026-12-14T14:16:41",
+        "Start": "2026-12-14T19:27:46",
+        "End": "2026-12-14T19:43:45",
+        "ElapsedRaw": "959"
+      },
+      "resource_request": {
+        "depth": 2,
+        "id": 355369,
+        "walltime": "01:20:00",
+        "afterok": null,
+        "submission": "ACCEPTED",
+        "initial_state": "PENDING"
+      },
+      "environment": {
+        "job": "355369",
+        "host": "cn46.sc.test",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "gpu_uuid": "GPU-88a66e1b-90a7-24d6-5dc5-7b62667131f9",
+        "allocated": "5",
+        "cuda_visible": "0",
+        "gpu_info": "0, NVIDIA A100-SXM4-80GB, GPU-88a66e1b-90a7-24d6-5dc5-7b62667131f9, 81920, 580.178.04, Disabled, Default",
+        "total_bytes": 85093777408,
+        "capability": [
+          8,
+          0
+        ],
+        "torch": "2.5.1+cu118",
+        "cuda": "11.8",
+        "python": "3.12.3",
+        "source_sha256": "baf9e4542617cf388cd9e3ee97827ed74eb847946871279bc0ee9cf2c464397d",
+        "tf32": false,
+        "amp": false,
+        "other_compute_processes": 0,
+        "config_sha256": "d91382c76de2751abbb6a892d86d18fda9efe91221e8961416e51d3a0be25c46",
+        "plan_sha256": "1f79d065db6b5b850a1591ffc2227a474c920f2a15e65c62437cfe0737f52944",
+        "input_environment_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af"
+      },
+      "training": {
+        "archive": true,
+        "architecture": {
+          "name": "graphsage_zhou",
+          "in_channels": 100,
+          "hidden_channels": 128,
+          "out_channels": 47,
+          "num_layers": 2,
+          "dropout": 0.3
+        },
+        "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+        "weights_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76",
+        "validation": {
+          "accuracy": 0.920402817689393,
+          "macro_f1": 0.590522510147208,
+          "correct": 36193,
+          "count": 39323
+        },
+        "training_seconds": 0,
+        "training_wall_seconds": 0
+      },
+      "counts": {
+        "configurations": 256,
+        "prediction_rows": 736,
+        "isolated": 80,
+        "anchors": 79,
+        "controls": 12
+      },
+      "controls_series": 36,
+      "parity": [
+        {
+          "config": [
+            0,
+            0
+          ],
+          "seed": null,
+          "max_abs": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.031080275774002075,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true,
+          "legacy_mask_equal": true
+        },
+        {
+          "config": [
+            7,
+            9
+          ],
+          "seed": 101,
+          "max_abs": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.02075568400323391,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        },
+        {
+          "config": [
+            6,
+            13
+          ],
+          "seed": 101,
+          "max_abs": 4.76837158203125e-06,
+          "max_tolerance_ratio": 0.024105578660964966,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        }
+      ],
+      "freeze": {
+        "epoch": 1797277314.8747802,
+        "seed_sha256": "d7f6f4460b03128ac4599bb2332f42729dd76a6f7c3beaf5b9c173ceb37dbc33",
+        "aggregated_sha256": "b24afec4a3e5c03912081879e6e758102c5dcb606e4ece0e3886f7ccdf84ff9b",
+        "assembly_seconds": {
+          "delta": 0.001156054437160492,
+          "full": 0.0009472761303186417
+        }
+      }
+    },
+    {
+      "depth": 3,
+      "job": {
+        "JobIDRaw": "355370",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+        "NodeList": "cn46",
+        "Submit": "2026-12-14T14:16:41",
+        "Start": "2026-12-14T19:43:45",
+        "End": "2026-12-14T20:48:08",
+        "ElapsedRaw": "3863"
+      },
+      "resource_request": {
+        "depth": 3,
+        "id": 355370,
+        "walltime": "06:00:00",
+        "afterok": 355369,
+        "submission": "ACCEPTED",
+        "initial_state": "PENDING"
+      },
+      "environment": {
+        "job": "355370",
+        "host": "cn46.sc.test",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "gpu_uuid": "GPU-88a66e1b-90a7-24d6-5dc5-7b62667131f9",
+        "allocated": "5",
+        "cuda_visible": "0",
+        "gpu_info": "0, NVIDIA A100-SXM4-80GB, GPU-88a66e1b-90a7-24d6-5dc5-7b62667131f9, 81920, 580.178.04, Disabled, Default",
+        "total_bytes": 85093777408,
+        "capability": [
+          8,
+          0
+        ],
+        "torch": "2.5.1+cu118",
+        "cuda": "11.8",
+        "python": "3.12.3",
+        "source_sha256": "baf9e4542617cf388cd9e3ee97827ed74eb847946871279bc0ee9cf2c464397d",
+        "tf32": false,
+        "amp": false,
+        "other_compute_processes": 0,
+        "config_sha256": "d91382c76de2751abbb6a892d86d18fda9efe91221e8961416e51d3a0be25c46",
+        "plan_sha256": "1f79d065db6b5b850a1591ffc2227a474c920f2a15e65c62437cfe0737f52944",
+        "input_environment_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af"
+      },
+      "training": {
+        "architecture": {
+          "name": "graphsage_zhou",
+          "in_channels": 100,
+          "hidden_channels": 128,
+          "out_channels": 47,
+          "num_layers": 3,
+          "dropout": 0.3
+        },
+        "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+        "fanouts": [
+          15,
+          8,
+          4
+        ],
+        "training_base_sha256": "21d285f4886783484e0d52a04fe4d852ad346baf4f7c9e5bceb76b96e71d2114",
+        "seed": 101,
+        "checkpoint_sha256": "706b7f6b1d68a89af2deaca9b5262949a889350848e467681358f08c6674014b",
+        "weights_sha256": "58fa9aa9d51db395b987b7ec201f6d8f3618c45d483155442b69d6b4ee28772b",
+        "best_update": 1600,
+        "validation": {
+          "accuracy": 0.9215471861251685,
+          "macro_f1": 0.6120986676777406,
+          "correct": 36238,
+          "count": 39323
+        },
+        "training_seconds": 387.7023877967149,
+        "training_wall_seconds": 396.3052044119686,
+        "pilot_seconds": 0.8658565022051334,
+        "job": "L3-job-355370"
+      },
+      "counts": {
+        "configurations": 4096,
+        "prediction_rows": 12160,
+        "isolated": 120,
+        "anchors": 118,
+        "controls": 150
+      },
+      "controls_series": 442,
+      "parity": [
+        {
+          "config": [
+            0,
+            0,
+            0
+          ],
+          "seed": null,
+          "max_abs": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.023330172523856163,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        },
+        {
+          "config": [
+            15,
+            0,
+            6
+          ],
+          "seed": 101,
+          "max_abs": 4.76837158203125e-06,
+          "max_tolerance_ratio": 0.028907636180520058,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        },
+        {
+          "config": [
+            0,
+            9,
+            13
+          ],
+          "seed": 101,
+          "max_abs": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.033493511378765106,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        }
+      ],
+      "freeze": {
+        "epoch": 1797279456.0861225,
+        "seed_sha256": "ab859973473aec9d237f2f15977c007b1b14b15eea70e8216092ae153ce44cca",
+        "aggregated_sha256": "a7a668b5e8f38d0f3366572cb3785f83eaec2f06037043fda0ab858642960043",
+        "assembly_seconds": {
+          "delta": 0.021047301590442657,
+          "full": 0.01804228127002716
+        }
+      }
+    },
+    {
+      "depth": 4,
+      "job": {
+        "JobIDRaw": "355371",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+        "NodeList": "cn46",
+        "Submit": "2026-12-14T14:16:41",
+        "Start": "2026-12-14T20:48:08",
+        "End": "2026-12-14T22:43:04",
+        "ElapsedRaw": "6896"
+      },
+      "resource_request": {
+        "depth": 4,
+        "id": 355371,
+        "walltime": "10:00:00",
+        "afterok": 355370,
+        "submission": "ACCEPTED",
+        "initial_state": "PENDING"
+      },
+      "environment": {
+        "job": "355371",
+        "host": "cn46.sc.test",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "gpu_uuid": "GPU-88a66e1b-90a7-24d6-5dc5-7b62667131f9",
+        "allocated": "5",
+        "cuda_visible": "0",
+        "gpu_info": "0, NVIDIA A100-SXM4-80GB, GPU-88a66e1b-90a7-24d6-5dc5-7b62667131f9, 81920, 580.178.04, Disabled, Default",
+        "total_bytes": 85093777408,
+        "capability": [
+          8,
+          0
+        ],
+        "torch": "2.5.1+cu118",
+        "cuda": "11.8",
+        "python": "3.12.3",
+        "source_sha256": "baf9e4542617cf388cd9e3ee97827ed74eb847946871279bc0ee9cf2c464397d",
+        "tf32": false,
+        "amp": false,
+        "other_compute_processes": 0,
+        "config_sha256": "d91382c76de2751abbb6a892d86d18fda9efe91221e8961416e51d3a0be25c46",
+        "plan_sha256": "1f79d065db6b5b850a1591ffc2227a474c920f2a15e65c62437cfe0737f52944",
+        "input_environment_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af"
+      },
+      "training": {
+        "architecture": {
+          "name": "graphsage_zhou",
+          "in_channels": 100,
+          "hidden_channels": 128,
+          "out_channels": 47,
+          "num_layers": 4,
+          "dropout": 0.3
+        },
+        "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+        "fanouts": [
+          15,
+          8,
+          4,
+          2
+        ],
+        "training_base_sha256": "21d285f4886783484e0d52a04fe4d852ad346baf4f7c9e5bceb76b96e71d2114",
+        "seed": 101,
+        "checkpoint_sha256": "85cfdf7f2abc8ac4b5dc1b9ae040f6c75e83e01764e3271cfdcc9a16aa36c2c0",
+        "weights_sha256": "bac7b6610a58645dc3f1d6bd444c632820837556acfe688fcc1aad56cb53612e",
+        "best_update": 1600,
+        "validation": {
+          "accuracy": 0.9218523510413753,
+          "macro_f1": 0.6122266380729604,
+          "correct": 36250,
+          "count": 39323
+        },
+        "training_seconds": 868.7004092466086,
+        "training_wall_seconds": 879.9706321209669,
+        "pilot_seconds": 0.9785635937005281,
+        "job": "L4-job-355371"
+      },
+      "counts": {
+        "configurations": 65536,
+        "prediction_rows": 196096,
+        "isolated": 160,
+        "anchors": 157,
+        "controls": 200
+      },
+      "controls_series": 600,
+      "parity": [
+        {
+          "config": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": null,
+          "max_abs": 6.67572021484375e-06,
+          "max_tolerance_ratio": 0.02149723842740059,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        },
+        {
+          "config": [
+            15,
+            0,
+            6,
+            6
+          ],
+          "seed": 101,
+          "max_abs": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.0319351963698864,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        },
+        {
+          "config": [
+            0,
+            9,
+            13,
+            13
+          ],
+          "seed": 101,
+          "max_abs": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.02810734510421753,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true
+        }
+      ],
+      "freeze": {
+        "epoch": 1797284858.9040217,
+        "seed_sha256": "21048b356005d6aa065ea5bdebcaef7c5baae203fb9761921151bb6ddcd8dd84",
+        "aggregated_sha256": "5d85de8e745b1ba3bd6b72bf888723975601682f2ae44a6bcffb82d2406e157d",
+        "assembly_seconds": {
+          "delta": 0.3819925356656313,
+          "full": 0.3243683520704508
+        }
+      }
+    }
+  ],
+  "first_start_queue_seconds": 18665,
+  "active_seconds": 11718,
+  "archive": {
+    "root": "${GNN_ARTIFACT_ROOT}/msu270-depth-scaling-20261214/collected",
+    "file": "collection-355371.tar.gz",
+    "sha256": "f2132692139fb95e3635042d9032ced9aae95facc1bc2e14974b05b344e95707",
+    "checksums_sha256": "e14b8a596a85bb165e7d38a515f07fed1402247b73aab59f6142013581949587",
+    "checked_files": 1518
+  },
+  "verification": {
+    "local_frozen_payload_checks": {
+      "passed": 44,
+      "payload_check_log_sha256": "285ae38d33a4de8a4390a685ec8f2bc572e7ceefcdffd2b4116ed0826a5bf10f",
+      "python": "3.8.20",
+      "skip_reason": "OGB unavailable locally",
+      "skipped": 5,
+      "test_log_sha256": "92e662e4586591b260400afd679a3f5f44403ed4a24a02868d57dd56750631e6",
+      "torch": "2.2.2"
+    },
+    "followup_depth_pytest_passed": 9,
+    "same_session_series": {
+      "isolated": 360,
+      "anchors": 354,
+      "controls": 1078
+    },
+    "proposals_total": 69888,
+    "seeded_proposals_total": 208992,
+    "actual_timing_unit": "seconds",
+    "prediction_unit": "ms",
+    "followup_test_log_sha256": "03a244a7c8434389407394424809cd368ab9a115e95e8bff5b8a24e29be9c81b"
+  }
+}

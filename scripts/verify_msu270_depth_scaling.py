@@ -55,7 +55,7 @@ def seed_set(config, states, seeds):
 def write_csv(path, rows):
     """Write one complete reproducible table."""
     with path.open("x",newline="") as stream:
-        writer=csv.DictWriter(stream,fieldnames=rows[0].keys())
+        writer=csv.DictWriter(stream,fieldnames=rows[0].keys(),lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -183,6 +183,7 @@ def summarize_depth(root, plan, cfg):
     if plan["depth"]==2:
         assert parity[0]["legacy_mask_equal"]
         assert read(root/"graph-identities.json")==read(Path(cfg["bridge_matrices"]))
+    check_graph_records(root, plan)
     start=read(root/"dense-start.json")
     end=read(root/"dense-end.json")
     dense=samples(start,cfg)
@@ -224,31 +225,81 @@ def summarize_depth(root, plan, cfg):
     return errors,details,costs(root,plan,complete,start,times,freeze),table
 
 
+def check_graph_records(root, plan):
+    """Verify coverage and stable identities across graph preparation and timing phases."""
+    identities = read(root/"graph-identities.json")
+    caps = [64,16,4]
+    expected = {"all", *(f"{layer+1}-{cap}-{seed}" for layer,cap,seed in
+                         product(range(plan["depth"]),caps,plan["seeds"]))}
+    assert set(identities) == expected
+    for layer,seed in product(range(plan["depth"]),plan["seeds"]):
+        sizes = [identities[f"{layer+1}-{cap}-{seed}"]["edges"] for cap in caps]
+        assert identities["all"]["edges"] >= sizes[0] >= sizes[1] >= sizes[2] > 0
+        assert all(size <= 2449029*cap for size,cap in zip(sizes,caps))
+    for row in read(root/"graph-events.json"):
+        assert identities[row["key"]] == dict(edges=row["edges"],sha256=row["sha256"])
+        assert all(isfinite(v) and v >= 0 for k,v in row.items() if k.endswith("_seconds"))
+
+
+def compare_bridge_archive(root, cfg, plan, bridge_results):
+    """Score only the two-layer bridge against the time series from the old allocation."""
+    ref = yaml.safe_load(Path(cfg["reference_config"]).read_text())
+    path = Path(ref["reference"])/"a100_grid.csv"
+    assert sha(path) == ref["reference_grid_sha256"]
+    with path.open(newline="") as stream:
+        archive = {row["name"]: float(row["median_seconds"])*1000 for row in csv.DictReader(stream)}
+    assert len(archive) == 256
+
+    def label(config):
+        (r1,c1),(r2,c2) = (plan["states"][n] for n in config)
+        return "-".join(map(str,(r1,r2,c1,c2)))
+
+    independent = {label(c) for c in plan["controls"]}
+    predictions = {label(row["config"]): row for row in read(root/"predictions.json")}
+    assert set(predictions) == set(archive)
+    heldout = {key for key,row in predictions.items() if 0 not in row["config"]}
+    rows = []
+    for metric in METRICS:
+        for sample, keys in (("archived_grid",set(archive)),("archived_two_changed",heldout),
+                             ("archived_bridge_controls",independent)):
+            scores = describe({k: predictions[k][metric] for k in sorted(keys)},
+                              {k: archive[k] for k in sorted(keys)})
+            rows.append(dict(method=metric,group=sample,**scores))
+    current = {label(row["config"]): row["measured_ms"] for row in bridge_results if row["method"] == "delta"}
+    assert set(current) == independent
+    drift = describe(current,{k: archive[k] for k in current})
+    rows.append(dict(method="measured_current_vs_archive",group="archived_bridge_controls",**drift))
+    return rows
+
+
 def plots(out,details,all_costs):
     """Render a measured-versus-predicted panel and a cost-versus-depth panel."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    labels = {"delta":"Калибровка Dense", "raw":"Сумма слоёв", "full":"Полные якоря"}
     fig,axes=plt.subplots(1,3,figsize=(11,3.8),layout="constrained")
     for dep,ax in zip((2,3,4),axes):
         source=[r for r in details if r["depth"]==dep]
         for kind in METRICS:
             rows=[r for r in source if r["method"]==kind]
             ax.scatter([r["measured_ms"] for r in rows],[r["predicted_ms"] for r in rows],
-                       label=kind,s=10,alpha=.65)
+                       label=labels[kind],s=10,alpha=.65)
         lim=[min(r[k] for r in source for k in ("measured_ms","predicted_ms")),
              max(r[k] for r in source for k in ("measured_ms","predicted_ms"))]
         ax.plot(lim,lim,"--",color="black",linewidth=1)
-        ax.set(xlabel="Измерено, мс",ylabel="Прогноз, мс",title=f"L={dep}")
-    axes[0].legend()
+        ax.set(xlabel="Измерено, мс",ylabel="Прогноз, мс",title=f"L={dep}",aspect="equal")
+        ax.grid(alpha=.22)
+    axes[0].legend(fontsize=8)
     fig.savefig(out/"predicted_vs_measured.png",dpi=150)
     fig,axes=plt.subplots(1,2,figsize=(8,4),layout="constrained")
     for ax,key,title in zip(axes,("timing_only_s","end_to_end_s"),("Таймеры","С подготовкой")):
         for method in ("delta","full"):
             rows=[r for r in all_costs if r["method"]==method]
-            ax.plot([r["depth"] for r in rows],[r[key] for r in rows],marker="o",label=method)
+            ax.plot([r["depth"] for r in rows],[r[key] for r in rows],marker="o",label=labels[method])
         ax.set(xlabel="Глубина L",ylabel="Секунды",title=title,xticks=[2,3,4])
+        ax.grid(alpha=.22)
         ax.legend()
     fig.savefig(out/"cost_by_depth.png",dpi=150)
 
@@ -287,6 +338,73 @@ def slurm_sessions(path, sessions, source_manifest):
     return result
 
 
+def check_training(root, evidence, cfg, depth):
+    """Audit the original validation schedule and round-trip the frozen new checkpoint."""
+    data = read(root/"inputs.json")
+    receipt = data["training"]
+    stage = read(evidence/"stage-data.json")
+    assert data["cache_sha256"] == stage["cache_sha256"] and data["split_sha256"] == stage["split_sha256"]
+    if depth == 2:
+        assert receipt["archive"] and receipt["training_wall_seconds"] == 0
+        assert (receipt["validation"]["correct"], receipt["validation"]["count"]) == (36193,39323)
+        return receipt
+
+    import torch
+
+    from gnn_pruning.experiments.flickr_dense import tensors_hash
+    from gnn_pruning.experiments.products_series import reload_model
+
+    files = evidence/f"train-L{depth}"
+    training = yaml.safe_load(Path(cfg["training_base"]).read_text())
+    assert receipt == read(files/"FROZEN.json")
+    assert receipt["architecture"] == dict(name="graphsage_zhou", in_channels=100, out_channels=47,
+                                           hidden_channels=128, num_layers=depth, dropout=.3)
+    spec = read(files/"TRAINING_SPEC.json")
+    assert all(receipt[k] == v for k,v in spec.items())
+    assert spec["training_base_sha256"] == sha(Path(cfg["training_base"]))
+    assert spec["seed"] == cfg["seed"] and spec["fanouts"] == cfg["depths"][depth]["fanouts"]
+    assert spec["split_sha256"] == data["split_sha256"]
+    history = read(files/"history.json")
+    assert [row["update"] for row in history] == training["dense"]["evaluate"]
+    for row in history:
+        validation = row["validation"]
+        assert validation["count"] == 39323 and 0 <= validation["correct"] <= validation["count"]
+        close(validation["accuracy"], validation["correct"]/validation["count"])
+        assert 0 <= validation["macro_f1"] <= 1
+    best = max(history, key=lambda row: row["validation"]["correct"])
+    assert best["update"] == receipt["best_update"] and best["validation"] == receipt["validation"]
+    close(history[-1]["train_seconds"], receipt["training_seconds"])
+    path = files/"best.pt"
+    assert sha(path) == receipt["checkpoint_sha256"]
+    model, payload = reload_model(path,torch.device("cpu"))
+    assert model.export_architecture_config() == receipt["architecture"]
+    assert tensors_hash(model.state_dict()) == receipt["weights_sha256"]
+    assert payload["update"] == best["update"] and payload["validation"] == best["validation"]
+    for label, count in (("small",cfg["pilot_roots"]),("production-batch",training["batch_roots"])):
+        pilot = read(root/f"training-pilot-{label}.json")
+        limit = cfg["pilot_max_gpu_fraction"]*read(root/"environment.json")["total_bytes"]
+        assert pilot["roots"] == count and pilot["passed"] and pilot["peak_reserved_bytes"] < limit
+    return receipt
+
+
+def warmup_summary(measurements, plan):
+    """Compare the first and eighth warm-ups with the retained timed medians."""
+    rows = []
+    for depth in (2,3,4):
+        for rank16 in (False,True):
+            selected = [r for r in measurements if r["depth"] == depth and r["method"] == "isolated"
+                        and (plan[str(depth)]["states"][r["state"]][0] == 16) == rank16]
+            row = dict(depth=depth,rank16=rank16,count=len(selected),
+                       isolated_first=sum(r["position"] == 0 for r in selected),
+                       full_first=sum(r["position"] == 1 for r in selected))
+            for name in ("warm_first","warm_last","sample_first"):
+                differences = [(r[name+"_over_median"]-1)*100 for r in selected]
+                row[name+"_median_pct"] = median(differences)
+                row[name+"_above_3pct"] = sum(d > 3 for d in differences)
+            rows.append(row)
+    return rows
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config",type=Path,required=True)
@@ -294,6 +412,7 @@ def main():
     parser.add_argument("--output",type=Path,required=True)
     parser.add_argument("--slurm-accounting",type=Path,required=True)
     parser.add_argument("--source-manifest",type=Path,required=True)
+    parser.add_argument("--evidence",type=Path,help="Collected root with environment, stage and training evidence")
     parser.add_argument("sessions",type=Path,nargs=3)
     args=parser.parse_args()
     cfg=yaml.safe_load(args.config.read_text())
@@ -318,10 +437,10 @@ def main():
     write_csv(args.output/"savings.csv",savings)
     training=[]
     for depth,root in enumerate(args.sessions,2):
-        data=read(root/"inputs.json")["training"]
+        data=check_training(root,args.evidence,cfg,depth) if args.evidence else read(root/"inputs.json")["training"]
         training.append(dict(depth=depth,checkpoint_sha256=data["checkpoint_sha256"],
                              correct=data["validation"]["correct"],total=data["validation"]["count"],
-                             validation_accuracy=data["validation"]["accuracy"],
+                             validation_accuracy=data["validation"]["accuracy"],macro_f1=data["validation"]["macro_f1"],
                              selected_update=data.get("best_update"),training_seconds=data["training_seconds"],
                              training_wall_seconds=data["training_wall_seconds"]))
     write_csv(args.output/"training.csv",training)
@@ -335,6 +454,9 @@ def main():
                     diagnostics.append(dict(depth=depth,method=method,has_rank16=has16,controls=len(group),
                                             mape_pct=mean(group),p95_ape_pct=percentile(group,.95)))
     write_csv(args.output/"rank16-diagnostics.csv",diagnostics)
+    write_csv(args.output/"warmup-diagnostics.csv",warmup_summary(measurement,plan))
+    write_csv(args.output/"archive-bridge-comparison.csv",
+              compare_bridge_archive(args.sessions[0],cfg,plan["2"],[row for row in details if row["depth"] == 2]))
     plots(args.output,details,all_costs)
 
 

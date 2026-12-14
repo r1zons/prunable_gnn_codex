@@ -64,11 +64,14 @@ sacct -X -P -j "$job_ids" --format=JobIDRaw,State,ExitCode,AllocTRES,NodeList,Su
 Сохранённый вывод `sacct` передаётся локальной независимой проверке:
 
 ```bash
+evidence="$raw/collected/verified"
+(cd "$evidence" && shasum -s -a 256 -c archive-files.sha256)
 PYTHONPATH=src:scripts python scripts/verify_msu270_depth_scaling.py \
   --config configs/experiments/msu270_depth_scaling.yaml \
-  --plan "$study/PLAN.json" --source-manifest "$raw/collected/source.sha256" \
-  --slurm-accounting "$raw/collected/sacct.psv" --output "$raw/analysis" \
-  "$session_L2" "$session_L3" "$session_L4"
+  --plan "$study/PLAN.json" --source-manifest "$evidence/source.sha256" \
+  --slurm-accounting "$evidence/sacct.psv" --evidence "$evidence" \
+  --output "$raw/analysis-replay" \
+  "$evidence/L2-job-355369" "$evidence/L3-job-355370" "$evidence/L4-job-355371"
 ```
 
-Проверка восстанавливает медианы, подтверждает хеши и порядок замера, сверяет Slurm по каждому ID, заново рассчитывает прогнозы, ошибки и стоимость. В `analysis/` сохраняются таблицы и рисунки «прогноз против замера» с линией равенства и «стоимость от глубины». Обе гипотезы оцениваются только по прошедшим проверку замерам.
+Проверка восстанавливает медианы, подтверждает хеши и порядок замера, сверяет Slurm по каждому ID, заново рассчитывает прогнозы, ошибки и стоимость. Она проверяет сохранённый выбор checkpoint и загружает веса L=3 и L=4 строго на CPU. В выходном каталоге сохраняются таблицы и рисунки «прогноз против замера» с линией равенства и «стоимость от глубины». Обе гипотезы оцениваются по прошедшим проверку замерам. [Итоговый манифест](RUN_MANIFEST.json).
