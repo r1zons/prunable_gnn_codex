@@ -1,0 +1,132 @@
+{
+  "campaign": "msu270-isolated-layers-20261214",
+  "scheduler": "Slurm 23.02.4",
+  "job": {
+    "JobID": "353770",
+    "State": "COMPLETED",
+    "ExitCode": "0:0",
+    "Partition": "batch",
+    "NodeList": "cn13",
+    "AllocTRES": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "Submit": "2026-12-14T00:03:19",
+    "Start": "2026-12-14T00:03:20",
+    "End": "2026-12-14T00:41:14",
+    "Elapsed": "00:37:54",
+    "Timelimit": "00:50:00",
+    "MaxRSS": "",
+    "ReqMem": "64G"
+  },
+  "resource_limit": {
+    "gpu": 1,
+    "gpu_requested": "untyped Slurm gres",
+    "gpu_verified": "A100-SXM4-80GB",
+    "cpu": 8,
+    "ram_gib": 64,
+    "walltime": "00:50:00",
+    "exclusive_node": false,
+    "queue_seconds": 1
+  },
+  "environment": {
+    "job": "353770",
+    "host": "cn13.sc.test",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_uuid": "GPU-42d81f9b-275c-32d0-3bfc-115a1114c242",
+    "allocated": "0",
+    "cuda_visible": "0",
+    "gpu_info": "0, NVIDIA A100-SXM4-80GB, GPU-42d81f9b-275c-32d0-3bfc-115a1114c242, 81920, 580.178.04, Disabled, Default",
+    "total_bytes": 85093777408,
+    "capability": [
+      8,
+      0
+    ],
+    "torch": "2.5.1+cu118",
+    "cuda": "11.8",
+    "python": "3.12.3",
+    "source_sha256": "bc840b4b6f71186ceaf0fb0a7a26137e13f302234b3c7b9687b5eb09eed213e2",
+    "tf32": false,
+    "amp": false,
+    "other_compute_processes": 0,
+    "cfg_sha256": "5875fec5edf9a099324cf1ee630dd15e9da1db1ff478a0556d9186f3c3ab0254",
+    "environment_lock_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "intraop": 8,
+    "interop": 128,
+    "control_plan_sha256": "52fac29a3b0a80c9fc3a827f5d7e216be28da9cf844be5a1672e24cc462f666c"
+  },
+  "runtime_commit": "db7cae05c581429fa360fdfe5780de4deffdd572",
+  "runtime_tar_sha256": "8f2d10af70682237371e559e094b87b436dff02284aee9725bdff415078d66ee",
+  "source_manifest_sha256": "bc840b4b6f71186ceaf0fb0a7a26137e13f302234b3c7b9687b5eb09eed213e2",
+  "control_plan_sha256": "52fac29a3b0a80c9fc3a827f5d7e216be28da9cf844be5a1672e24cc462f666c",
+  "matrix_manifest_sha256": "72343903a5548a1eb2f89aaad699528ef2714f64cc7fb700c0d5515dfb69e5fd",
+  "archive_sha256": "c6c9ae54f575cc2cf79ed4f94567d80261da40206d0714e55cd990c772c97346",
+  "archive_manifest_sha256": "24e83117ceb5ad263735c4cd9e7a5a264bf4d22ca8a612133c4f80b06d204d5f",
+  "verified_archive_files": 312,
+  "supplemental_metadata_sha256": {
+    "stage-data.json": "c91c0950e586e9c8cee82ecb390565a62a871121a1f1af8f1e59f0b8a0acb723",
+    "env.lock": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af"
+  },
+  "inputs": {
+    "dataset": "products",
+    "host": "cn13.sc.test",
+    "job": "353770",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "torch": "2.5.1+cu118",
+    "cuda": "11.8",
+    "source_manifest_sha256": "bc840b4b6f71186ceaf0fb0a7a26137e13f302234b3c7b9687b5eb09eed213e2",
+    "split": {
+      "train": 196615,
+      "valid": 39323,
+      "test": 2213091
+    },
+    "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+    "cache_sha256": "55b6957450a0355c587dab6e15828f7c82bfc3090147053858f2e820dec653c8",
+    "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+    "tensor_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76",
+    "architecture": {
+      "name": "graphsage_zhou",
+      "in_channels": 100,
+      "hidden_channels": 128,
+      "out_channels": 47,
+      "num_layers": 2,
+      "dropout": 0.3
+    },
+    "nodes": 2449029,
+    "original_edges": {
+      "full": 123718152
+    },
+    "setup_seconds": 18.460318027995527,
+    "factorization_seconds": 0.09903999800735619
+  },
+  "frozen_predictions": {
+    "series_sha256": "b1beb82a309b74ba043b9fb9fd26e7f77cb3af173db6184347e30a43b0e3ccfd",
+    "aggregates_sha256": "f281c919e60beaaa96427303855a19bc2cf5653a190fdfff215031e4ef584343",
+    "assembly_seconds": 0.004584725000313483,
+    "frozen_epoch": 1797207170.0640278
+  },
+  "collected": "${GNN_ARTIFACT_ROOT}/msu270-isolated-layers-20261214/collected-353770",
+  "queue_and_job_times": "UTC",
+  "placement": "cn17 fully allocated at submission; cn13 chosen from idle nodes and gated against the A100 requirements",
+  "reproduction_command": "sbatch --parsable --account=\"$(id -un)\" --qos=\"$(id -un)\" --partition=batch --nodelist=cn13 --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=64G --gres=gpu:1 --time=00:50:00 --job-name=products-isolated --output=isolated.%j.out --error=isolated.%j.err scripts/run_msu270_isolated_layers.slurm",
+  "local_tests": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "python": "3.8.20",
+    "torch": "2.2.2",
+    "files": [
+      "tests/test_msu270_isolated_layers.py",
+      "tests/test_products_operator_order.py",
+      "tests/test_neighbor_caps.py",
+      "tests/test_zhou_rank_cap_offline.py"
+    ]
+  }
+}
