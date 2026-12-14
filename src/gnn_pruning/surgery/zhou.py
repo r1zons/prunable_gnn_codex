@@ -7,7 +7,7 @@ from .local_v2 import _is_integer, _slice_parameter
 
 def prune_zhou(model, layer, keep, minimum=4):
     """Remove outputs and both corresponding downstream input slices."""
-    width = model.hidden_channel_dims[layer] if layer in (0, 1) else 0
+    width = model.hidden_channel_dims[layer] if 0 <= layer < len(model.layers) else 0
     keep = sorted(keep)
     if (not minimum <= len(keep) < width or any(not _is_integer(i) for i in keep)
             or len(set(keep)) != len(keep) or keep[0] < 0 or keep[-1] >= width):
@@ -23,8 +23,8 @@ def prune_zhou(model, layer, keep, minimum=4):
         linear.out_features = len(selected)
         for name in ("bias", "offset", "scale"):
             setattr(branch, name, _slice_parameter(getattr(branch, name), selected, axis=0))
-    if layer == 0:
-        following = result.layers[1]
+    if layer + 1 < len(result.layers):
+        following = result.layers[layer + 1]
         downstream = (following.self_branch.projection, following.neighbor_branch.projection)
     else:
         downstream = (result.classifier,)

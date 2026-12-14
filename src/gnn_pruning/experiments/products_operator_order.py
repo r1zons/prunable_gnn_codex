@@ -14,6 +14,8 @@ def decompose(model):
 
 def factors_for(decompositions, ranks, device, dtype):
     """Use U times the singular values as the first factor and Vh as the second."""
+    if len(decompositions) != len(ranks):
+        raise ValueError("Expected one factorization rank per layer")
     return tuple(((u[:, :rank]*s[:rank]).to(device=device,dtype=dtype).contiguous(),
                   vh[:rank].to(device=device,dtype=dtype).contiguous())
                  for (u,s,vh),rank in zip(decompositions,ranks))
@@ -24,9 +26,13 @@ class OperatorPath(nn.Module):
 
     def __init__(self, base, orders, factors=None):
         super().__init__()
+        if len(orders) != len(base.layers) or any(order not in ("AHW", "HWA") for order in orders):
+            raise ValueError("Expected one supported operator order per layer")
+        if factors is not None and len(factors) != len(base.layers):
+            raise ValueError("Expected one factor entry per layer")
         self.base = base
-        self.orders = orders
-        self.factors = factors
+        self.orders = tuple(orders)
+        self.factors = None if factors is None else tuple(factors)
 
     def forward(self, x, adj):
         if self.training or torch.is_grad_enabled():

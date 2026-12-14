@@ -1,0 +1,62 @@
+{
+  "archived_input": {
+    "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+    "environment_lock_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af",
+    "historical_replay_costs_sha256": "d880e0596abccafab1ae5e0ffc8d0412cacc5cfb908beceec4ca9c9828a566ce",
+    "historical_replay_errors_sha256": "9aea15c55ec244d1e164b56b7c634c9994a790e7128bdc90f9b1ebf8f7b9d779",
+    "job": 353770,
+    "matrix_identities_sha256": "72343903a5548a1eb2f89aaad699528ef2714f64cc7fb700c0d5515dfb69e5fd",
+    "processed_cache_sha256": "55b6957450a0355c587dab6e15828f7c82bfc3090147053858f2e820dec653c8",
+    "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+    "stage_sha256": "c91c0950e586e9c8cee82ecb390565a62a871121a1f1af8f1e59f0b8a0acb723",
+    "validation_correct": 36193,
+    "validation_count": 39323,
+    "validation_mask_sha256": "80ca213e70618256d41dd0dbb89eced8f0737b7c7f9507d60d163354b52b23b8",
+    "weights_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76"
+  },
+  "config_sha256": "d91382c76de2751abbb6a892d86d18fda9efe91221e8961416e51d3a0be25c46",
+  "date_moscow": "2026-12-14",
+  "depths": {
+    "2": {
+      "anchors": 79,
+      "configurations": 256,
+      "controls": 12,
+      "isolated": 80,
+      "prediction_rows": 736
+    },
+    "3": {
+      "anchors": 118,
+      "configurations": 4096,
+      "controls": 150,
+      "isolated": 120,
+      "prediction_rows": 12160
+    },
+    "4": {
+      "anchors": 157,
+      "configurations": 65536,
+      "controls": 200,
+      "isolated": 160,
+      "prediction_rows": 196096
+    }
+  },
+  "design_sha256": "cb0383fb5e4e27a3f94fa00db65a46cb65cbff9d461a24dc340db24323962b98",
+  "local_checks": {
+    "passed": 44,
+    "payload_check_log_sha256": "285ae38d33a4de8a4390a685ec8f2bc572e7ceefcdffd2b4116ed0826a5bf10f",
+    "python": "3.8.20",
+    "skip_reason": "OGB unavailable locally",
+    "skipped": 5,
+    "test_log_sha256": "92e662e4586591b260400afd679a3f5f44403ed4a24a02868d57dd56750631e6",
+    "torch": "2.2.2"
+  },
+  "new_slurm_jobs": [],
+  "payload": {
+    "files": 122,
+    "path_under_artifact_root": "msu270-depth-scaling-20261214/payload.tar.gz",
+    "sha256": "a4d622b2a7cbbb4168b80d18027dfaa7d9a87590a5bd902ffaec6597f5271fb8"
+  },
+  "plan_sha256": "1f79d065db6b5b850a1591ffc2227a474c920f2a15e65c62437cfe0737f52944",
+  "source_base_revision": "e5b99b68102fe1de0ae326ceec51a1d86f83eae9",
+  "source_manifest_sha256": "baf9e4542617cf388cd9e3ee97827ed74eb847946871279bc0ee9cf2c464397d",
+  "status": "blocked_before_ssh_authentication"
+}

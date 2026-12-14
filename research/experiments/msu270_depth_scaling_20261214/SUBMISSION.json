@@ -1,0 +1,52 @@
+{
+  "partition": "batch",
+  "node": "cn13",
+  "resources": {
+    "nodes": 1,
+    "cpus": 8,
+    "ram_gib": 64,
+    "gpu": 1
+  },
+  "jobs": [
+    {
+      "depth": 2,
+      "id": 355369,
+      "walltime": "01:20:00",
+      "afterok": null,
+      "submission": "ACCEPTED",
+      "initial_state": "PENDING"
+    },
+    {
+      "depth": 3,
+      "id": 355370,
+      "walltime": "06:00:00",
+      "afterok": 355369,
+      "submission": "ACCEPTED",
+      "initial_state": "PENDING"
+    },
+    {
+      "depth": 4,
+      "id": 355371,
+      "walltime": "10:00:00",
+      "afterok": 355370,
+      "submission": "ACCEPTED",
+      "initial_state": "PENDING"
+    }
+  ],
+  "source_base_revision": "e5b99b68102fe1de0ae326ceec51a1d86f83eae9",
+  "source_manifest_sha256": "baf9e4542617cf388cd9e3ee97827ed74eb847946871279bc0ee9cf2c464397d",
+  "payload_sha256": "a4d622b2a7cbbb4168b80d18027dfaa7d9a87590a5bd902ffaec6597f5271fb8",
+  "plan_sha256": "1f79d065db6b5b850a1591ffc2227a474c920f2a15e65c62437cfe0737f52944",
+  "input_stage_sha256": "c91c0950e586e9c8cee82ecb390565a62a871121a1f1af8f1e59f0b8a0acb723",
+  "environment_lock_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af",
+  "submitted_on": "2026-12-14",
+  "initial_queue_check_utc": "2026-12-14T14:17:23Z",
+  "first_job_pending_reason": "QOSGrpNodeLimit",
+  "first_job_projected_start_utc": "2026-12-14T22:22:33Z",
+  "raw_artifacts": "${GNN_ARTIFACT_ROOT}/msu270-depth-scaling-20261214",
+  "checkpoint_policy": {
+    "2": "verified archive",
+    "3": "train one Dense",
+    "4": "train one Dense"
+  }
+}

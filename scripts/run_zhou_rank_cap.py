@@ -119,8 +119,11 @@ class Dataset:
         self.cache = {}
 
     def model(self, condition):
-        ranks = condition[:2]
-        return OperatorPath(self.base, ("HWA", "HWA"),
+        depth = len(self.base.layers)
+        if len(condition) != 2 * depth:
+            raise ValueError("Expected one rank and cap per layer")
+        ranks = condition[:depth]
+        return OperatorPath(self.base, ("HWA",) * depth,
                             tuple(factors.get(rank) for factors, rank in zip(self.factors, ranks))).eval()
 
     def cpu_matrix(self, view, layer, cap, seed):

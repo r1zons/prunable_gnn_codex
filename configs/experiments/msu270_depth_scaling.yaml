@@ -1,0 +1,23 @@
+training_base: configs/experiments/ogbn_products_series1.yaml
+reference_config: configs/experiments/msu270_isolated_layers.yaml
+bridge_plan: research/experiments/msu270_isolated_layers_20261214/MEASUREMENT_PLAN.json
+bridge_matrices: research/experiments/msu270_depth_scaling_20261214/L2_MATRIX_IDENTITIES.json
+seed: 101
+design_seed: 20261214
+ranks: [exact, 64, 32, 16]
+caps: [all, 64, 16, 4]
+seeds: [101, 202, 303]
+warmup: 8
+repeats: 7
+compare_chunk: 32768
+atol: 0.00005
+rtol: 0.0001
+bootstrap_draws: 5000
+pilot_roots: 128
+pilot_max_gpu_fraction: 0.85
+gpu_cache_gib: 12
+disk_cache_gib: 96
+depths:
+  2: {controls: 12, fanouts: [15, 8]}
+  3: {controls: 150, fanouts: [15, 8, 4]}
+  4: {controls: 200, fanouts: [15, 8, 4, 2]}

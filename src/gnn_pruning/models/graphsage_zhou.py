@@ -56,26 +56,24 @@ class ZhouLayer(nn.Module):
 
 
 class ZhouGraphSAGE(BaseNodeClassifier):
-    """Two two-branch layers and a linear classifier over unit-normalized embeddings."""
+    """Two to four two-branch layers with a classifier over unit-normalized embeddings."""
 
     def __init__(self, in_channels, hidden_channels, out_channels, num_layers=2, dropout=.3,
                  branch_widths=None):
         super().__init__(dropout)
-        if num_layers != 2 or type(hidden_channels) is not int or hidden_channels <= 0:
-            raise ValueError("Zhou GraphSAGE requires two layers and a positive shared branch width")
+        if type(num_layers) is not int or num_layers not in (2, 3, 4) or type(hidden_channels) is not int or hidden_channels <= 0:
+            raise ValueError("Zhou GraphSAGE requires two to four layers and a positive shared branch width")
         self.in_channels = in_channels
         self.hidden_channels = hidden_channels
         self.out_channels = out_channels
-        widths = ((hidden_channels, hidden_channels),) * 2 if branch_widths is None else branch_widths
-        if (len(widths) != 2 or any(len(pair) != 2 or not sum(pair) or
+        widths = ((hidden_channels, hidden_channels),) * num_layers if branch_widths is None else branch_widths
+        if (len(widths) != num_layers or any(len(pair) != 2 or not sum(pair) or
                                    any(type(w) is not int or not 0 <= w <= hidden_channels for w in pair)
                                    for pair in widths)):
             raise ValueError("Invalid Zhou branch widths")
-        self.layers = nn.ModuleList([
-            ZhouLayer(in_channels, widths[0], dropout),
-            ZhouLayer(sum(widths[0]), widths[1], dropout),
-        ])
-        self.classifier = nn.Linear(sum(widths[1]), out_channels, bias=False)
+        inputs = [in_channels, *map(sum, widths[:-1])]
+        self.layers = nn.ModuleList(ZhouLayer(i, w, dropout) for i, w in zip(inputs, widths))
+        self.classifier = nn.Linear(sum(widths[-1]), out_channels, bias=False)
         nn.init.xavier_uniform_(self.classifier.weight)
         self.classifier_bias = nn.Parameter(torch.zeros(out_channels))
 
@@ -100,8 +98,8 @@ class ZhouGraphSAGE(BaseNodeClassifier):
         """Describe this variant for strict checkpoint reconstruction."""
         config = dict(name="graphsage_zhou", in_channels=self.in_channels,
                       hidden_channels=self.hidden_channels, out_channels=self.out_channels,
-                      num_layers=2, dropout=self.dropout)
-        if self.branch_widths != ((self.hidden_channels,) * 2,) * 2:
+                      num_layers=len(self.layers), dropout=self.dropout)
+        if self.branch_widths != ((self.hidden_channels,) * 2,) * len(self.layers):
             config["branch_widths"] = [list(pair) for pair in self.branch_widths]
         return config
 

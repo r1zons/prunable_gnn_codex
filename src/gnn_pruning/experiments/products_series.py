@@ -50,6 +50,8 @@ def retained(rankings, widths, strategy, seed=None):
 def reduce(model, masks):
     """Apply physical row and downstream-column surgery with original concatenation order."""
     original_widths = model.branch_widths
+    if len(masks) != len(original_widths):
+        raise ValueError("Expected one pair of masks per layer")
     out = model
     for layer, ((self_ids, neighbor_ids), (own, neighbor)) in enumerate(zip(masks, original_widths)):
         for ids, width in ((self_ids, own), (neighbor_ids, neighbor)):
@@ -80,7 +82,7 @@ def reload_model(path, device):
 
 
 class Batches:
-    """Deterministic train-root sampling with an optional second hop."""
+    """Deterministic root-outward sampling, expanding each destination once."""
 
     def __init__(self, adjacency, train_ids, roots, fanouts, seed):
         ij = adjacency.indices().numpy()
@@ -88,7 +90,9 @@ class Batches:
         self.starts = np.cumsum(self.counts)-self.counts
         self.neighbors = ij[1]
         self.train = np.asarray(train_ids)
-        self.roots, self.fanouts, self.seed = roots, fanouts, seed
+        if not 1 <= len(fanouts) <= 4 or any(type(n) is not int or n <= 0 for n in fanouts):
+            raise ValueError("Expected one to four positive fanouts")
+        self.roots, self.fanouts, self.seed = roots, tuple(fanouts), seed
 
     def at(self, update):
         """Sample a local COO graph. Only its roots contribute to the loss."""
@@ -101,11 +105,16 @@ class Batches:
             source = self.neighbors[self.starts[active, None]+offsets].ravel()
             return np.repeat(active, fanout), source, np.full(len(source), 1./fanout, dtype=np.float32)
 
-        dst, src, values = sample(roots, self.fanouts[0])
-        if len(self.fanouts) > 1:
-            context = np.setdiff1d(src, roots)
-            other_dst, other_src, other_val = sample(context, self.fanouts[1])
-            dst, src, values = np.r_[dst, other_dst], np.r_[src, other_src], np.r_[values, other_val]
+        frontier = roots
+        seen = roots
+        batches = []
+        for hop, fanout in enumerate(self.fanouts):
+            dst, src, values = sample(frontier, fanout)
+            batches.append((dst, src, values))
+            if hop + 1 < len(self.fanouts):
+                frontier = np.setdiff1d(src, seen)
+                seen = np.union1d(seen, frontier)
+        dst, src, values = map(np.concatenate, zip(*batches))
         nodes = np.unique(np.r_[roots,src])
         return (nodes, np.stack((np.searchsorted(nodes,dst),np.searchsorted(nodes,src))),
                 values, np.searchsorted(nodes,roots))

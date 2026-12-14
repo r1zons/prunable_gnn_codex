@@ -1,0 +1,78 @@
+{
+  "all": {
+    "edges": 123718152,
+    "sha256": "007e3c639a5ac4cc32f0d96a9df202dcf3d52f03b72b9d34743d288d4c4254e9"
+  },
+  "2-64-101": {
+    "edges": 76456254,
+    "sha256": "62bfbfa2abd21f6e8e303893ac03e8155c58db8ef81b0e85cfb5999cfafaa431"
+  },
+  "2-64-202": {
+    "edges": 76456254,
+    "sha256": "028c29aefee9968b8f2329166d3f804850b8159466535574fd02271e5113b851"
+  },
+  "2-64-303": {
+    "edges": 76456254,
+    "sha256": "c2cc92f7f18d5a72d8bfaba8a58b2942af0d784aa8cdf3e725eb876e0ffc06cf"
+  },
+  "2-16-101": {
+    "edges": 30032917,
+    "sha256": "af628e9d6a15820366733150bb3817ae9c4aee1f74579e874d9e929c14cdb80b"
+  },
+  "2-16-202": {
+    "edges": 30032917,
+    "sha256": "ed4760653b0ffc4254d2c0a3d4f31b90306b14584f25f05bb32c7ed1cf9f76d7"
+  },
+  "2-16-303": {
+    "edges": 30032917,
+    "sha256": "35722282fe6a4fd6da1c4de59a2676f28589c2ed642dfc9f8ca722108e8da2f5"
+  },
+  "2-4-101": {
+    "edges": 9047095,
+    "sha256": "2b80d1f58e90e4a73c59350f4304c28d2aaa8c927f0f681576091c725ca06ccb"
+  },
+  "2-4-202": {
+    "edges": 9047095,
+    "sha256": "2fd681da3dd33e30af7e62ecd44280632e5a0e7cbbf3e8d3a65e9e64061c483c"
+  },
+  "2-4-303": {
+    "edges": 9047095,
+    "sha256": "db3a8a365f8f455657f34eab4b35669927474fe9d5c4a4b606a8f5b85c1d801e"
+  },
+  "1-64-101": {
+    "edges": 76456254,
+    "sha256": "fadec9b76ae28695a422c6bc3fab6b09c083b9e30a97253deb2d6744edc4c64a"
+  },
+  "1-64-202": {
+    "edges": 76456254,
+    "sha256": "59076c3f76a1d82203a3c53a482037eeb7e947ac8db8290577c6386a45aed795"
+  },
+  "1-64-303": {
+    "edges": 76456254,
+    "sha256": "86153dc5c0d150bf02059a711aaa8b0c791c3ba29157a1064263d192f9b62d00"
+  },
+  "1-16-101": {
+    "edges": 30032917,
+    "sha256": "ad8eec9c02e08705aac7abbae4915db7afb9f3e6ee77cf8b32d50751b9cca42e"
+  },
+  "1-16-202": {
+    "edges": 30032917,
+    "sha256": "139089aec8dbbea88453e637bf87ae828a636a482d2b13618be39d5df62f64a9"
+  },
+  "1-16-303": {
+    "edges": 30032917,
+    "sha256": "5c851d29eeaf9fa454e8a31daf6c1eebe4081424a30593ac03a2c99de9b1e2da"
+  },
+  "1-4-101": {
+    "edges": 9047095,
+    "sha256": "17f7a412efe5e031d187ff0ca0472ca9f5a68c92d96d03e15f8df7502d0ea96b"
+  },
+  "1-4-202": {
+    "edges": 9047095,
+    "sha256": "2d39da1c8edca8499bdffb5eb9cfb8bd4d9d13d0c8fc3e813db43d6896016a71"
+  },
+  "1-4-303": {
+    "edges": 9047095,
+    "sha256": "7de12c6c6f72e9c5d2811e57b23964edc32e316ac31ed29819f5dc501951a96e"
+  }
+}
