@@ -1,0 +1,23 @@
+{
+  "controls": [
+    "64-32-4-64",
+    "64-16-16-64",
+    "16-32-4-all",
+    "32-32-16-64",
+    "32-32-64-all",
+    "16-32-16-64",
+    "16-16-64-4",
+    "32-16-16-4",
+    "16-64-64-64",
+    "64-exact-all-16",
+    "16-32-4-16",
+    "32-32-16-16"
+  ],
+  "control_seed": 20261214,
+  "anchor_configs": 31,
+  "anchor_series": 79,
+  "layer_series": 80,
+  "control_series": 36,
+  "historical_runs_sha256": "1e5c37fbc7ce9a29cfc4342e3b2e5ed79cb765af391e545564c706416e2947a4",
+  "historical_grid_sha256": "82bf4c618b2aa4aed7061cf3b6fbd20c4e3a6cab940285d14dff181137625aad"
+}

@@ -1,0 +1,20 @@
+rank_cap_config: configs/experiments/zhou_rank_cap.yaml
+reference: research/experiments/msu270_products_rank_cap_20261213
+reference_grid_sha256: 82bf4c618b2aa4aed7061cf3b6fbd20c4e3a6cab940285d14dff181137625aad
+reference_runs_sha256: 1e5c37fbc7ce9a29cfc4342e3b2e5ed79cb765af391e545564c706416e2947a4
+stage_sha256: c91c0950e586e9c8cee82ecb390565a62a871121a1f1af8f1e59f0b8a0acb723
+environment_lock_sha256: e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af
+validation_mask_sha256: 80ca213e70618256d41dd0dbb89eced8f0737b7c7f9507d60d163354b52b23b8
+previous_runtime_source_sha256: e0aebd9e2ac4bc4e9a473424045fbd9ba039891e44b97505b845b32e601b495e
+control_seed: 20261214
+control_random_count: 10
+control_required:
+  - [64, 32, 4, 64]
+  - [64, 16, 16, 64]
+diagnostic_seed: 101
+diagnostics:
+  - [64, exact, 4, all]
+  - [64, 32, 4, 64]
+  - [64, 16, 16, 64]
+max_mape_pct: 1.0
+compare_chunk: 32768
