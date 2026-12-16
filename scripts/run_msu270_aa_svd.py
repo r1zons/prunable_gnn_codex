@@ -1,6 +1,7 @@
 """Fit frozen Products neighbor factors and benchmark resident one-A100 inference."""
 
 import argparse
+from copy import deepcopy
 from hashlib import sha256
 import json
 import os
@@ -17,7 +18,7 @@ from gnn_pruning.experiments.flickr_dense import sha, tensors_hash
 from gnn_pruning.experiments.products_aa_svd import (
     anchored, bases, errors, moments, selected_destinations, squared_residual,
 )
-from gnn_pruning.experiments.products_isolated_layers import isolated_layer, isolated_tail
+from gnn_pruning.experiments.products_isolated_layers import composed_forward, isolated_layer, isolated_tail
 from gnn_pruning.experiments.products_operator_order import OperatorPath, decompose, factors_for
 from gnn_pruning.experiments.products_series import reload_model
 from msu270_aa_svd_plan import schedule
@@ -274,6 +275,48 @@ def independent_wide(base,x,matrices,factors):
     return isolated_tail(base,x)
 
 
+def compare_logits(reference,candidate,valid,cfg):
+    """Keep the original all-node diagnostic and localize exceptions to the validation rows."""
+    for value in (reference,candidate):
+        assert all(torch.isfinite(chunk).all().item() for chunk in value.split(cfg["comparison_chunk"]))
+    result=exact_comparison(reference,candidate,valid,cfg)
+    lhs,rhs=reference[valid],candidate[valid]
+    bound=cfg["logits_atol"]+cfg["logits_rtol"]*lhs.abs()
+    result["validation_out_of_tolerance"]=int(((lhs-rhs).abs()>bound).sum())
+    return result
+
+
+def forward_gate(base,x,graphs,model,valid,cfg):
+    """Separate arithmetic reordering from the correctness of the deployed path."""
+    factors=model.factors
+    narrow=model(x,graphs).cpu()
+    explicit=composed_forward(model,x,graphs).cpu()
+    operational=compare_logits(explicit,narrow,valid,cfg)
+    del explicit
+    wide=independent_wide(base,x,graphs,factors).cpu()
+    fp32=compare_logits(wide,narrow,valid,cfg)
+    del wide
+    # Float64 isolates algebraic equivalence of the two associations while
+    # preserving the actual stored factors and the topology of both layers.
+    accurate_base=deepcopy(base).double()
+    matrices64=tuple(matrix.to(torch.float64) for matrix in graphs)
+    factors64=tuple(tuple(f.double() for f in pair) for pair in factors)
+    x64=x.double()
+    high=OperatorPath(accurate_base,("HWA","HWA"),factors64).eval()
+    reference=independent_wide(accurate_base,x64,matrices64,factors64).cpu()
+    factored=high(x64,matrices64).cpu()
+    algebra=compare_logits(reference,factored,valid,cfg)
+    against_reference=compare_logits(reference,narrow,valid,cfg)
+    approved=(operational["verified"] and algebra["verified"] and algebra["all_disagreements"]==0 and
+              fp32["disagreements_beyond_error_bound"]==0 and
+              against_reference["disagreements_beyond_error_bound"]==0 and
+              fp32["validation_disagreements"]==0 and against_reference["validation_disagreements"]==0 and
+              fp32["validation_out_of_tolerance"]==0 and against_reference["validation_out_of_tolerance"]==0)
+    return dict(operational_fp32=operational,wide_vs_narrow_fp32=fp32,
+                wide_vs_narrow_fp64=algebra,narrow_fp32_vs_wide_fp64=against_reference,
+                approved=approved,peak_reserved_bytes=torch.cuda.max_memory_reserved(DEVICE))
+
+
 def pilot(base,calibration,cfg,expected,inputs,valid,truth,out):
     """Gate the full run with archived quality and an independent AA forward."""
     started=time.perf_counter()
@@ -295,18 +338,15 @@ def pilot(base,calibration,cfg,expected,inputs,valid,truth,out):
         assert stats["correct"]==correct,(condition,stats["correct"],correct)
         results.append(dict(config=condition,seed=seed,validation=stats))
     assert results[0]["validation"]["correct"]==expected["correct"]
+    save(out/"controls.json",results)
     condition,seed=cfg["primary"],cfg["pilot_seed"]
     graphs, models, preparation=calibration.prepare(condition,seed,["SS","CC","AA"],"pilot")
     prepare_peak=torch.cuda.max_memory_reserved(DEVICE)
-    original=independent_wide(base,x,graphs,models["AA"].factors).cpu()
-    narrow=models["AA"](x,graphs).cpu()
-    for value in (original,narrow):
-        assert all(torch.isfinite(chunk).all().item() for chunk in value.split(cfg["chunk"]))
-    parity=exact_comparison(original,narrow,valid,dict(comparison_chunk=cfg["chunk"],
+    parity=forward_gate(base,x,graphs,models["AA"],valid,dict(comparison_chunk=cfg["chunk"],
         logits_atol=expected["atol"],logits_rtol=expected["rtol"]))
     save(out/"parity.json",parity)
-    assert parity["verified"],parity
-    del original,narrow
+    assert parity["approved"],parity
+    torch.cuda.empty_cache()
     orders=[["SS","CC","AA"][i:]+["SS","CC","AA"][:i] for i in [0,1,2,0,1,2,0]]
     times=latency({arm:lambda model=model:model(x,graphs) for arm,model in models.items()},orders,2)
     save(out/"PILOT.json",dict(controls=results,parity=parity,preparation=preparation,timing=times,

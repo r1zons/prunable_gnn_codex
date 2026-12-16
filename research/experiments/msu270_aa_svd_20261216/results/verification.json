@@ -1,0 +1,9 @@
+{
+  "rows": 105,
+  "factor_files": 72,
+  "anchored_fallbacks": 26,
+  "dense_end_ms": 433.6836449801922,
+  "input_setup_seconds": 18.314213790930808,
+  "wall_seconds": 543.3867106519174,
+  "factor_weights_checked_against_checkpoint": true
+}

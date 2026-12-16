@@ -48,12 +48,17 @@ def check_pilot(root,cfg):
     assert done["weight_sha256"]==expected["weights"]
     assert [r["validation"]["correct"] for r in result["controls"]]==[
         expected["correct"],cfg["pilot_full_correct"],cfg["pilot_finite_correct"]]
-    assert result["controls"][0]["mask_equal"] and result["parity"]["verified"]
-    assert not result["parity"]["out_of_tolerance"]
+    parity=result["parity"]
+    assert result["controls"][0]["mask_equal"] and parity["approved"]
+    assert parity["operational_fp32"]["verified"] and parity["wide_vs_narrow_fp64"]["verified"]
+    assert parity["wide_vs_narrow_fp64"]["all_disagreements"]==0
+    for label in ("wide_vs_narrow_fp32","narrow_fp32_vs_wide_fp64"):
+        assert parity[label]["validation_out_of_tolerance"]==0
+        assert parity[label]["validation_disagreements"]==0 and parity[label]["disagreements_beyond_error_bound"]==0
     return result,done
 
 
-def check_factors(root,cfg):
+def check_factors(root,cfg,weights=None):
     """Reconstruct the theoretical objective using the saved FP64 moments."""
     factors={}
     for path in sorted((root/"factors").glob("*.json")):
@@ -72,6 +77,8 @@ def check_factors(root,cfg):
             assert sha(moment)==row["moment_sha256"]
             data=torch.load(moment,map_location="cpu",weights_only=True)
             gram,cross,weight=data["gram"],data["cross"],data["weight"]
+            if weights is not None:
+                assert torch.equal(weight,weights[row["layer"]-1])
             if row["method"]=="A":
                 vals,vectors=torch.linalg.eigh(gram)
                 keep=vals>max(0.,cfg["cutoff"]*vals[-1].item())
@@ -89,8 +96,19 @@ def check_factors(root,cfg):
                 optimum=torch.linalg.eigvalsh(cov)[-row["rank"]:].sum()
                 retained=(basis@cov@basis.T).trace()
                 assert math.isclose(float(retained),float(optimum),rel_tol=1e-6,abs_tol=1e-8)
-                torch.testing.assert_close(pair["left"].double(),weight@basis,rtol=1e-5,atol=1e-7)
+                torch.testing.assert_close(pair["left"].double(),weight@basis.T,rtol=1e-5,atol=1e-7)
+        elif weights is not None:
+            assert row["method"]=="S"
+            u,s,vh=torch.linalg.svd(weights[row["layer"]-1],full_matrices=False)
+            rank=row["rank"]
+            # Compare the deployed FP32 factors after independently reproducing storage rounding.
+            left=(u[:,:rank]*s[:rank]).float().double()
+            right=vh[:rank].float().double()
+            torch.testing.assert_close(a.double()@b.double(),left@right,
+                                       rtol=2e-6,atol=2e-8)
         factors[path.stem]=row
+    train_pins={row["train_ids_sha256"] for row in factors.values()}
+    assert len(train_pins)==1 and len(next(iter(train_pins)))==64
     return factors
 
 
@@ -242,6 +260,14 @@ def plot(summary,output):
         ss,aa=[next(r for r in summary if r["config"]==case and r["arm"]==method) for method in ("SS","AA")]
         ax.annotate("",xy=(aa["ms"],aa["validation_pct"]),xytext=(ss["ms"],ss["validation_pct"]),
                     arrowprops=dict(arrowstyle="->",color="#53665e",alpha=.7))
+    for label,method,text,offset in (
+        ("64-16-4-64","AA","Основной AA · 64/16, 4/64",(22,-14)),
+        ("64-16-16-64","SS","Быстрейший допустимый SS",(16,16)),
+    ):
+        row=next(r for r in summary if r["config"]==label and r["arm"]==method)
+        ax.annotate(text,(row["ms"],row["validation_pct"]),xytext=offset,
+                    textcoords="offset points",fontsize=8,
+                    arrowprops=dict(arrowstyle="-",color="#666",lw=.8))
     ax.set(xlabel="Полный проход, мс",ylabel="Validation accuracy, %",title="Products · контроль SS → AA")
     ax.grid(alpha=.22)
     ax.legend(ncol=3,frameon=False)
@@ -249,7 +275,46 @@ def plot(summary,output):
     fig.savefig(output,dpi=180)
 
 
-def verify(pilot,root,out):
+def standalone_costs(rows,facts,graphs,events,setup):
+    """Reconstruct preparation of each deployed row without instrumentation or cache credits."""
+    graph_times={}
+    for event in graphs:
+        graph_times.setdefault(event["key"],event["build_seconds"]+event["transfer_seconds"])
+    compact={}
+    for event in events:
+        if event["kind"]=="destination_matrix":
+            compact.setdefault(event["graph"],event["construction_seconds"]+event["transfer_seconds"])
+    teacher={name:sum(row["seconds"] for row in events if row["kind"]==name)
+             for name in ("teacher_collection","teacher_gram","weight_svd")}
+    prefix={}
+    for (condition,seed,arm),(row,_) in rows.items():
+        if arm!="Dense":
+            key=condition,seed,row["factors"][0]
+            prefix[key]=max(prefix.get(key,0.),row["capture_seconds"])
+    results=[]
+    for (cond,seed,arm),(row,_) in rows.items():
+        if arm=="Dense":
+            continue
+        keys=["all" if cap=="all" else f"{i+1}-{cap}-{seed}" for i,cap in enumerate(cond[2:])]
+        shared=setup+sum(graph_times[key] for key in set(keys)|{"all"})
+        needs_teacher=any(method in ("F","A") for method in arm)
+        compact_keys={key for key,method in zip(keys,arm) if method in ("A","C")}
+        if needs_teacher:
+            compact_keys.add("all")
+        prepare_rows=sum(compact[key] for key in compact_keys)
+        teacher_seconds=teacher["teacher_collection"]*needs_teacher+teacher["teacher_gram"]*("F" in arm)
+        weight_svd=teacher["weight_svd"]*("S" in arm)
+        active=sum(facts[tag][part+"_seconds"] for tag in row["factors"]
+                   for part in ("moments","solver","factor_conversion"))
+        capture=prefix[cond,seed,row["factors"][0]] if arm[1] in ("A","C") else 0.
+        results.append(dict(config="-".join(map(str,cond)),arm=arm,seed=seed,
+            input_and_full_graph_s=shared,compact_rows_s=prepare_rows,teacher_s=teacher_seconds,
+            svd_s=weight_svd,factor_s=active,capture_s=capture,
+            estimated_preparation_s=shared+prepare_rows+teacher_seconds+weight_svd+active+capture))
+    return results
+
+
+def verify(pilot,root,out,checkpoint=None):
     cfg=load_yaml(CFG)
     plan=read(PLAN)
     assert json.loads(json.dumps(schedule(cfg)))==plan
@@ -260,7 +325,16 @@ def verify(pilot,root,out):
     assert complete["environment"]["source_sha256"]==gate["environment"]["source_sha256"]
     env=read(root/"environment.json")
     assert env["plan_sha256"]==sha(PLAN) and env["config_sha256"]==sha(CFG)
-    facts=check_factors(root,cfg)
+    weights=None
+    if checkpoint is not None:
+        from gnn_pruning.experiments.flickr_dense import tensors_hash
+        ref=load_yaml(cfg["reference_config"])
+        expected=load_yaml(ref["rank_cap_config"])["products"]
+        assert sha(checkpoint)==expected["checkpoint"]
+        state=torch.load(checkpoint,map_location="cpu",weights_only=True)["state"]
+        assert tensors_hash(state)==expected["weights"]
+        weights=[state[f"layers.{layer}.neighbor_branch.projection.weight"].T.double() for layer in (0,1)]
+    facts=check_factors(root,cfg,weights)
     rows=record(root,cfg,plan,facts)
     detail,summary=aggregate(rows)
     pairs=check_pairs(root,cfg,plan)
@@ -279,6 +353,8 @@ def verify(pilot,root,out):
     ])
     graph_events=read(root/"graph-events.json")
     calibration=read(root/"calibration-events.json")
+    write_csv(out/"standalone-prep.csv",standalone_costs(rows,facts,graph_events,calibration,
+                                                       complete["input_setup_seconds"]))
     write_csv(out/"setup-costs.csv",[
         dict(component=label,seconds=seconds) for label,seconds in [
             ("input_setup",complete["input_setup_seconds"]),
@@ -296,7 +372,8 @@ def verify(pilot,root,out):
     ])
     (out/"verification.json").write_text(json.dumps(dict(rows=len(rows),factor_files=len(facts),
        anchored_fallbacks=sum(row["method"]=="A" and row["solver"]!="cholesky" for row in facts.values()),
-       dense_end_ms=drift,input_setup_seconds=complete["input_setup_seconds"],wall_seconds=complete["wall_seconds"]),indent=2)+"\n")
+       dense_end_ms=drift,input_setup_seconds=complete["input_setup_seconds"],wall_seconds=complete["wall_seconds"],
+       factor_weights_checked_against_checkpoint=checkpoint is not None),indent=2)+"\n")
     plot(summary,out/"quality_latency.png")
 
 
@@ -304,5 +381,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ("pilot","production","output"):
         parser.add_argument(name,type=Path)
+    parser.add_argument("--checkpoint",type=Path)
     args=parser.parse_args()
-    verify(args.pilot,args.production,args.output)
+    verify(args.pilot,args.production,args.output,args.checkpoint)

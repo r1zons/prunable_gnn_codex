@@ -1,0 +1,253 @@
+{
+  "status": "completed_and_verified",
+  "code_base": "c8a0102",
+  "protocol_plan_sha256": "f0e6303d3d538046f73c3d1d81873b91acfbaa0015d26cdd9075b6b576dedd9b",
+  "settings_sha256": "db6f3ec6b594ea7db58c68287b0293bb11a6fa187df6779f901328f4b5bdbdbf",
+  "archive_inputs": {
+    "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+    "environment_lock_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af",
+    "historical_replay_costs_sha256": "d880e0596abccafab1ae5e0ffc8d0412cacc5cfb908beceec4ca9c9828a566ce",
+    "historical_replay_errors_sha256": "9aea15c55ec244d1e164b56b7c634c9994a790e7128bdc90f9b1ebf8f7b9d779",
+    "job": 353770,
+    "matrix_identities_sha256": "72343903a5548a1eb2f89aaad699528ef2714f64cc7fb700c0d5515dfb69e5fd",
+    "processed_cache_sha256": "55b6957450a0355c587dab6e15828f7c82bfc3090147053858f2e820dec653c8",
+    "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+    "stage_sha256": "c91c0950e586e9c8cee82ecb390565a62a871121a1f1af8f1e59f0b8a0acb723",
+    "validation_correct": 36193,
+    "validation_count": 39323,
+    "validation_mask_sha256": "80ca213e70618256d41dd0dbb89eced8f0737b7c7f9507d60d163354b52b23b8",
+    "weights_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76"
+  },
+  "runtime_sha256": "31f659f4378ecd2211d8085e9014688d5fd6fb7ed61a4cb0cdc0e033c72e5fa1",
+  "runtime_source_manifest_sha256": "b2f37776a62adcf68684a9b83704f451c215bc0ed4f3a777d6e3fdb9c01f4c04",
+  "jobs": [
+    {
+      "phase": "pilot",
+      "job": {
+        "JobIDRaw": "362879",
+        "State": "FAILED",
+        "ExitCode": "1:0",
+        "NodeList": "cn27",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+        "Submit": "2026-12-16T10:29:28",
+        "Start": "2026-12-16T10:29:29",
+        "End": "2026-12-16T10:31:10",
+        "ElapsedRaw": "101",
+        "Timelimit": "00:25:00",
+        "MaxRSS": ""
+      },
+      "environment": {
+        "job": "362879",
+        "host": "cn27.sc.test",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "gpu_uuid": "GPU-cfba2ff7-08e1-f00a-1c55-f3cb48fe71f7",
+        "allocated": "4",
+        "cuda_visible": "0",
+        "gpu_info": "0, NVIDIA A100-SXM4-80GB, GPU-cfba2ff7-08e1-f00a-1c55-f3cb48fe71f7, 81920, 580.178.04, Disabled, Default",
+        "total_bytes": 85093777408,
+        "capability": [
+          8,
+          0
+        ],
+        "torch": "2.5.1+cu118",
+        "cuda": "11.8",
+        "python": "3.12.3",
+        "source_sha256": "e880159a28d06ac2a3e51cb1acc8486e8fd29efdcfc696310bcbe51e87cae1e1",
+        "tf32": false,
+        "amp": false,
+        "other_compute_processes": 0,
+        "config_sha256": "db6f3ec6b594ea7db58c68287b0293bb11a6fa187df6779f901328f4b5bdbdbf",
+        "plan_sha256": "f0e6303d3d538046f73c3d1d81873b91acfbaa0015d26cdd9075b6b576dedd9b"
+      },
+      "archive": {
+        "file": "msu270-aa-svd-20261216/collected-362879/collection-362879.tar.gz",
+        "sha256": "914af147f7eaa9f9f021bed7cab5bfa322329e8a23e0345e5d506821c4abcc68",
+        "files_checked": 29,
+        "file_manifest_sha256": "46dc7e8701df6005d4181491861d0cdb0d88023d8c5d9f604af5e1009da6ea0a"
+      },
+      "parity": {
+        "max_abs": 0.00036138296127319336,
+        "max_tolerance_ratio": 5.786642551422119,
+        "out_of_tolerance": 48,
+        "all_disagreements": 1,
+        "validation_disagreements": 0,
+        "maximum_disagreement_margin": 9.5367431640625e-07,
+        "disagreements_beyond_error_bound": 0,
+        "examples": [
+          {
+            "vertex": 1014513,
+            "logit_gap": 9.5367431640625e-07,
+            "fp32_error_bound": 1.430511474609375e-06
+          }
+        ],
+        "verified": false
+      }
+    },
+    {
+      "phase": "pilot",
+      "job": {
+        "JobIDRaw": "362882",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "NodeList": "cn27",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+        "Submit": "2026-12-16T10:35:29",
+        "Start": "2026-12-16T10:35:30",
+        "End": "2026-12-16T10:37:05",
+        "ElapsedRaw": "95",
+        "Timelimit": "00:25:00",
+        "MaxRSS": ""
+      },
+      "environment": {
+        "job": "362882",
+        "host": "cn27.sc.test",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "gpu_uuid": "GPU-cfba2ff7-08e1-f00a-1c55-f3cb48fe71f7",
+        "allocated": "4",
+        "cuda_visible": "0",
+        "gpu_info": "0, NVIDIA A100-SXM4-80GB, GPU-cfba2ff7-08e1-f00a-1c55-f3cb48fe71f7, 81920, 580.178.04, Disabled, Default",
+        "total_bytes": 85093777408,
+        "capability": [
+          8,
+          0
+        ],
+        "torch": "2.5.1+cu118",
+        "cuda": "11.8",
+        "python": "3.12.3",
+        "source_sha256": "b2f37776a62adcf68684a9b83704f451c215bc0ed4f3a777d6e3fdb9c01f4c04",
+        "tf32": false,
+        "amp": false,
+        "other_compute_processes": 0,
+        "config_sha256": "db6f3ec6b594ea7db58c68287b0293bb11a6fa187df6779f901328f4b5bdbdbf",
+        "plan_sha256": "f0e6303d3d538046f73c3d1d81873b91acfbaa0015d26cdd9075b6b576dedd9b"
+      },
+      "archive": {
+        "file": "msu270-aa-svd-20261216/collected-362882/collection-362882.tar.gz",
+        "sha256": "a73f56bf15c22b1bd7cfeb5abe5a58c3f1fa01e30249fd66ed4675fe31c069ee",
+        "files_checked": 34,
+        "file_manifest_sha256": "3648554344ab84cd1b2d3ea0ed86c5ec3c2eb9eeddd7fc7973cf63e74b10fac8"
+      },
+      "parity": {
+        "operational_fp32": {
+          "max_abs": 5.7220458984375e-06,
+          "max_tolerance_ratio": 0.021866105496883392,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true,
+          "validation_out_of_tolerance": 0
+        },
+        "wide_vs_narrow_fp32": {
+          "max_abs": 0.0003509521484375,
+          "max_tolerance_ratio": 5.613244533538818,
+          "out_of_tolerance": 35,
+          "all_disagreements": 1,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 4.76837158203125e-07,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [
+            {
+              "vertex": 1014513,
+              "logit_gap": 4.76837158203125e-07,
+              "fp32_error_bound": 4.76837158203125e-07
+            }
+          ],
+          "verified": false,
+          "validation_out_of_tolerance": 0
+        },
+        "wide_vs_narrow_fp64": {
+          "max_abs": 4.147793219999585e-13,
+          "max_tolerance_ratio": 6.018574688490594e-09,
+          "out_of_tolerance": 0,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": true,
+          "validation_out_of_tolerance": 0
+        },
+        "narrow_fp32_vs_wide_fp64": {
+          "max_abs": 0.000275474508509177,
+          "max_tolerance_ratio": 4.549468759501677,
+          "out_of_tolerance": 19,
+          "all_disagreements": 0,
+          "validation_disagreements": 0,
+          "maximum_disagreement_margin": 0.0,
+          "disagreements_beyond_error_bound": 0,
+          "examples": [],
+          "verified": false,
+          "validation_out_of_tolerance": 0
+        },
+        "approved": true,
+        "peak_reserved_bytes": 40355495936
+      }
+    },
+    {
+      "phase": "production",
+      "job": {
+        "JobIDRaw": "362883",
+        "State": "COMPLETED",
+        "ExitCode": "0:0",
+        "NodeList": "cn27",
+        "AllocTRES": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+        "Submit": "2026-12-16T10:40:17",
+        "Start": "2026-12-16T10:40:18",
+        "End": "2026-12-16T10:49:30",
+        "ElapsedRaw": "552",
+        "Timelimit": "01:00:00",
+        "MaxRSS": ""
+      },
+      "environment": {
+        "job": "362883",
+        "host": "cn27.sc.test",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "gpu_uuid": "GPU-cfba2ff7-08e1-f00a-1c55-f3cb48fe71f7",
+        "allocated": "4",
+        "cuda_visible": "0",
+        "gpu_info": "0, NVIDIA A100-SXM4-80GB, GPU-cfba2ff7-08e1-f00a-1c55-f3cb48fe71f7, 81920, 580.178.04, Disabled, Default",
+        "total_bytes": 85093777408,
+        "capability": [
+          8,
+          0
+        ],
+        "torch": "2.5.1+cu118",
+        "cuda": "11.8",
+        "python": "3.12.3",
+        "source_sha256": "b2f37776a62adcf68684a9b83704f451c215bc0ed4f3a777d6e3fdb9c01f4c04",
+        "tf32": false,
+        "amp": false,
+        "other_compute_processes": 0,
+        "config_sha256": "db6f3ec6b594ea7db58c68287b0293bb11a6fa187df6779f901328f4b5bdbdbf",
+        "plan_sha256": "f0e6303d3d538046f73c3d1d81873b91acfbaa0015d26cdd9075b6b576dedd9b"
+      },
+      "archive": {
+        "file": "msu270-aa-svd-20261216/collected-362883/collection-362883.tar.gz",
+        "sha256": "6813fe1ef4b8434e617608b62ae6bc847e6e04e1e567f1a5b45a9119f5c78b7a",
+        "files_checked": 452,
+        "file_manifest_sha256": "4795e158bccbe5e38568ccc37f3cb237ae5989dbd2a64843e5b74bd6da9cf833"
+      }
+    }
+  ],
+  "verification": {
+    "rows": 105,
+    "factor_files": 72,
+    "anchored_fallbacks": 26,
+    "dense_end_ms": 433.6836449801922,
+    "input_setup_seconds": 18.314213790930808,
+    "wall_seconds": 543.3867106519174,
+    "local_tests_passed": 21,
+    "prediction_evidence_labels": "validation only",
+    "paired_series": 12,
+    "verified_graphs": 13,
+    "semester_checkpoint_files": 16,
+    "semester_checkpoint_check_sha256": "7e92a7adfab82b9bdcc52a9be31ce9730943362f9203b54d37df463048032a9a",
+    "deterministic_local_replay": true,
+    "factor_weights_checked_against_checkpoint": true,
+    "whole_result_tables_recomputed": true,
+    "total_archived_files_checked": 515
+  }
+}

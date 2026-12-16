@@ -1,0 +1,19 @@
+{
+  "pilot_job": 362882,
+  "compiled_series": 105,
+  "independent_graph_keys": 12,
+  "expected_forwards": 2127,
+  "pilot_max_group_prepare_seconds": 0.15970164397731423,
+  "pilot_max_graph_build_hash_store_transfer_seconds": 36.92405875492841,
+  "pilot_max_compact_graph_seconds": 1.8281963949557394,
+  "conservative_forward_seconds": 0.435,
+  "estimated_upper_seconds": 2799,
+  "forecast_multiplier": 1.5,
+  "fixed_overhead_seconds": 600,
+  "production_walltime": "01:00:00",
+  "cpus": 8,
+  "ram_gib": 64,
+  "gpu": 1,
+  "pilot_fp32_reserved_gib": 18.896484375,
+  "pilot_fp64_diagnostic_reserved_gib": 37.583984375
+}
