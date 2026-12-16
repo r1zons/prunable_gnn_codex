@@ -1,0 +1,29 @@
+{
+  "probes": [
+    {
+      "configuration": "32-32-64-4",
+      "accuracy": 0.5050944185490617,
+      "loss_pp": 0.41382813433729,
+      "median_seconds": 0.01063200645148755,
+      "feasible": true
+    },
+    {
+      "configuration": "32-32-16-16",
+      "accuracy": 0.5057816421656506,
+      "loss_pp": 0.3451057726784,
+      "median_seconds": 0.011434452608227737,
+      "feasible": true
+    },
+    {
+      "configuration": "32-32-64-16",
+      "accuracy": 0.5081122266045176,
+      "loss_pp": 0.1120473287917,
+      "median_seconds": 0.012537796050310145,
+      "feasible": true
+    }
+  ],
+  "old_third": "32-32-64-16",
+  "band_count": 2,
+  "negative_predicted_time": 0,
+  "changed": false
+}

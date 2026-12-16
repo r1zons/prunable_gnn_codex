@@ -1,0 +1,51 @@
+{
+  "status": "blocked_before_remote_preflight",
+  "base_revision": "1b82b21b277bba58981bf71d91e093dcb3ccba4b",
+  "source_base_revision": "1b82b21b277bba58981bf71d91e093dcb3ccba4b",
+  "archive_input": {
+    "checkpoint_sha256": "4ec74c01a0b6f4f56aac69208174208aca81228d027efeb69833a178c2d6c56a",
+    "environment_lock_sha256": "e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af",
+    "historical_replay_costs_sha256": "d880e0596abccafab1ae5e0ffc8d0412cacc5cfb908beceec4ca9c9828a566ce",
+    "historical_replay_errors_sha256": "9aea15c55ec244d1e164b56b7c634c9994a790e7128bdc90f9b1ebf8f7b9d779",
+    "job": 353770,
+    "matrix_identities_sha256": "72343903a5548a1eb2f89aaad699528ef2714f64cc7fb700c0d5515dfb69e5fd",
+    "processed_cache_sha256": "55b6957450a0355c587dab6e15828f7c82bfc3090147053858f2e820dec653c8",
+    "split_sha256": "45d99cfa805038323238476e7a77f41d92d5cee25d314dc13040ec6d8e924e40",
+    "stage_sha256": "c91c0950e586e9c8cee82ecb390565a62a871121a1f1af8f1e59f0b8a0acb723",
+    "validation_correct": 36193,
+    "validation_count": 39323,
+    "validation_mask_sha256": "80ca213e70618256d41dd0dbb89eced8f0737b7c7f9507d60d163354b52b23b8",
+    "weights_sha256": "a5250e0765ddacebfd27f0618e1d8784c0ad05a6daf76a7ae41df8253d2a0f76"
+  },
+  "reference_inputs_sha256": {
+    "configs/experiments/zhou_rank_cap.yaml": "d4b01a8b2e50be6be6878a1a206d957715cb7a468781c6bb4ac82003f1d404b3",
+    "configs/experiments/msu270_isolated_layers.yaml": "5875fec5edf9a099324cf1ee630dd15e9da1db1ff478a0556d9186f3c3ab0254",
+    "research/experiments/msu270_products_rank_cap_20261213/a100_runs.csv": "1e5c37fbc7ce9a29cfc4342e3b2e5ed79cb765af391e545564c706416e2947a4",
+    "research/experiments/msu270_depth_scaling_20261214/L2_MATRIX_IDENTITIES.json": "72343903a5548a1eb2f89aaad699528ef2714f64cc7fb700c0d5515dfb69e5fd"
+  },
+  "protocol_plan_sha256": "f0e6303d3d538046f73c3d1d81873b91acfbaa0015d26cdd9075b6b576dedd9b",
+  "settings_sha256": "db6f3ec6b594ea7db58c68287b0293bb11a6fa187df6779f901328f4b5bdbdbf",
+  "payload": {
+    "files": 122,
+    "archive": "msu270-aa-svd-20261216/payload.tar.gz",
+    "sha256": "c4f25e3ccd7191fe8df67b3b7f16eeb149289b0697ea80d14f81b7b4ee503ab7",
+    "source_manifest_sha256": "e880159a28d06ac2a3e51cb1acc8486e8fd29efdcfc696310bcbe51e87cae1e1"
+  },
+  "verification": {
+    "local_passed": 21,
+    "checkpoint_files_verified": 16,
+    "test_log_sha256": "e6054bfee7d5953f6756f44f5d6af7d8f9d4317e0695c656b2cfa70cd6721b9f",
+    "semester_check_sha256": "7e92a7adfab82b9bdcc52a9be31ce9730943362f9203b54d37df463048032a9a"
+  },
+  "jobs": [],
+  "planned": {
+    "model_seed_rows": 105,
+    "pilot_controls": 3,
+    "paired_comparisons": 4
+  },
+  "blocker": {
+    "stage": "ssh_tcp",
+    "attempts": 4,
+    "observation": "TCP connection timed out before authentication; en0 route"
+  }
+}

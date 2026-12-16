@@ -1,0 +1,13 @@
+{
+  "base_revision": "1b82b21b277bba58981bf71d91e093dcb3ccba4b",
+  "design_sha256": "5f9f41149dbb7d457ccf31daad1b28f24b471392e9d46d447d3511842b850205",
+  "comparison_sha256": "a960dadd910babfde5985909708c6ef62ed3bbd5fbb01e3c3a5699ffb78e8a89",
+  "traces_sha256": "37f3af2c9486038d7064459aea58cc0f31e8011936e868e4f3e67d8ff05405af",
+  "local_tests_passed": 3,
+  "tests_log_sha256": "0c15948e3e16483bedf87bc0f9680c9fc3067d50fcb935f6c932a701a875dec8",
+  "series": 4,
+  "configurations_per_series": 256,
+  "queries_per_arm": 16,
+  "compared_independent_graphs": 3,
+  "reanalysis_identical": true
+}

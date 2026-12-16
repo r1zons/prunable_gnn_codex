@@ -1,0 +1,32 @@
+reference_config: configs/experiments/msu270_isolated_layers.yaml
+bridge_matrices: research/experiments/msu270_depth_scaling_20261214/L2_MATRIX_IDENTITIES.json
+seed: 20261216
+edge_seeds: [101, 202, 303]
+cutoff: 1.0e-10
+chunk: 16384
+warmup: 8
+repeats: 7
+paired_repeats: 10
+accuracy_tolerance_pp: 0.5
+close_fraction: 0.03
+gpu_cache_gib: 12
+disk_cache_gib: 64
+configurations:
+  - [64, 32, all, all]
+  - [64, 16, all, all]
+  - [64, 32, 4, 64]
+  - [64, 16, 16, 64]
+  - [64, 16, 4, all]
+  - [64, 16, 4, 64]
+  - [64, 32, 4, 16]
+extra_arms:
+  - [64, 16, 4, all]
+  - [64, 16, 4, 64]
+  - [64, 32, 4, 64]
+primary: [64, 16, 4, 64]
+historical_min: [64, 16, 16, 64]
+semester: [64, 32, 4, 64]
+pilot_finite: [64, 32, 4, 64]
+pilot_seed: 101
+pilot_full_correct: 36093
+pilot_finite_correct: 36014

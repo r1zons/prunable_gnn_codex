@@ -1,0 +1,53 @@
+{
+  "base_revision": "1b82b21b277bba58981bf71d91e093dcb3ccba4b",
+  "quality_loss_pp": "0.50",
+  "boundary_upper_pp": "0.60",
+  "practical_tie_fraction": "0.03",
+  "budget": 16,
+  "grids": [
+    {
+      "name": "Flickr P100",
+      "grid": "research/experiments/zhou_rank_cap_20261202/flickr_grid.csv",
+      "trace": "research/experiments/zhou_rank_cap_offline_20261205/queries.jsonl.gz",
+      "archive_label": "flickr",
+      "grid_sha256": "b468cd57d611a9442c4e01c9a9f4e3e20eceed85e093446954ef7dfa8b8427e7",
+      "trace_sha256": "4379a7f64f2266fabd8ae40853ea99d082c7d5951dc88c218eccfadbf31daa71"
+    },
+    {
+      "name": "Products P100",
+      "grid": "research/experiments/zhou_rank_cap_20261202/products_grid.csv",
+      "trace": "research/experiments/zhou_rank_cap_offline_20261205/queries.jsonl.gz",
+      "archive_label": "products",
+      "grid_sha256": "b5b043b1281c3bcc6db804a8ed9eb2620d77414e15ae8578ae77219fb1e18aab",
+      "trace_sha256": "4379a7f64f2266fabd8ae40853ea99d082c7d5951dc88c218eccfadbf31daa71"
+    },
+    {
+      "name": "Arxiv P100",
+      "grid": "research/experiments/ogbn_arxiv_rank_cap_20261205/grid.csv",
+      "trace": "research/experiments/ogbn_arxiv_rank_cap_20261205/SELECTION.json",
+      "archive_label": null,
+      "runs": "research/experiments/ogbn_arxiv_rank_cap_20261205/runs.csv",
+      "cost_fields": [
+        "preparation_seconds",
+        "validation_seconds",
+        "timing_seconds"
+      ],
+      "runs_sha256": "5f2d85dd73dde6c2c2bba9a3dbcb46a223ac2e4833f3e2d3259aa43d16bd3c3c",
+      "grid_sha256": "0ca36b9d77b4d09da4bf5504f149ab685a1b45da1569696cfba6287b7d782a96",
+      "trace_sha256": "7f647aae8706dd0942581fa23b080fda1ed515b887c1c09ec209346510f10fbe"
+    },
+    {
+      "name": "Products A100",
+      "grid": "research/experiments/msu270_products_rank_cap_20261213/a100_grid.csv",
+      "trace": "research/experiments/msu270_products_rank_cap_20261213/search_traces.jsonl.gz",
+      "archive_label": "A100",
+      "runs": "research/experiments/msu270_products_rank_cap_20261213/a100_runs.csv",
+      "cost_fields": [
+        "row_seconds"
+      ],
+      "runs_sha256": "1e5c37fbc7ce9a29cfc4342e3b2e5ed79cb765af391e545564c706416e2947a4",
+      "grid_sha256": "82bf4c618b2aa4aed7061cf3b6fbd20c4e3a6cab940285d14dff181137625aad",
+      "trace_sha256": "63413f35b3be66c8ea433262b4ad265e99ed7c95c49163d9732bc2876b27b7d9"
+    }
+  ]
+}
