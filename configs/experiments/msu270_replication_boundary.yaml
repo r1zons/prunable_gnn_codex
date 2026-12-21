@@ -1,0 +1,30 @@
+training_seeds: [17011, 17021, 17033]
+edge_seeds: [101, 202, 303]
+ranks: [exact, 64, 32, 16]
+caps: [all, 64, 16, 4]
+tolerance_pp: '0.50'
+boundary_width_pp: '0.10'
+near_gap_pct: '3'
+random_trials: 1000
+timing_order_seed: 66109
+paired_repeats: 10
+pilot_updates: 3
+reference_config: configs/experiments/msu270_isolated_layers.yaml
+datasets:
+  arxiv:
+    recipe: configs/experiments/ogbn_arxiv_rank_cap.yaml
+    inputs: research/experiments/ogbn_arxiv_rank_cap_20261205/INPUTS.json
+    stream: [2, 0]
+    warmup: 5
+    repeats: 20
+    count: 29799
+    classes: 40
+  products:
+    recipe: configs/experiments/ogbn_products_series1.yaml
+    stream: [0, 1]
+    warmup: 2
+    repeats: 5
+    count: 39323
+    classes: 47
+parity_atol: 0.00005
+parity_rtol: 0.0001
