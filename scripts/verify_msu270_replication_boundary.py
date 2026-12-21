@@ -235,6 +235,41 @@ def analyze(orders, grid, grouped, tolerance, width, trials, near_pct):
     return results, diagnostics
 
 
+
+def verify_pairs(folder, grid, selected, cfg, dataset):
+    """Check that the confirmatory pairs are complete and preserve their acquisition order."""
+    points = {p for p in grid if key(p) in selected}
+    by_name = {key(p): p for p in points}
+    expected = set()
+    for i, a in enumerate(sorted(selected)):
+        for b in sorted(selected)[i + 1:]:
+            first, second = by_name[a], by_name[b]
+            lo, hi = sorted((grid[first].seconds, grid[second].seconds))
+            if hi <= lo * (1 + Decimal(cfg["near_gap_pct"]) / 100):
+                edges = [None] if first[2:] == second[2:] == DENSE[2:] else cfg["edge_seeds"]
+                expected.update((a, b, edge) for edge in edges)
+    found, result = set(), []
+    for row in read(folder / "paired.json"):
+        a, b = row["points"]
+        item = a, b, row["edge_seed"]
+        assert item in expected and item not in found
+        found.add(item)
+        warmup = cfg["datasets"][dataset]["warmup"]
+        order = row["order"]
+        repeats = cfg["paired_repeats"]
+        assert len(order) == warmup + repeats
+        assert set(order[0]) == {a, b}
+        assert all(order[i] == order[0][::1 if i % 2 == 0 else -1] for i in range(len(order)))
+        first, second = (row["timing"][name]["seconds"] for name in (a, b))
+        assert len(first) == len(second) == repeats
+        ratios = [100 * (y / x - 1) for x, y in zip(first, second)]
+        result.append(dict(first=a, second=b, edge_seed=row["edge_seed"], repeats=repeats,
+                           ratio_minus_one_median_pct=median(ratios),
+                           ratio_minus_one_min_pct=min(ratios), ratio_minus_one_max_pct=max(ratios)))
+    assert found == expected
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("collected", type=Path)
@@ -244,7 +279,7 @@ def main():
     cfg = yaml.safe_load(Path("configs/experiments/msu270_replication_boundary.yaml").read_text())
     tol, width = Fraction(cfg["tolerance_pp"]), Fraction(cfg["boundary_width_pp"])
     events = read(args.manifest)
-    summaries, policy_rows, sweeps, diagnostics, integrity = [], [], [], [], []
+    summaries, policy_rows, sweeps, diagnostics, pair_rows, integrity = [], [], [], [], [], []
     graphs, weights = {}, {}
     args.output.mkdir()
     for event in events:
@@ -265,6 +300,8 @@ def main():
         primary, detail = analyze(orders, grid, grouped, tol, width, cfg["random_trials"], Decimal(cfg["near_gap_pct"]))
         policy_rows.extend(dict(**common, **row) for row in primary)
         diagnostics.append(dict(**common, **detail))
+        paired = verify_pairs(folder, grid, {entry["selected"] for entry in primary[:4]}, cfg, dataset)
+        pair_rows.extend(dict(**common, **entry) for entry in paired)
         row = dict(**common, best_update=training["update"], weights_sha256=training["weights"],
                    dense_acc_pct=100 * float(grid[DENSE].accuracy), dense_macro_f1=training["validation"]["macro_f1"],
                    dense_ms=1000 * float(grid[DENSE].seconds), wall_seconds=completion["wall_seconds"])
@@ -277,13 +314,13 @@ def main():
         row["dense_drift_pct"] = 100 * (dense_end / float(grid[DENSE].seconds) - 1)
         summaries.append(row)
         integrity.append(dict(**common, status="VERIFIED", rows=sum(phases.values()), points=len(grid),
-                              phases=dict(phases), graph_keys=len(pin), paired_checks=len(read(folder / "paired.json"))))
+                              phases=dict(phases), graph_keys=len(pin), paired_checks=len(paired)))
         for pp in range(10, 101):
             rows, info = analyze(orders, grid, grouped, Fraction(pp, 100), width, cfg["random_trials"],
                                  Decimal(cfg["near_gap_pct"]))
             sweeps.extend(dict(**common, tolerance_pp=f"{pp / 100:.2f}", **r) for r in rows)
     for name, rows in (("checkpoints", summaries), ("policies", policy_rows), ("tolerance_sweep", sweeps),
-                       ("probe_diagnostics", diagnostics)):
+                       ("probe_diagnostics", diagnostics), ("paired_confirmation", pair_rows)):
         write_csv(args.output / (name + ".csv"), rows)
     (args.output / "verification.json").write_text(json.dumps(integrity, indent=2) + "\n")
     print(f"Verified {len(summaries)}/{len(events)} checkpoints and {sum(r.get('rows', 0) for r in integrity)} rows")
