@@ -1,0 +1,157 @@
+{
+  "recorded_at_utc": "2026-12-21T18:06:51.678885+00:00",
+  "production_commit": "144c3785cb240936e2f6a52a524fc691d638e2aa",
+  "pilot_jobs": {
+    "arxiv": "372807",
+    "products": "372808"
+  },
+  "queue": "batch",
+  "host": "cn27",
+  "cpus": 8,
+  "ram_gib": 64,
+  "gpu_count": 1,
+  "watcher_stopped_by_request": true,
+  "results_collected": false,
+  "tasks": [
+    {
+      "name": "prepare-arxiv-17011",
+      "job": "372823",
+      "acceptance": "ACCEPTED",
+      "dependency": "372808",
+      "last_observation": {
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:00:17",
+        "timelimit": "00:25:00",
+        "node": "cn27"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "blocks-arxiv-17011",
+      "job": "372824",
+      "acceptance": "ACCEPTED",
+      "dependency": "372823",
+      "last_observation": {
+        "state": "RUNNING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:12",
+        "timelimit": "01:00:00",
+        "node": "cn27"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "blocks-arxiv-17021",
+      "job": "372825",
+      "acceptance": "ACCEPTED",
+      "dependency": "372824",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "01:00:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "blocks-arxiv-17033",
+      "job": "372826",
+      "acceptance": "ACCEPTED",
+      "dependency": "372825",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "01:00:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "prepare-products-17011",
+      "job": "372827",
+      "acceptance": "ACCEPTED",
+      "dependency": "372826",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "00:25:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "blocks-products-17011",
+      "job": "372828",
+      "acceptance": "ACCEPTED",
+      "dependency": "372827",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "04:00:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "blocks-products-17021",
+      "job": "372829",
+      "acceptance": "ACCEPTED",
+      "dependency": "372828",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "04:00:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "blocks-products-17033",
+      "job": "372830",
+      "acceptance": "ACCEPTED",
+      "dependency": "372829",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "04:00:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "test-arxiv-17011",
+      "job": "372831",
+      "acceptance": "ACCEPTED",
+      "dependency": "372830",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "00:45:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    },
+    {
+      "name": "test-products-17011",
+      "job": "372832",
+      "acceptance": "ACCEPTED",
+      "dependency": "372831",
+      "last_observation": {
+        "state": "PENDING",
+        "exit_code": "0:0",
+        "elapsed": "00:00:00",
+        "timelimit": "00:45:00",
+        "node": "None assigned"
+      },
+      "source_sha256": "32df92ab680b90d1e2ac0a9cb92d52468a5de5258356605792841267906c2f80"
+    }
+  ]
+}
