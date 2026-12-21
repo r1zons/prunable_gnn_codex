@@ -1,0 +1,102 @@
+[
+  {
+    "dataset": "arxiv",
+    "training_seed": 17011,
+    "job": "372464",
+    "status": "VERIFIED",
+    "rows": 736,
+    "points": 256,
+    "phases": {
+      "grid": 696,
+      "initial": 25,
+      "boundary": 3,
+      "relaxed": 3,
+      "original": 9
+    },
+    "graph_keys": 19,
+    "paired_checks": 0
+  },
+  {
+    "dataset": "arxiv",
+    "training_seed": 17021,
+    "job": "372465",
+    "status": "VERIFIED",
+    "rows": 736,
+    "points": 256,
+    "phases": {
+      "grid": 696,
+      "initial": 25,
+      "boundary": 3,
+      "relaxed": 3,
+      "original": 9
+    },
+    "graph_keys": 19,
+    "paired_checks": 0
+  },
+  {
+    "dataset": "arxiv",
+    "training_seed": 17033,
+    "job": "372466",
+    "status": "VERIFIED",
+    "rows": 736,
+    "points": 256,
+    "phases": {
+      "grid": 696,
+      "initial": 25,
+      "boundary": 3,
+      "relaxed": 3,
+      "original": 9
+    },
+    "graph_keys": 19,
+    "paired_checks": 0
+  },
+  {
+    "dataset": "products",
+    "training_seed": 17011,
+    "job": "372467",
+    "status": "VERIFIED",
+    "rows": 736,
+    "points": 256,
+    "phases": {
+      "grid": 699,
+      "initial": 25,
+      "original": 9,
+      "boundary": 3
+    },
+    "graph_keys": 19,
+    "paired_checks": 0
+  },
+  {
+    "dataset": "products",
+    "training_seed": 17021,
+    "job": "372468",
+    "status": "VERIFIED",
+    "rows": 736,
+    "points": 256,
+    "phases": {
+      "grid": 699,
+      "initial": 25,
+      "original": 9,
+      "boundary": 3
+    },
+    "graph_keys": 19,
+    "paired_checks": 3
+  },
+  {
+    "dataset": "products",
+    "training_seed": 17033,
+    "job": "372469",
+    "status": "VERIFIED",
+    "rows": 736,
+    "points": 256,
+    "phases": {
+      "grid": 696,
+      "initial": 25,
+      "original": 9,
+      "boundary": 3,
+      "relaxed": 3
+    },
+    "graph_keys": 19,
+    "paired_checks": 0
+  }
+]

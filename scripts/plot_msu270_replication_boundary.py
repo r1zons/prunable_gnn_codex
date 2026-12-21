@@ -59,9 +59,11 @@ def draw(source):
         ax.set_title(title)
         ax.set_xlabel("Допустимая потеря validation accuracy, п.п.")
         ax.grid(axis="y", alpha=.2)
+    axes[0].set_yscale("symlog", linthresh=3)
+    axes[0].set_yticks([0, 1, 3, 10, 30, 100], ["0", "1", "3", "10", "30", "100"])
     axes[0].set_ylabel("Отставание от допустимого минимума, %")
     axes[0].legend(frameon=False, fontsize=8)
-    figure.suptitle("Медианы и диапазоны по обученным checkpoint")
+    figure.suptitle("Медианы и диапазоны по трём обученным моделям")
     figure.savefig(source / "tolerance_gaps.png", dpi=180)
     plt.close(figure)
 

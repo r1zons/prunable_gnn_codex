@@ -1,0 +1,50 @@
+{
+  "arxiv": {
+    "collection": {
+      "arxiv.collection.sha256": "e952dbe610e61b4cf3bfa7ef82b4ba2f54883e83abddbfe26a0362968b34eb53",
+      "arxiv.scheduler.psv": "8aadc104147621af1a2c7973b2523160ed83a3fb615ecf2f65f969b9030a67a8",
+      "arxiv.tar.gz": "44359ce13313d3e874194c0c8cf5f13c303d8f72634dd856b42bbc8db13f725d"
+    },
+    "pilot_archive_sha256": "6e4a22a2c697695c5de21e412fc3934bdfeaf049fe7349100e6cd62ea1d19bcc",
+    "pilot_resources": {
+      "assumed_full_grid_rows": 736,
+      "conservative_seconds": 1402.5154808613006,
+      "dataset": "arxiv",
+      "extrapolated_training_seconds": 117.83215204874675,
+      "job": "372445",
+      "max_forward_seconds": 0.016805041115731,
+      "max_graph_seconds": 0.5648251520469785,
+      "note": "1.5 times pilot projection plus 600 seconds. Whole A100, 8 CPUs and 64 GiB host RAM.",
+      "peak_gpu_reserved_bytes": 964689920,
+      "peak_rss_kib": 1305392,
+      "walltime": "00:30:00"
+    },
+    "verified_files": 2273
+  },
+  "products": {
+    "collection": {
+      "products.collection.sha256": "8e729862a8f2e42f07f7c61a8ffe98f44bf9aefa54867aee3c7dc89ca1e03690",
+      "products.scheduler.psv": "390746f3a039dcb83ebc8c28e60c2c3f7507a4fea158eff00e9fe962d097c273",
+      "products.tar.gz": "6e2e729dab196a27932f1fd3940a2486aa92a8c7615b4cbadc2f27e3254dd47e"
+    },
+    "pilot_archive_sha256": "6cbaee23c593beef1c8c4df20960dd38e036d0e452f6844a3101f3caf86ced93",
+    "pilot_resources": {
+      "assumed_full_grid_rows": 736,
+      "conservative_seconds": 6349.607894883258,
+      "dataset": "products",
+      "extrapolated_training_seconds": 420.47093709309894,
+      "job": "372444",
+      "max_forward_seconds": 0.4345142161473632,
+      "max_graph_seconds": 35.7246687207371,
+      "note": "1.5 times pilot projection plus 600 seconds. Whole A100, 8 CPUs and 64 GiB host RAM.",
+      "peak_gpu_reserved_bytes": 17819500544,
+      "peak_rss_kib": 13585896,
+      "walltime": "02:00:00"
+    },
+    "verified_files": 2273
+  },
+  "runtime": {
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a",
+    "tar_sha256": "082793bd9639fba62bf9f75550463ea52d84e82743d8abbdfb8a7ce3343d8ccf"
+  }
+}

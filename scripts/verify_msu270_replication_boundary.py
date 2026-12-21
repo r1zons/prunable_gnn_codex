@@ -29,7 +29,8 @@ def write_csv(path, rows):
     if not rows:
         return
     with path.open("x", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(k for row in rows for k in row)))
+        writer = csv.DictWriter(stream, fieldnames=list(dict.fromkeys(k for row in rows for k in row)),
+                                lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -52,6 +53,7 @@ def load_run(folder, event, cfg):
     import torch
 
     from gnn_pruning.experiments.flickr_dense import tensors_hash
+    from gnn_pruning.experiments.products_series import reload_model
 
     provenance = read(folder / "identity.json")
     training = read(folder / "training.json")
@@ -68,9 +70,9 @@ def load_run(folder, event, cfg):
     assert [r["update"] for r in history] == recipe["dense"]["evaluate"]
     best = max(history, key=lambda row: row["validation"]["correct"])
     ckpt = folder / "dense/best.pt"
-    payload = torch.load(ckpt, map_location="cpu", weights_only=True)
+    model, payload = reload_model(ckpt, torch.device("cpu"))
     assert file_hash(ckpt) == training["sha256"]
-    assert tensors_hash(payload["state"]) == training["weights"]
+    assert tensors_hash(model.state_dict()) == training["weights"]
     assert payload["architecture"] == training["architecture"]
     assert training["update"] == best["update"] == payload["update"]
     assert training["validation"] == best["validation"] == payload["validation"]
@@ -280,7 +282,7 @@ def main():
     tol, width = Fraction(cfg["tolerance_pp"]), Fraction(cfg["boundary_width_pp"])
     events = read(args.manifest)
     summaries, policy_rows, sweeps, diagnostics, pair_rows, integrity = [], [], [], [], [], []
-    graphs, weights = {}, {}
+    graphs, fingerprints = {}, {}
     args.output.mkdir()
     for event in events:
         dataset, seed = event["dataset"], event["seed"]
@@ -291,9 +293,14 @@ def main():
         orders, grid, grouped, training, completion, phases = load_run(folder, event, cfg)
         pin = completion["graphs"]
         assert graphs.setdefault(dataset, pin) == pin
-        if training["weights"] in weights.setdefault(dataset, set()):
-            raise ValueError(f"Duplicate Dense weights in {dataset}")
-        weights[dataset].add(training["weights"])
+        initialized = read(folder / "training_start.json")
+        for field, checksum in (("weights", training["weights"]),
+                                ("initial_weights", initialized["initial_weights"]),
+                                ("sampler_sha256", initialized["sampler_sha256"])):
+            seen = fingerprints.setdefault((dataset, field), set())
+            if checksum in seen:
+                raise ValueError(f"Duplicate {field} in {dataset}")
+            seen.add(checksum)
         common = dict(dataset=dataset, training_seed=seed, job=event["job"])
         singles, predictions, proposals = predict_and_plan(grid, tol, width)
         check_online(folder, grid, grouped, singles, predictions, proposals, tol / 100)

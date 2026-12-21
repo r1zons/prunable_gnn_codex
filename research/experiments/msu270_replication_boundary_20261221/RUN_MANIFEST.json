@@ -1,0 +1,122 @@
+[
+  {
+    "job": "372464",
+    "dataset": "arxiv",
+    "seed": 17011,
+    "state": "COMPLETED",
+    "folder": "arxiv-17011-job-372464",
+    "elapsed": "00:03:45",
+    "walltime": "00:30:00",
+    "host": "cn27",
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "dependency": null,
+    "receipt_sha256": {
+      "INTENT": "8d7a6422514fbed1ed3a8b733309b09215c7a909b8aea6f32f8d33aebc444432",
+      "ACCEPTED": "33dbd8ffbedf2f7859e5bdc04bb4fa4f47402dcd1001892ab11431f09f756c54",
+      "sbatch.out": "33dbd8ffbedf2f7859e5bdc04bb4fa4f47402dcd1001892ab11431f09f756c54",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_commit": "a6c5b521b63019da5e3961a91fc39e01526850b2",
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a"
+  },
+  {
+    "job": "372465",
+    "dataset": "arxiv",
+    "seed": 17021,
+    "state": "COMPLETED",
+    "folder": "arxiv-17021-job-372465",
+    "elapsed": "00:03:39",
+    "walltime": "00:30:00",
+    "host": "cn27",
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "dependency": "372464",
+    "receipt_sha256": {
+      "INTENT": "aa6bd6c97486aea5b2c62e1ed2769fd21f40f31d0d366ed9a3b0c0ff8d370177",
+      "ACCEPTED": "0ea787a28e1b9a414ccf25808fb6ddc01027b013b67ee648cc7604cd667b8ff4",
+      "sbatch.out": "0ea787a28e1b9a414ccf25808fb6ddc01027b013b67ee648cc7604cd667b8ff4",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_commit": "a6c5b521b63019da5e3961a91fc39e01526850b2",
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a"
+  },
+  {
+    "job": "372466",
+    "dataset": "arxiv",
+    "seed": 17033,
+    "state": "COMPLETED",
+    "folder": "arxiv-17033-job-372466",
+    "elapsed": "00:03:39",
+    "walltime": "00:30:00",
+    "host": "cn27",
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "dependency": "372465",
+    "receipt_sha256": {
+      "INTENT": "ff99d2d9411e464d765cd4580654d7c468740fab18316f948d0cf2dd1ac2a5db",
+      "ACCEPTED": "025b7bf78a057ecde69e4618838aab357ae3d5ea365d914358148c8f712e3884",
+      "sbatch.out": "025b7bf78a057ecde69e4618838aab357ae3d5ea365d914358148c8f712e3884",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_commit": "a6c5b521b63019da5e3961a91fc39e01526850b2",
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a"
+  },
+  {
+    "job": "372467",
+    "dataset": "products",
+    "seed": 17011,
+    "state": "COMPLETED",
+    "folder": "products-17011-job-372467",
+    "elapsed": "00:24:43",
+    "walltime": "02:00:00",
+    "host": "cn27",
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "dependency": "372466",
+    "receipt_sha256": {
+      "INTENT": "1f8b4aa2be12c7271940a8eb413d3eab72b20f7b489454cd23a0edc62520dc39",
+      "ACCEPTED": "654f4b3993acb437559aecaa339afb6498a3106623497a172448d02ee57e4813",
+      "sbatch.out": "654f4b3993acb437559aecaa339afb6498a3106623497a172448d02ee57e4813",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_commit": "a6c5b521b63019da5e3961a91fc39e01526850b2",
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a"
+  },
+  {
+    "job": "372468",
+    "dataset": "products",
+    "seed": 17021,
+    "state": "COMPLETED",
+    "folder": "products-17021-job-372468",
+    "elapsed": "00:20:27",
+    "walltime": "02:00:00",
+    "host": "cn27",
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "dependency": "372467",
+    "receipt_sha256": {
+      "INTENT": "569eb47f5c9ce8630ec93acc7efc41024178e4762ecf5d8b02c79b0c17ef92e6",
+      "ACCEPTED": "17eceacee7215766ac8cc9a4da29fc6935e046d5cae527186285cb965dab40fe",
+      "sbatch.out": "17eceacee7215766ac8cc9a4da29fc6935e046d5cae527186285cb965dab40fe",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_commit": "a6c5b521b63019da5e3961a91fc39e01526850b2",
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a"
+  },
+  {
+    "job": "372469",
+    "dataset": "products",
+    "seed": 17033,
+    "state": "COMPLETED",
+    "folder": "products-17033-job-372469",
+    "elapsed": "00:20:20",
+    "walltime": "02:00:00",
+    "host": "cn27",
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "dependency": "372468",
+    "receipt_sha256": {
+      "INTENT": "ed2ee7e4ad4818283754c585960db883101deab6b985c1f035ed43c95e5f58d2",
+      "ACCEPTED": "134ae3a767970ce6001f3b064914dd36723528629e96368de5384bbe958ed4d1",
+      "sbatch.out": "134ae3a767970ce6001f3b064914dd36723528629e96368de5384bbe958ed4d1",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source_commit": "a6c5b521b63019da5e3961a91fc39e01526850b2",
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a"
+  }
+]

@@ -1,0 +1,7 @@
+dataset,training_seed,job,feasible,near_optimal,negative_time_predictions,filter_excludes_every_near_joint,near_joint,near_joint_in_predicted_pool,original_third,boundary_third,original_third_feasible,boundary_third_feasible
+arxiv,17011,372464,51,3,5,False,3,3,64-32-64-64,64-32-16-16,True,False
+arxiv,17021,372465,56,2,0,False,2,2,64-32-64-16,64-16-16-64,True,False
+arxiv,17033,372466,54,2,0,False,2,2,64-32-64-16,32-32-16-64,True,False
+products,17011,372467,76,2,47,False,2,2,64-64-16-16,64-32-16-16,True,False
+products,17021,372468,76,2,47,False,2,2,64-16-16-64,64-64-16-16,True,True
+products,17033,372469,75,3,47,False,3,3,64-16-16-64,64-16-4-64,False,False
