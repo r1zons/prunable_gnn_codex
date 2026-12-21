@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 import random
 
-from msu270_replication_policy import DENSE, Lookup, atomic, chosen, greedy, initial_points, key, plan
+from msu270_replication_policy import DENSE, Lookup, atomic, chosen, greedy, initial_points, key, packed, predict
 from itertools import product
 
 
@@ -75,17 +75,22 @@ def score_fractions(score):
     return accuracy, f1
 
 
-def search(arm, measure, orders, tolerance, width, transfer, directory):
+def search(arm, measure, orders, tolerance, transfer, directory):
     """Keep observed rows local to one arm and freeze joint points before feedback."""
     observer = Lookup(measure)
     dense = observer.query(DENSE, "dense")
     if arm == "original":
         for point in initial_points(orders)[1:]:
             observer.query(point, "single")
-        locked, proposals = plan(observer.observed, orders, tolerance, width)
-        locked["proposals"] = {"original": locked["proposals"]["original"]}
+        estimates = {p: predict(p, observer.observed) for p in product(*orders) if p not in observer.observed}
+        joint = sorted(estimates, key=lambda p: (
+            max(0, 100*(dense.accuracy-estimates[p].accuracy)-tolerance), estimates[p].seconds, key(p)))[:3]
+        locked = dict(initial={key(p): packed(m) for p,m in observer.observed.items()},
+                      predictions={key(p): packed(m) for p,m in estimates.items()},
+                      proposals={"original":[key(p) for p in joint]}, tolerance_pp=str(tolerance),
+                      negative_predicted_time=sum(m.seconds<0 for m in estimates.values()))
         atomic(directory / "plan.json", locked)
-        for point in proposals["original"]:
+        for point in joint:
             observer.query(point, "joint")
     elif arm == "transfer":
         observer.query(transfer, "transfer")

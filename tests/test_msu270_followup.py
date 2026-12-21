@@ -90,7 +90,7 @@ def test_search_isolation_and_lock_before_feedback(tmp_path):
             assert (tmp_path/"plan.json").is_file()
         calls.append(p)
         return CountMeasurement(dense-Fraction(changes,400), Decimal(5-changes), Fraction(1,200))
-    path, trace=search("original",measure,ORDERS,Fraction(".50"),Fraction(".10"),(64,64,64,16),tmp_path)
+    path, trace=search("original",measure,ORDERS,Fraction(".50"),(64,64,64,16),tmp_path)
     assert len(calls)==len(set(calls))==len(trace)==16
     assert sum(a!=b for a,b in zip(path,DENSE))==2
     assert path==min((p for p in calls if sum(a!=b for a,b in zip(p,DENSE))==2),key=key)

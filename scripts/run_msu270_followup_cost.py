@@ -55,7 +55,7 @@ def run_arm(data, cfg, ref, arm, condition, out):
     meter = Meter()
     observed = {}
     cutoff = Fraction(ref["tolerance_pp"]) / 100
-    tolerance, width = Fraction(ref["tolerance_pp"]), Fraction(ref["boundary_width_pp"])
+    tolerance = Fraction(ref["tolerance_pp"])
     sync()
     torch.cuda.reset_peak_memory_stats()
     initial_memory = memory()
@@ -87,7 +87,7 @@ def run_arm(data, cfg, ref, arm, condition, out):
     else:
         orders = (tuple(ref["ranks"]),)*2 + (tuple(ref["caps"]),)*2
         policy_started = time.perf_counter()
-        winner, trace = search(arm, measure, orders, tolerance, width, parse(cfg["transfer"][data.model_ref["dataset"]]), out)
+        winner, trace = search(arm, measure, orders, tolerance, parse(cfg["transfer"][data.model_ref["dataset"]]), out)
         meter.stages["policy_generation_selection_and_bookkeeping"] = time.perf_counter() - policy_started - measurement_seconds
         final_started = time.perf_counter()
         deployment = cfg["deployment_seed"] if tuple(winner[2:]) != DENSE[2:] else None

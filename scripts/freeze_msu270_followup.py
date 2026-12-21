@@ -19,7 +19,7 @@ def freeze(output):
              "run_msu270_followup_test.py", "run_msu270_followup.slurm", "submit_msu270_followup.sh")
     files = [*(f"scripts/{f}" for f in (*SCRIPTS, *extra)),
              *(f"configs/experiments/{f}.yaml" for f in (*CONFIGS, "msu270_test_amortization")),
-             *(f"{STUDY}/{file}" for file in ("PROTOCOL.md", "DESIGN.sha256", "SELECTION.json", "INPUTS.json")),
+             *(f"{STUDY}/{file}" for file in ("PROTOCOL.md", "DESIGN.sha256", "SELECTION.json", "INPUTS.json", "EXECUTION.json")),
              "research/experiments/ogbn_arxiv_rank_cap_20261205/INPUTS.json",
              *(name for name in package if name.endswith(".py"))]
     output.mkdir()

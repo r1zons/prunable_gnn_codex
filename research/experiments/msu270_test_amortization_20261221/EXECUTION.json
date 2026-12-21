@@ -1,0 +1,58 @@
+{
+  "arxiv": {
+    "cost_walltime": "01:00:00",
+    "forward_upper_seconds": 0.017,
+    "max_block_forwards": 4917,
+    "max_case_rows_per_search": 46,
+    "max_selected_points_per_search": 16,
+    "peak_reserved_bytes": 960495616,
+    "peak_rss_kib": 946100,
+    "pilot_job": "372807",
+    "pilot_partial_inventory_bytes": 75785492,
+    "pilot_partial_inventory_seconds": 1.0623578340746462,
+    "pilot_setup_max_seconds": 0.31416986836120486,
+    "planning_seconds_per_checkpoint": 780.9651836147681,
+    "prefix_seconds": 0.2498773210681975,
+    "prepare_walltime": "00:25:00",
+    "software": {
+      "cuda": "11.8",
+      "pyg": "2.4.0",
+      "python": "3.12.3",
+      "torch": "2.5.1+cu118"
+    },
+    "test_walltime": "00:45:00"
+  },
+  "policy": {
+    "blocks_per_checkpoint": 6,
+    "cpus": 8,
+    "gpu": "A100 SXM4 80GB",
+    "pilot_archive_sha256": "0e4d18d1dcc12a556bdd75a679d332c7a88d43714d516a93bd34cf67cf2fc350",
+    "pilot_execution_commit": "78e707ece764c668be56adb0fb718c4fead5053c",
+    "production_note": "Same validated runtime and inputs; the original arm computes only its own joint proposal list.",
+    "ram_gib": 64,
+    "repetitions": 3
+  },
+  "products": {
+    "cost_walltime": "04:00:00",
+    "forward_upper_seconds": 0.45,
+    "max_block_forwards": 1947,
+    "max_case_rows_per_search": 46,
+    "max_selected_points_per_search": 16,
+    "peak_reserved_bytes": 15281946624,
+    "peak_rss_kib": 13590116,
+    "pilot_job": "372808",
+    "pilot_partial_inventory_bytes": 2310730004,
+    "pilot_partial_inventory_seconds": 45.49425523309037,
+    "pilot_setup_max_seconds": 53.152926998678595,
+    "planning_seconds_per_checkpoint": 10547.628682751769,
+    "prefix_seconds": 16.812674450222403,
+    "prepare_walltime": "00:25:00",
+    "software": {
+      "cuda": "11.8",
+      "pyg": "2.4.0",
+      "python": "3.12.3",
+      "torch": "2.5.1+cu118"
+    },
+    "test_walltime": "00:45:00"
+  }
+}
