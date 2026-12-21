@@ -1,0 +1,15 @@
+reference: configs/experiments/msu270_replication_boundary.yaml
+selection: research/experiments/msu270_test_amortization_20261221/SELECTION.json
+reference_commit: 23aa5916c9770df3562452381f5a9b7c4816039b
+reference_source_sha256: 7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a
+environment_lock_sha256: e1972c931925ea4c7c68ebbddde5712554c5cdbd088b5a921e9bc04e31b280af
+arms: [dense, transfer, original, symmetric, greedy]
+cache_conditions: [cold, prepared]
+repetitions: 3
+deployment_seed: 101
+order_seed: 49153
+gpu_cap_cache_gib: 12
+inference_counts: [1, 10, 100, 1000, 10000, 100000]
+transfer:
+  arxiv: 64-64-64-16
+  products: 64-32-4-64
