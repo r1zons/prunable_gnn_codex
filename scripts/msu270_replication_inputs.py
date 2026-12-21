@@ -6,13 +6,14 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+from urllib.error import URLError
 from urllib.request import urlopen
 from zipfile import ZipFile
 
 import torch
 
 from gnn_pruning.experiments.arxiv_rank_cap import labels_for, load_inputs
-from gnn_pruning.experiments.flickr_dense import tensors_hash
+from gnn_pruning.experiments.flickr_dense import sha, tensors_hash
 from msu270_depth_inputs import archived_inputs
 
 
@@ -33,20 +34,31 @@ def verify_members(root, expected):
             raise ValueError(f"Arxiv member does not match official input: {relative}")
 
 
-def stage_arxiv(root, official, archive=None):
+def stage_arxiv(root, pins, archive=None):
     """Extract only pinned members and publish a complete verified dataset."""
+    official = pins['official']
     if not root.exists():
         with tempfile.TemporaryDirectory(dir=root.parent, prefix="arxiv-stage-") as directory:
             work = Path(directory)
             if archive is None:
                 archive = work / "arxiv.zip"
-                with urlopen(official["url"], timeout=90) as reply, archive.open("xb") as file:
-                    shutil.copyfileobj(reply, file)
-                if archive.stat().st_size != official["archive_bytes"]:
-                    raise ValueError("Truncated or changed official Arxiv archive")
+                try:
+                    with urlopen(official["url"], timeout=20) as reply, archive.open("xb") as file:
+                        shutil.copyfileobj(reply, file)
+                    if archive.stat().st_size != official["archive_bytes"]:
+                        raise ValueError("Truncated or changed official Arxiv archive")
+                except (URLError, TimeoutError) as error:
+                    transport = pins["transport"]
+                    print(f"Official archive unavailable ({error}); fetching pinned historical transport", flush=True)
+                    archive.unlink(missing_ok=True)
+                    with urlopen(transport["url"], timeout=30) as reply, archive.open("xb") as file:
+                        shutil.copyfileobj(reply, file)
+                    if (archive.stat().st_size != transport["archive_bytes"]
+                            or sha(archive) != transport["archive_sha256"]):
+                        raise ValueError("Historical archive transport does not match its pin")
             staged = work / "arxiv"
             with ZipFile(archive) as bundle:
-                for name, pin in official["members"].items():
+                for name in official["members"]:
                     member = name if name in bundle.namelist() else name + ".gz"
                     destination = work / member
                     destination.parent.mkdir(exist_ok=True, parents=True)
@@ -57,6 +69,7 @@ def stage_arxiv(root, official, archive=None):
                             shutil.copyfileobj(source, target)
                         destination.unlink()
             verify_members(staged, official["members"])
+            (staged / "archive.sha256").write_text(sha(archive) + "\n")
             staged.rename(root)
     verify_members(root, official["members"])
 
@@ -76,12 +89,12 @@ def dataset_inputs(dataset, cfg, recipe, products, campaign, archive):
         x, y, split, adjacency, expected, info = archived_inputs(products, cfg)
         labels, split = isolate_labels(len(x), split, y.__getitem__)
     else:
-        official = json.loads(Path(dataset_cfg["inputs"]).read_text())["official"]
+        pins = json.loads(Path(dataset_cfg["inputs"]).read_text())
         root = campaign / "arxiv-data"
-        stage_arxiv(root, official, archive)
+        stage_arxiv(root, pins, archive)
         x, adjacency, split, info = load_inputs(root, recipe["dataset"])
         labels, split = isolate_labels(len(x), split, lambda ids: labels_for(root, ids, len(x), dataset_cfg["classes"]))
-        info["official_members"] = official["members"]
+        info["official_members"] = pins["official"]["members"]
         expected = None
     if len(split["valid"]) != dataset_cfg["count"]:
         raise ValueError("Unexpected validation denominator")
