@@ -36,10 +36,12 @@ if [[ "$count" != "${#selected[@]}" ]]; then
     exit 12
 fi
 files=(EXECUTION.json payload/SOURCE.json payload/source.sha256 "${dirs[@]}" "${logs[@]}")
+metadata=(scheduler.psv)
 for dataset in arxiv products; do
     [[ "$scope" == all || "$scope" == "$dataset" ]] || continue
     cp "$inventory/inputs-$dataset/ready.json" "$temp/inputs-$dataset.ready.json"
+    metadata+=("inputs-$dataset.ready.json")
 done
 find "${files[@]}" -type f -print0 | sort -z | xargs -0 sha256sum > "$temp/files.sha256"
-(cd "$temp" && sha256sum scheduler.psv inputs-*.ready.json >> files.sha256)
-tar -czf - "${files[@]}" -C "$temp" scheduler.psv inputs-*.ready.json files.sha256
+(cd "$temp" && sha256sum "${metadata[@]}" >> files.sha256)
+tar -czf - "${files[@]}" -C "$temp" "${metadata[@]}" files.sha256
