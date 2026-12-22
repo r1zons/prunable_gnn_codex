@@ -6,6 +6,7 @@ from fractions import Fraction
 from itertools import product
 from pathlib import Path
 import random
+import shutil
 from statistics import median
 import subprocess
 import sys
@@ -94,6 +95,34 @@ def train(args,ref,pin,out,env):
     atomic(out/"model.json",dict(dataset=args.dataset,seed=args.seed,sha256=receipt["sha256"],
                                 weights=receipt["weights"],architecture=receipt["architecture"],folder="."))
     del base, graph
+
+
+
+def recover_training(args,cfg,ref,pin,out,source):
+    """Reuse the completed original training without repeating any optimizer update."""
+    old=read(source/"identity.json")
+    receipt=read(source/"training.json")
+    model=read(source/"model.json")
+    history=read(source/"dense/history.json")
+    schedule=load_yaml(ref["datasets"][args.dataset]["recipe"])["dense"]["evaluate"]
+    assert [r["update"] for r in history]==schedule
+    best=max(history,key=lambda r:r["validation"]["correct"])
+    assert receipt["update"]==best["update"] and receipt["validation"]==best["validation"]
+    assert old["dataset"]==model["dataset"]==args.dataset and old["seed"]==model["seed"]==args.seed
+    assert old["label_scope"]==["train","valid"] and old["provenance"]["labels_sha256"]==pin["labels_sha256"]
+    assert model["sha256"]==receipt["sha256"] and model["weights"]==receipt["weights"]
+    assert checked(source/"dense/best.pt",receipt["sha256"])
+    if any(source.glob("block-*/completed.json")) or (source/"grid").exists():
+        raise ValueError("Recovery source unexpectedly has complete timing evidence")
+    existing=[p for p in source.glob("block-*/*") if p.name!="identity.json"]
+    if existing:
+        raise ValueError("Recovery source contains timing observations")
+    (out/"dense").mkdir()
+    files=("identity.json","training_start.json","training.json","model.json","dense/best.pt","dense/history.json")
+    for name in files:
+        shutil.copyfile(source/name,out/name)
+    atomic(out/"recovery.json",dict(source_training_job=old["environment"]["job"],
+                                     evidence_sha256={f:file_hash(out/f) for f in files}))
 
 
 def get_runtime(args,cfg,ref,frozen,pin,ready):
@@ -244,7 +273,10 @@ def main(args):
         out=args.campaign/f"{args.study}-{args.dataset}-{args.seed}-job-{env['job']}"
         out.mkdir()
         if args.study=="B":
-            train(args,ref,pin,out,env)
+            if args.recover_from is None:
+                call(args,"train",out)
+            else:
+                recover_training(args,cfg,ref,pin,out,args.recover_from)
             args.model=out
         work=frozen["schedule"][f"{args.study}-{args.dataset}-{args.seed}"]
         index=(0 if args.dataset=="arxiv" else 3)+(cfg["fresh_seeds"] if args.study=="B" else ref["training_seeds"]).index(args.seed)
@@ -268,6 +300,11 @@ def main(args):
             call(args,"pilot-worker",leaf,condition=condition)
         atomic(out/"completed.json",env)
         return
+    if args.phase=="train":
+        if args.study!="B" or args.seed not in cfg["fresh_seeds"] or (args.out/"model.json").exists():
+            raise ValueError("Unexpected or duplicate training")
+        train(args,ref,pin,args.out,env)
+        return
     data=get_runtime(args,cfg,ref,frozen,pin,ready)
     if args.phase in ("arm","pilot-worker"):
         worker(args,cfg,ref,data,env)
@@ -290,7 +327,7 @@ def main(args):
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("phase",choices=("pilot","pilot-worker","pilot-parity","campaign","arm","dense-control","confirm","grid"))
+    cli.add_argument("phase",choices=("pilot","pilot-worker","pilot-parity","campaign","train","arm","dense-control","confirm","grid"))
     cli.add_argument("study",choices=("A","B"))
     cli.add_argument("dataset",choices=("arxiv","products"))
     cli.add_argument("seed",type=int)
@@ -298,6 +335,7 @@ if __name__=="__main__":
         cli.add_argument(arg,type=Path)
     cli.add_argument("--out",type=Path)
     cli.add_argument("--model",type=Path)
+    cli.add_argument("--recover-from",type=Path)
     cli.add_argument("--arm")
     cli.add_argument("--condition",choices=("cold","prepared"))
     main(cli.parse_args())

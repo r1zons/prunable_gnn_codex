@@ -21,6 +21,7 @@ for accepted in submission/campaign-*/ACCEPTED; do
     selected+=("$job")
     dirs+=("$receipt")
     suffix=${receipt#submission/campaign-}
+    suffix=${suffix%-recovery}
     for path in "$suffix-job-$job" "slurm.$job.out" "slurm.$job.err"; do
         [[ ! -e "$path" ]] || logs+=("$path")
     done
@@ -36,6 +37,9 @@ if [[ "$count" != "${#selected[@]}" ]]; then
     exit 12
 fi
 files=(EXECUTION.json payload/SOURCE.json payload/source.sha256 "${dirs[@]}" "${logs[@]}")
+if [[ -f recovery/payload/source.sha256 ]]; then
+    files+=(recovery/payload/SOURCE.json recovery/payload/source.sha256)
+fi
 metadata=(scheduler.psv)
 for dataset in arxiv products; do
     [[ "$scope" == all || "$scope" == "$dataset" ]] || continue

@@ -326,15 +326,18 @@ def verify(collected,output):
     jobs={r["job"]:r for r in read(collected/"RUNS.json")}
     a_rows,b_rows,cross,models,coverage=[],[],[],[],{}
     seen=set()
+    attempts=[]
     for run in sorted(collected.glob("[AB]-*-job-*")):
         s,ds,seed,_,job=run.name.split("-")
         unit=f"{s}-{ds}-{seed}"
-        assert unit in pins["schedule"] and unit not in seen
-        seen.add(unit)
+        assert unit in pins["schedule"]
         states=jobs[job]
         if not (run/"completed.json").exists():
-            coverage[unit]=dict(state=states["state"],complete=False)
+            attempts.append(dict(unit=unit,job=job,state=states["state"]))
+            coverage.setdefault(unit,dict(state=states["state"],complete=False))
             continue
+        assert unit not in seen
+        seen.add(unit)
         assert states["state"]=="COMPLETED" and states["exit_code"]=="0:0"
         env=read(run/"completed.json")
         assert env["job"]==job and env["source_sha256"]==states["source_sha256"]
@@ -350,6 +353,12 @@ def verify(collected,output):
             model=read(run/"model.json")
             training=read(run/"training.json")
             start=read(run/"training_start.json")
+            if (run/"recovery.json").exists():
+                recovery=read(run/"recovery.json")
+                prior=recovery["source_training_job"]
+                assert jobs[prior]["state"]=="FAILED"
+                for name,pin in recovery["evidence_sha256"].items():
+                    assert file_hash(run/name)==file_hash(collected/f"{unit}-job-{prior}"/name)==pin
             ckpt=run/"dense/best.pt"
             base,saved=reload_model(ckpt,torch.device("cpu"))
             assert file_hash(ckpt)==model["sha256"]==training["sha256"]
@@ -423,7 +432,7 @@ def verify(collected,output):
     for name,rows in (("order_runs",a_rows),("transfer_runs",b_rows),("crossovers",cross),("models",models)):
         if rows:
             emit(output/f"{name}.csv",rows)
-    (output/"coverage.json").write_text(json.dumps(coverage,indent=2)+"\n")
+    (output/"coverage.json").write_text(json.dumps(dict(units=coverage,earlier_attempts=attempts),indent=2)+"\n")
     print(f"Verified A {len(a_rows)//2}/36 pairs, B {len(b_rows)//6}/36 blocks, {len(models)}/6 grids")
 
 
