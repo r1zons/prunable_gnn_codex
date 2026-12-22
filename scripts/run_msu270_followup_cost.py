@@ -107,7 +107,7 @@ def run_arm(data, cfg, ref, arm, condition, out):
 
 
 @torch.inference_mode()
-def confirm(data, names, cfg, ref, seed, dense_start):
+def confirm(data, names, cfg, ref, seed, dense_start, mandatory_pairs=None):
     """Independently measure selected paths, then alternate matched pairs."""
     runner = data.session("prepared", Meter())
     chosen = {a: parse(p) for a, p in names.items()}
@@ -117,8 +117,10 @@ def confirm(data, names, cfg, ref, seed, dense_start):
     base_times = {p: median(r["median_seconds"] for r in rows) for p, rows in independent.items()}
     by_pair = {}
     rng = random.Random(seed)
+    if mandatory_pairs is None:
+        mandatory_pairs = ({"original", "dense"}, {"original", "transfer"})
     for a, b in combinations(names, 2):
-        mandatory = {a, b} in ({"original", "dense"}, {"original", "transfer"})
+        mandatory = {a, b} in mandatory_pairs
         p, q = chosen[a], chosen[b]
         if p == q:
             by_pair[f"{a}:{b}"] = dict(identical=True, cases=[])

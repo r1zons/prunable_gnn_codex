@@ -1,0 +1,70 @@
+[
+  {
+    "charged_count": 16,
+    "dataset": "arxiv",
+    "input_sha256": {
+      "profile": "e3715a3f5555472b449dfc914d93d44b91d65dbfe3bdfc553e23b7f1cccf29b4",
+      "top-two": "861d46d7fa3bc511172376f704ec72f1b2e692f36342521c7a87ded34f64437c",
+      "winner": "1f476ba9efe920a0fd6f707d4ba1ad8da561e40de1550ada58eb11adeffff255"
+    },
+    "job": "372464",
+    "old16_top_two": [
+      "64-32-64-16",
+      "64-32-64-64"
+    ],
+    "old_single_correct": {
+      "16-exact-all-all": "6379/9933",
+      "32-exact-all-all": "1871/2709",
+      "64-exact-all-all": "2996/4257",
+      "exact-16-all-all": "20788/29799",
+      "exact-32-all-all": "2329/3311",
+      "exact-64-all-all": "21019/29799",
+      "exact-exact-16-all": "20987/29799",
+      "exact-exact-4-all": "62324/89397",
+      "exact-exact-64-all": "63053/89397",
+      "exact-exact-all-16": "1466/2079",
+      "exact-exact-all-4": "62371/89397",
+      "exact-exact-all-64": "63076/89397",
+      "exact-exact-all-all": "163/231"
+    },
+    "rule_trace_sha256": "d30c390f979006d8f5e731c51be52cefdb76c7ef8b00407a1c8cc1a061d896b4",
+    "seed": 17011,
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a",
+    "units": "seconds",
+    "weights": "b537ad1809a637a9e1a44f4595a648759066daa31229a45ab854838654b9fec1"
+  },
+  {
+    "charged_count": 16,
+    "dataset": "products",
+    "input_sha256": {
+      "profile": "92001fc1765896ece24f58629d7495909d73f59d96c7716934fc1bf52585f4bd",
+      "top-two": "63bd9ed40a9981103862f8e1ae9fde24b3d7d27173de3d8b6588ba18ad4a016a",
+      "winner": "a31f9219be93f3652c5d91c7100cd44fb095052c2ab160b7ebc14f36bf504593"
+    },
+    "job": "372467",
+    "old16_top_two": [
+      "64-16-16-64",
+      "64-32-4-64"
+    ],
+    "old_single_correct": {
+      "16-exact-all-all": "33299/39323",
+      "32-exact-all-all": "35640/39323",
+      "64-exact-all-all": "36149/39323",
+      "exact-16-all-all": "36098/39323",
+      "exact-32-all-all": "36156/39323",
+      "exact-64-all-all": "36184/39323",
+      "exact-exact-16-all": "36215/39323",
+      "exact-exact-4-all": "36141/39323",
+      "exact-exact-64-all": "108601/117969",
+      "exact-exact-all-16": "108320/117969",
+      "exact-exact-all-4": "107017/117969",
+      "exact-exact-all-64": "36197/39323",
+      "exact-exact-all-all": "36206/39323"
+    },
+    "rule_trace_sha256": "abcf1ed8a1c523ec7e473df855ed8266f6ef87aeb8d6cb1a6d821cce97cab676",
+    "seed": 17011,
+    "source_sha256": "7637a962493aa00661b68541651339352767176c3dcbba7fe819507fde0f437a",
+    "units": "seconds",
+    "weights": "af54bd00a4aff825bc14e9a86893dd65be9ffae3655becd56117f58f00b94394"
+  }
+]

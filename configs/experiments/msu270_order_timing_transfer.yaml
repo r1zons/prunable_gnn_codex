@@ -1,0 +1,12 @@
+reference: configs/experiments/msu270_replication_boundary.yaml
+historical_seed: 17011
+fresh_seeds: [18011, 18021, 18033]
+repetitions: 3
+cache_conditions: [cold, prepared]
+arms_a: [rank_outer, cap_outer]
+arms_b: [fresh, profile_four, profile_zero, transfer, top_two, cap_outer]
+order_seed: 39251
+deployment_seed: 101
+gpu_cap_cache_gib: 12
+inference_counts: [1, 10, 100, 1000, 10000, 100000]
+pilot_walltime: "00:30:00"
