@@ -4,7 +4,7 @@ set -euo pipefail
 campaign=$(realpath "$1")
 inventory=$(realpath "$2")
 scope=$3
-[[ "$scope" =~ ^(arxiv|products|all)$ ]]
+[[ "$scope" =~ ^(arxiv|products|all|A-arxiv|A-products)$ ]]
 cd "$campaign"
 selected=()
 dirs=()
@@ -42,7 +42,7 @@ if [[ -f recovery/payload/source.sha256 ]]; then
 fi
 metadata=(scheduler.psv)
 for dataset in arxiv products; do
-    [[ "$scope" == all || "$scope" == "$dataset" ]] || continue
+    [[ "$scope" == all || "${scope##*-}" == "$dataset" ]] || continue
     cp "$inventory/inputs-$dataset/ready.json" "$temp/inputs-$dataset.ready.json"
     metadata+=("inputs-$dataset.ready.json")
 done
