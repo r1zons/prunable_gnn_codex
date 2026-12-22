@@ -1,0 +1,23 @@
+{
+  "cost": {
+    "archive_sha256": "f9c9345fae6a793a56aff5dea2cd239b343a80f40a5d77b5788ef500977b8452",
+    "file_manifest_sha256": "948720b9cad79fc09550956d42713924d65cf4e86ccacd0f74ea7588c0af5dc9",
+    "files_verified": 836
+  },
+  "products_test_failure": {
+    "cause": "Test runner compared the compressed file hash to a pin over the decompressed bytes.",
+    "completed_test_rows": 0,
+    "exit_code": "1:0",
+    "job": "372832",
+    "pinned_label_content_sha256": "484e7598f6aee524772878d544153762125f98e9da6fd4278bdc1941e82f6330",
+    "raw_label_gzip_sha256": "afa30011160bda479a6f0b158d7ee2f06d242c96a25fb3b7d660b6c9b9866087",
+    "raw_label_uncompressed_sha256": "484e7598f6aee524772878d544153762125f98e9da6fd4278bdc1941e82f6330",
+    "slurm_state": "FAILED",
+    "validation_seed_verified": 17011
+  },
+  "test": {
+    "archive_sha256": "470a51445c833c6e70b89359b972e2651010befc911898f3fbee3d746a811f70",
+    "file_manifest_sha256": "89bc5b153ebccac24f276bc0a45fe67dfbd9b1e451785fa80bd2347cdd3333af",
+    "files_verified": 58
+  }
+}

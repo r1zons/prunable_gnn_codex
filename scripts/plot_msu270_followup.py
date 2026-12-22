@@ -35,6 +35,9 @@ def test_plot(rows, output):
         ax.axhline(.5,lw=1,color="#333333",linestyle="--")
         ax.axvline(.5,lw=1,color="#333333",linestyle="--")
         ax.set_title(title)
+        if not any(r["dataset"] == ds for r in rows):
+            ax.text(.5, .47, "Тестовые оценки отсутствуют", transform=ax.transAxes,
+                    ha="center", va="center", color="#3b4554")
         ax.set_xlabel("Потеря accuracy на validation, п.п.")
         ax.grid(alpha=.2)
     axes[0].set_ylabel("Потеря accuracy на test, п.п.")

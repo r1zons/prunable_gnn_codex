@@ -1,0 +1,56 @@
+{
+  "expected": [
+    54,
+    42,
+    102
+  ],
+  "observed": [
+    27,
+    21,
+    51
+  ],
+  "checkpoints": [
+    {
+      "dataset": "arxiv",
+      "seed": 17011,
+      "expected": 17,
+      "verified_test_rows": 17,
+      "validation_receipt": true
+    },
+    {
+      "dataset": "arxiv",
+      "seed": 17021,
+      "expected": 17,
+      "verified_test_rows": 17,
+      "validation_receipt": true
+    },
+    {
+      "dataset": "arxiv",
+      "seed": 17033,
+      "expected": 17,
+      "verified_test_rows": 17,
+      "validation_receipt": true
+    },
+    {
+      "dataset": "products",
+      "seed": 17011,
+      "expected": 17,
+      "verified_test_rows": 0,
+      "validation_receipt": true
+    },
+    {
+      "dataset": "products",
+      "seed": 17021,
+      "expected": 17,
+      "verified_test_rows": 0,
+      "validation_receipt": false
+    },
+    {
+      "dataset": "products",
+      "seed": 17033,
+      "expected": 17,
+      "verified_test_rows": 0,
+      "validation_receipt": false
+    }
+  ]
+}

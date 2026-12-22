@@ -6,7 +6,8 @@ from collections import Counter
 from pathlib import Path
 from statistics import median
 
-from verify_msu270_followup_cost import emit
+from msu270_followup_protocol import read
+from verify_msu270_followup_cost import STUDY, emit
 
 
 def records(path):
@@ -26,7 +27,9 @@ def main(test, cost, output):
         index=(row["dataset"],row["seed"],row["configuration"])
         old=methods.setdefault(index,row)
         assert old["test_pass"] == row["test_pass"] and old["test_loss_pp"] == row["test_loss_pp"]
-    archived={(r["dataset"],r["seed"],r["method"]):r["configuration"] for r in tests}
+    frozen=read(STUDY/"SELECTION.json")
+    archived={(m["dataset"],str(m["seed"]),method):point
+              for m in frozen["models"] for method,point in m["methods"].items()}
     runs=records(cost/"cost_runs.csv")
     cross=records(cost/"crossovers.csv")
     for row in runs:

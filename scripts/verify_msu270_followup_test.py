@@ -1,6 +1,7 @@
 """Verify Experiment 3 and aggregate only the frozen test labels and configurations."""
 
 import argparse
+import json
 from fractions import Fraction
 from pathlib import Path
 from statistics import median
@@ -8,7 +9,7 @@ from statistics import median
 import yaml
 
 from msu270_followup_protocol import (
-    DENSE, authorized_row, file_hash, key, parse, read, row_id, score_fractions, seeds_for,
+    DENSE, authorized_row, file_hash, key, lock_rows, parse, read, row_id, score_fractions, seeds_for,
 )
 from run_msu270_followup_test import digest_row
 from verify_msu270_followup_cost import emit
@@ -21,7 +22,7 @@ def aggregate(rows, part):
     return (sum(a for a,f in scores)/len(scores),sum(f for a,f in scores)/len(scores))
 
 
-def analyze(collected, output):
+def analyze(collected, output, allow_incomplete=False):
     cfg = yaml.safe_load(Path("configs/experiments/msu270_test_amortization.yaml").read_text())
     reference = yaml.safe_load(Path(cfg["reference"]).read_text())
     selection = Path(cfg["selection"])
@@ -31,35 +32,56 @@ def analyze(collected, output):
     events={r["job"]:r for r in read(collected/"RUNS.json")}
     methods, unique, comparisons = [], [], []
     split_hashes = {}
+    coverage = []
+    expected_counts = [sum(len(m["methods"]) for m in manifest["models"]),
+                       sum(len(set(m["methods"].values())) for m in manifest["models"]),
+                       sum(len(lock_rows(m["methods"], reference)) for m in manifest["models"])]
+    assert expected_counts == manifest["counts"] == [54, 42, 102]
     for model in manifest["models"]:
         ds, seed = model["dataset"],model["seed"]
         folder=collected/f"test-{ds}"/str(seed)
+        assert set(model["rows"]) == set(lock_rows(model["methods"], reference))
+        files={p.stem for p in folder.glob("*.json")}
+        assert files <= {"validation", *model["rows"]}
+        found=files - {"validation"}
+        coverage.append(dict(dataset=ds,seed=seed,expected=len(model["rows"]),verified_test_rows=len(found),
+                             validation_receipt="validation" in files))
+        if not files and allow_incomplete:
+            continue
         validation=read(folder/"validation.json")
         data=manifest["datasets"][ds]
         ready=read(collected/f"inputs-{ds}"/"ready.json")
         expected=dict(split_sha256=data["inputs"]["split_sha256"], common_sha256=ready["common_sha256"])
         assert validation["parity"]["verified"] and not validation["parity"]["validation_disagreements"]
-        assert {p.stem for p in folder.glob("*.json")} == {"validation", *model["rows"]}
+        if not allow_incomplete:
+            assert found == set(model["rows"])
         matches={}
         for label in model["rows"]:
             gate=authorized_row(model,label,manifest_sha256,validation,expected)
+            if label not in found:
+                continue
             r=read(folder/f"{label}.json")
             assert r["integrity_sha256"]==digest_row(r)
             assert r["row"]==label and r["validation_sha256"]==file_hash(folder/"validation.json")
             assert r["seed"]==seed and r["dataset"]==ds and r["manifest_sha256"]==manifest_sha256
             assert r["checkpoint_sha256"]==model["sha256"] and r["weights_sha256"]==model["weights"]
             assert r["graphs"]==gate["graphs"]
-            assert events[r["job"]]["state"]=="COMPLETED" and events[r["job"]]["exit_code"]=="0:0"
+            event = events[r["job"]]
+            assert event["name"] == f"pct-test-{ds}-17011"
+            if not allow_incomplete or found == set(model["rows"]):
+                assert event["state"] == "COMPLETED" and event["exit_code"] == "0:0"
             assert split_hashes.setdefault(ds,r["test_index_sha256"])==r["test_index_sha256"]
             a,f=score_fractions(r["test"])
-            expected_counts=data["inputs"].get("counts") or data["inputs"]["split_counts"]
-            assert r["test"]["count"]==expected_counts["test"]
+            split_counts=data["inputs"].get("counts") or data["inputs"]["split_counts"]
+            assert r["test"]["count"]==split_counts["test"]
             matches[label]=dict(**r, validation=validation["rows"][label], archive=gate)
             unique.append(dict(dataset=ds,seed=seed,configuration=gate["point"],edge_seed=gate["edge_seed"],
                                job=r["job"],test_correct=r["test"]["correct"],test_count=r["test"]["count"],
                                test_accuracy_pct=float(100*a),test_macro_f1=float(f),
                                validation_correct=gate["validation"]["correct"],validation_count=gate["validation"]["count"],
                                validation_macro_f1=gate["validation"]["macro_f1"],archived_inference_ms=1000*float(gate["archived_seconds"])))
+        if found != set(model["rows"]):
+            continue
         dense=matches[row_id(DENSE,None)]
         val_acc,val_f1=aggregate([dense],"validation")
         test_acc,test_f1=aggregate([dense],"test")
@@ -98,9 +120,14 @@ def analyze(collected, output):
                                     both_pass=original["test_pass"] and row["test_pass"],
                                     original_faster_and_both_pass=original["test_pass"] and row["test_pass"]
                                     and original["archived_inference_ms"]<row["archived_inference_ms"]))
-    assert [len(methods),sum(len(set(m["methods"].values())) for m in manifest["models"]),len(unique)]==manifest["counts"]
-    assert len({(r["dataset"],r["seed"],r["configuration"],r["edge_seed"]) for r in unique})==102
+    measured = {(r["dataset"],r["seed"],r["configuration"]) for r in unique}
+    assert len({(r["dataset"],r["seed"],r["configuration"],r["edge_seed"]) for r in unique})==len(unique)
+    observed = [len(methods), len(measured), len(unique)]
+    if not allow_incomplete:
+        assert observed == expected_counts
     output.mkdir()
+    (output/"test_coverage.json").write_text(json.dumps(dict(expected=expected_counts, observed=observed,
+                                                           checkpoints=coverage),indent=2)+"\n")
     emit(output/"test_methods.csv",methods)
     emit(output/"test_unique_rows.csv",unique)
     emit(output/"test_paired.csv",comparisons)
@@ -108,6 +135,8 @@ def analyze(collected, output):
     for ds in sorted(manifest["datasets"]):
         for method in dict.fromkeys(r["method"] for r in methods):
             group=[r for r in methods if r["dataset"]==ds and r["method"]==method]
+            if not group:
+                continue
             diffs=[r for r in comparisons if r["dataset"]==ds and r["alternative"]==method]
             selected.append(dict(dataset=ds,method=method,validation_passes=sum(r["validation_pass"] for r in group),
                                  test_passes=sum(r["test_pass"] for r in group),checkpoints=len(group),
@@ -116,11 +145,12 @@ def analyze(collected, output):
                                  test_loss_max_pp=max(r["test_loss_pp"] for r in group),
                                  original_faster_and_both_pass=sum(r["original_faster_and_both_pass"] for r in diffs)))
     emit(output/"test_summary.csv",selected)
-    print("VERIFIED 54 test aliases, 42 checkpoint/configuration pairs and 102 test rows")
+    print(f"VERIFIED {observed} of {expected_counts} planned test aliases/configurations/rows")
 
 
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("collected",type=Path)
     cli.add_argument("output",type=Path)
+    cli.add_argument("--allow-incomplete",action="store_true")
     analyze(**vars(cli.parse_args()))
