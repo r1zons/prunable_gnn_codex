@@ -1,0 +1,52 @@
+{
+  "arxiv": {
+    "A_stress_seconds": 152.8524897415191,
+    "A_walltime": "00:45:00",
+    "B_stress_seconds": 458.5574692245573,
+    "B_walltime": "01:30:00",
+    "historical_symmetric_upper_by_cache": {
+      "cold": 15.429924354888499,
+      "prepared": 10.04549060203135
+    },
+    "pilot_C": [
+      2.6871583126485348,
+      1.5431374367326498
+    ],
+    "pilot_gpu": "NVIDIA A100-SXM4-80GB",
+    "pilot_gpu_peak": 960495616,
+    "pilot_host": "cn34.sc.test",
+    "pilot_job": "374186",
+    "pilot_parity_max_abs": 3.814697265625e-06,
+    "pilot_rss_peak": 949988,
+    "pilot_uuid": "GPU-71deec72-9d7d-e947-101c-b396e38c269f",
+    "reasoning": "Use worst historical symmetric arm for every scheduled arm as a conservative reference, then reserve startup, confirmations and, for B, training plus a separate 736-row grid."
+  },
+  "products": {
+    "A_stress_seconds": 6849.877250860445,
+    "A_walltime": "03:15:00",
+    "B_stress_seconds": 20549.631752581336,
+    "B_walltime": "09:00:00",
+    "historical_symmetric_upper_by_cache": {
+      "cold": 773.1446971199475,
+      "prepared": 368.50151135679334
+    },
+    "pilot_C": [
+      67.63243193738163,
+      26.546976506710052
+    ],
+    "pilot_gpu": "NVIDIA A100-SXM4-80GB",
+    "pilot_gpu_peak": 15281946624,
+    "pilot_host": "cn34.sc.test",
+    "pilot_job": "374187",
+    "pilot_parity_max_abs": 6.67572021484375e-06,
+    "pilot_rss_peak": 5593564,
+    "pilot_uuid": "GPU-cb90199e-05ed-a689-529b-0a04dbe832c5",
+    "reasoning": "Use worst historical symmetric arm for every scheduled arm as a conservative reference, then reserve startup, confirmations and, for B, training plus a separate 736-row grid."
+  },
+  "provenance": {
+    "pilot_tar_sha256": "e5d26514e0abe6a33d5618d09d6283bd0c4762a17b0c92f6cffa24feda83c40f",
+    "placement": "Automatic within the allowed queue and account. A100 SXM4 80 GB runtime gate.",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759"
+  }
+}
