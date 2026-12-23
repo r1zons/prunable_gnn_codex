@@ -1,0 +1,344 @@
+[
+  {
+    "dependency": "374187",
+    "elapsed": "00:05:20",
+    "exit_code": "0:0",
+    "job": "374211",
+    "name": "pct-campaign-A-arxiv-17011",
+    "node": "cn34",
+    "receipt_sha256": {
+      "ACCEPTED": "24e7322f15fd19574b8a7816c2ad03a8a2fee0974ad7b485cc79654eb04c36d0",
+      "INTENT": "a42a43eeaa6e8061814a9cead8c1d09d84e083e80f14d036a17093fa2e525508",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "24e7322f15fd19574b8a7816c2ad03a8a2fee0974ad7b485cc79654eb04c36d0"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "COMPLETED",
+    "walltime": "00:45:00"
+  },
+  {
+    "dependency": "374211",
+    "elapsed": "00:05:13",
+    "exit_code": "0:0",
+    "job": "374212",
+    "name": "pct-campaign-A-arxiv-17021",
+    "node": "cn34",
+    "receipt_sha256": {
+      "ACCEPTED": "f819427fd0151b4653f9b8ee0b6f369f037cefda0838233510741c0cf6885cbe",
+      "INTENT": "fdef559a56a0a023eac43e6c053bf3d265375a0c186e221971bf1ab448376c75",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "f819427fd0151b4653f9b8ee0b6f369f037cefda0838233510741c0cf6885cbe"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "COMPLETED",
+    "walltime": "00:45:00"
+  },
+  {
+    "dependency": "374212",
+    "elapsed": "00:05:31",
+    "exit_code": "0:0",
+    "job": "374213",
+    "name": "pct-campaign-A-arxiv-17033",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "2fafafd320c5ed8abde1c24de00a0fdea6b6cef05c8addeb1d22b71f62222ac4",
+      "INTENT": "51c6e74c659023c9608fb760aa1487688aaf0673b14a91a3fc22d8cdae188f53",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "2fafafd320c5ed8abde1c24de00a0fdea6b6cef05c8addeb1d22b71f62222ac4"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "COMPLETED",
+    "walltime": "00:45:00"
+  },
+  {
+    "dependency": "374213",
+    "elapsed": "00:00:49",
+    "exit_code": "1:0",
+    "job": "374214",
+    "name": "pct-campaign-B-arxiv-18011",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "ea06f2f7c9b17287aceb3fc379390ae56e1096c57d81f52c88acfe4c202c818a",
+      "INTENT": "7050e00171c92a4c4182c66d9745c130002bbab62d423b9cf2ccb96790c2ef92",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "ea06f2f7c9b17287aceb3fc379390ae56e1096c57d81f52c88acfe4c202c818a"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "FAILED",
+    "walltime": "01:30:00"
+  },
+  {
+    "dependency": "374214",
+    "elapsed": "00:00:48",
+    "exit_code": "1:0",
+    "job": "374215",
+    "name": "pct-campaign-B-arxiv-18021",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "ee3897726be01651a5b0b7b43b90f57882d68c63cc77e863cc46adfc5a6eaca0",
+      "INTENT": "8a1e542863d79366d5b1dcf36c495e3e2f589c165f0fa9da79c8de95258b05b7",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "ee3897726be01651a5b0b7b43b90f57882d68c63cc77e863cc46adfc5a6eaca0"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "FAILED",
+    "walltime": "01:30:00"
+  },
+  {
+    "dependency": "374215",
+    "elapsed": "00:00:48",
+    "exit_code": "1:0",
+    "job": "374216",
+    "name": "pct-campaign-B-arxiv-18033",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "f8bb1a2eeb2b848bb0b457d1a388705c5317c044f40ec6bfd3e7e5d71cce1356",
+      "INTENT": "cdbdb42f1b5753c9fa636eda782d5c805a7028fbb13b7b9802c16d24489a3795",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "f8bb1a2eeb2b848bb0b457d1a388705c5317c044f40ec6bfd3e7e5d71cce1356"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "FAILED",
+    "walltime": "01:30:00"
+  },
+  {
+    "dependency": "374216",
+    "elapsed": "01:30:11",
+    "exit_code": "0:0",
+    "job": "374217",
+    "name": "pct-campaign-A-products-17011",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "5b4eb4be12d33a3ed1b9dc92fcba8c3d1c77dc415b4d8d6f1cf165647818ad21",
+      "INTENT": "27842eb68bb63d21250777a688e28ae854d657dd6bd829cc0c70700a623e1026",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "5b4eb4be12d33a3ed1b9dc92fcba8c3d1c77dc415b4d8d6f1cf165647818ad21"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "COMPLETED",
+    "walltime": "03:15:00"
+  },
+  {
+    "dependency": "374217",
+    "elapsed": "01:29:17",
+    "exit_code": "0:0",
+    "job": "374218",
+    "name": "pct-campaign-A-products-17021",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "c43c35d0d1de63f0545e9e34dea990fc21af2e60a8234c97e9794ab1431b5756",
+      "INTENT": "1bc60ba0537c476697d2bd4f3b4d328197a359c54249dfa278de55b69d3c0764",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "c43c35d0d1de63f0545e9e34dea990fc21af2e60a8234c97e9794ab1431b5756"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "COMPLETED",
+    "walltime": "03:15:00"
+  },
+  {
+    "dependency": "374218",
+    "elapsed": "01:24:14",
+    "exit_code": "0:0",
+    "job": "374219",
+    "name": "pct-campaign-A-products-17033",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "7bccbac79dacc4627c80a70ce780d4f94fbb5d725ba6a90a5182f55b2fb8a474",
+      "INTENT": "5c8a565bd5d10c6ed939805a469948b5e8eea4d267bfda023947a0cfd44d1506",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "7bccbac79dacc4627c80a70ce780d4f94fbb5d725ba6a90a5182f55b2fb8a474"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "COMPLETED",
+    "walltime": "03:15:00"
+  },
+  {
+    "dependency": "374219",
+    "elapsed": "00:00:00",
+    "exit_code": "0:0",
+    "job": "374220",
+    "name": "pct-campaign-B-products-18011",
+    "node": "None assigned",
+    "receipt_sha256": {
+      "ACCEPTED": "86f787026fd6f4da55560fc1e82f928861fcf1a8566614c2757377088db675ec",
+      "INTENT": "69b43f08aa00e7fa8568cecd4b4f802b333e4b410df4a82c91ddd147eab6b3ea",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "86f787026fd6f4da55560fc1e82f928861fcf1a8566614c2757377088db675ec"
+    },
+    "resources": "",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "CANCELLED",
+    "walltime": "09:00:00"
+  },
+  {
+    "dependency": "374220",
+    "elapsed": "00:00:00",
+    "exit_code": "0:0",
+    "job": "374221",
+    "name": "pct-campaign-B-products-18021",
+    "node": "None assigned",
+    "receipt_sha256": {
+      "ACCEPTED": "e9281dac2ee15f42ab2f613c1709d2b7584244df516b9392d6f8bbc8f4c16f57",
+      "INTENT": "b9d6f94cad70d6ad48a2359f255e8ed1e2caadf430feeb27d473b62bc89b1b10",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "e9281dac2ee15f42ab2f613c1709d2b7584244df516b9392d6f8bbc8f4c16f57"
+    },
+    "resources": "",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "CANCELLED",
+    "walltime": "09:00:00"
+  },
+  {
+    "dependency": "374221",
+    "elapsed": "00:00:00",
+    "exit_code": "0:0",
+    "job": "374222",
+    "name": "pct-campaign-B-products-18033",
+    "node": "None assigned",
+    "receipt_sha256": {
+      "ACCEPTED": "a6ef11a81397746ba6d3d7d4738dab20e987bb59589d4f5f120806e35c6bf817",
+      "INTENT": "ee4c73529af39470d1bed3a39dbe057cea5c8f463d813cb85e0dd0823673fb0b",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "a6ef11a81397746ba6d3d7d4738dab20e987bb59589d4f5f120806e35c6bf817"
+    },
+    "resources": "",
+    "source_commit": "fd08af12c53b5a1c629a764068b29e7a6a559c6d",
+    "source_sha256": "2ac6ea79add35d1bdcbd4d79b88ba437046d0ba05e2527862f14bf194fa30759",
+    "state": "CANCELLED",
+    "walltime": "09:00:00"
+  },
+  {
+    "dependency": "374219",
+    "elapsed": "00:12:57",
+    "exit_code": "0:0",
+    "job": "374239",
+    "name": "pct-campaign-B-arxiv-18011-recovery",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "1f8082b2487fa97bcf81467315b6b02d1c5b01a23f3bfe52a7f0b4d50d5ed361",
+      "INTENT": "d18951a5d7c079ef69be0070dc9bbd5bddb8087a58f960a00a880cc0ac32190a",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "1f8082b2487fa97bcf81467315b6b02d1c5b01a23f3bfe52a7f0b4d50d5ed361"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "badbdaf0bdcea93450829aa3b29d68ac48fdd124",
+    "source_sha256": "60dc32f89b253dea1e87315ee76cd6144489da4eaca7b6366391fa5f4d9b6bad",
+    "state": "COMPLETED",
+    "walltime": "01:30:00"
+  },
+  {
+    "dependency": "374239",
+    "elapsed": "00:12:56",
+    "exit_code": "0:0",
+    "job": "374240",
+    "name": "pct-campaign-B-arxiv-18021-recovery",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "983b7b4489f75bf98f5e483ced134fca0de6cffd831807f6d65f05df578aa766",
+      "INTENT": "8c7f351a6263c0181600b3e1ffc813d977f41c493b230695ef7c6da9b701cac4",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "983b7b4489f75bf98f5e483ced134fca0de6cffd831807f6d65f05df578aa766"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "badbdaf0bdcea93450829aa3b29d68ac48fdd124",
+    "source_sha256": "60dc32f89b253dea1e87315ee76cd6144489da4eaca7b6366391fa5f4d9b6bad",
+    "state": "COMPLETED",
+    "walltime": "01:30:00"
+  },
+  {
+    "dependency": "374240",
+    "elapsed": "00:13:01",
+    "exit_code": "0:0",
+    "job": "374241",
+    "name": "pct-campaign-B-arxiv-18033-recovery",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "8db0d74aa5b986b56b64f9a9aac3befdcf43a5e66546b26e3596e65544897f83",
+      "INTENT": "ed80aa43db666419126e2642709276db4d350102a28d39beffd43e3ff32ba611",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "8db0d74aa5b986b56b64f9a9aac3befdcf43a5e66546b26e3596e65544897f83"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "badbdaf0bdcea93450829aa3b29d68ac48fdd124",
+    "source_sha256": "60dc32f89b253dea1e87315ee76cd6144489da4eaca7b6366391fa5f4d9b6bad",
+    "state": "COMPLETED",
+    "walltime": "01:30:00"
+  },
+  {
+    "dependency": "374241",
+    "elapsed": "02:40:56",
+    "exit_code": "0:0",
+    "job": "374242",
+    "name": "pct-campaign-B-products-18011-recovery",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "7876dc4d8caab3a0d2df5e4e2cdd89b123335b9fecd10f9d5f49bc08269dbce9",
+      "INTENT": "69ad425e6b8f8ba0abba517c287090e0487bcbef40ab97b5c47184eba66fb7da",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "7876dc4d8caab3a0d2df5e4e2cdd89b123335b9fecd10f9d5f49bc08269dbce9"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "badbdaf0bdcea93450829aa3b29d68ac48fdd124",
+    "source_sha256": "60dc32f89b253dea1e87315ee76cd6144489da4eaca7b6366391fa5f4d9b6bad",
+    "state": "COMPLETED",
+    "walltime": "09:00:00"
+  },
+  {
+    "dependency": "374242",
+    "elapsed": "02:46:44",
+    "exit_code": "0:0",
+    "job": "374243",
+    "name": "pct-campaign-B-products-18021-recovery",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "7f8d0e6fa2b484ad893c012e5997e09c14c6271f5d55372f6abbd07ad3b27cd9",
+      "INTENT": "ec706c2f6b8b0ff402671d2ef57379e311486fbb5e7b91999ae06c21704b82a9",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "7f8d0e6fa2b484ad893c012e5997e09c14c6271f5d55372f6abbd07ad3b27cd9"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "badbdaf0bdcea93450829aa3b29d68ac48fdd124",
+    "source_sha256": "60dc32f89b253dea1e87315ee76cd6144489da4eaca7b6366391fa5f4d9b6bad",
+    "state": "COMPLETED",
+    "walltime": "09:00:00"
+  },
+  {
+    "dependency": "374243",
+    "elapsed": "02:38:56",
+    "exit_code": "0:0",
+    "job": "374244",
+    "name": "pct-campaign-B-products-18033-recovery",
+    "node": "cn01",
+    "receipt_sha256": {
+      "ACCEPTED": "c9e9947f8f841e1f57149d81de4ef1c58c7c7c24f44bbda2316651a82098cb37",
+      "INTENT": "6f6123a28503024ecd7f8a26f08944ba5e10c9b3c7486b983afe5a01b7a5c2ca",
+      "sbatch.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sbatch.out": "c9e9947f8f841e1f57149d81de4ef1c58c7c7c24f44bbda2316651a82098cb37"
+    },
+    "resources": "billing=8,cpu=8,gres/gpu=1,mem=64G,node=1",
+    "source_commit": "badbdaf0bdcea93450829aa3b29d68ac48fdd124",
+    "source_sha256": "60dc32f89b253dea1e87315ee76cd6144489da4eaca7b6366391fa5f4d9b6bad",
+    "state": "COMPLETED",
+    "walltime": "09:00:00"
+  }
+]

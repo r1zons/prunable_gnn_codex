@@ -227,6 +227,7 @@ def read_grid(run,ref,model,graph_pins):
     barrier={p.parent.name:file_hash(p) for p in run.glob("block-*/choices.json")}
     assert barrier==read(run/"grid/barrier.json") and len(barrier)==6
     grouped={}
+    exact_validation={}
     ds=ref["datasets"][model["dataset"]]
     for path in (run/"grid/rows").glob("*.json"):
         row=read(path)
@@ -236,15 +237,17 @@ def read_grid(run,ref,model,graph_pins):
         assert row["graph_pins"]==ps
         tt=timing(row["timing"],ds["warmup"],ds["repeats"])
         acc,f1=score_fractions(row["validation"])
+        exact_validation[path.stem]=row["validation"]
         obs=grouped.setdefault(p,{})
         assert s not in obs
         obs[s]=(acc,tt,f1)
     assert len(grouped)==256 and sum(map(len,grouped.values()))==736
     for p,rows in grouped.items():
         assert set(rows)==set(seeds_for(p,ref))
-    return {p:CountMeasurement(sum(x[0] for x in rows.values())/len(rows),
-                              median(x[1] for x in rows.values()),Fraction(ref["tolerance_pp"])/100)
-            for p,rows in grouped.items()}
+    grid={p:CountMeasurement(sum(x[0] for x in rows.values())/len(rows),
+                             median(x[1] for x in rows.values()),Fraction(ref["tolerance_pp"])/100)
+          for p,rows in grouped.items()}
+    return grid, exact_validation
 
 
 def times_by_pair(confirmation,a,b,keys,seed):
@@ -296,6 +299,19 @@ def verify_confirmation(diag,ident,selected,ref):
         assert [r["seed"] for r in cases]==seeds_for(parse(name),ref)
         for row in cases:
             timing(row,ds["warmup"],ds["repeats"])
+    fixed=[{"rank_outer","cap_outer"}] if ident["study"]=="A" else [
+        {"profile_four","fresh"},{"profile_four","profile_zero"},{"profile_four","transfer"},
+        {"fresh","dense"},{"fresh","transfer"},{"profile_four","dense"}]
+    covered=[set(name.split(":")) for name in diag["pairs"]]
+    assert all(pair in covered for pair in fixed)
+    latencies={arm:median(row["median_seconds"] for row in diag["independent"][point])
+               for arm,point in selected.items()}
+    for a,b in product(selected,repeat=2):
+        if a>=b:
+            continue
+        lo,hi=sorted((latencies[a],latencies[b]))
+        required=hi<=lo*(1+float(ref["near_gap_pct"])/100) or {a,b} in fixed
+        assert ({a,b} in covered)==required
     for name,pair in diag["pairs"].items():
         a,b=name.split(":")
         if pair["identical"]:
@@ -373,7 +389,7 @@ def verify(collected,output):
             assert best["update"]==saved["update"]==training["update"] and best["validation"]==saved["validation"]
             train=read(run/"identity.json")
             assert train["label_scope"]==["train","valid"] and train["provenance"]["labels_sha256"]==data["labels_sha256"]
-            model_grid=read_grid(run,ref,model,gp)
+            model_grid, grid_scores=read_grid(run,ref,model,gp)
             oracle=picks(model_grid,model_grid,Fraction(1,200))
             assert model_grid[DENSE].accuracy == Fraction(best["validation"]["correct"],best["validation"]["count"])
             old_two=[DENSE,*map(parse,history[ds]["old16_top_two"])]
@@ -413,6 +429,9 @@ def verify(collected,output):
                     rec=stats[arm]
                     point=parse(rec["selected"])
                     current=raw[arm]["observations"]
+                    for cases in current.values():
+                        for rid,item in cases.items():
+                            assert item["validation"]==grid_scores[rid]
                     a=mean_accuracy(current[key(point)])
                     d=mean_accuracy(current[key(DENSE)])
                     f1s=[score_fractions(c["validation"])[1] for c in current[key(point)].values()]
@@ -420,9 +439,13 @@ def verify(collected,output):
                     assert d-a<=Fraction(1,200) and model_grid[point].feasible(model_grid[DENSE])
                     gap=100*float(model_grid[point].seconds/model_grid[oracle].seconds-1)
                     plan=rec.pop("plan")
+                    proposed=next((v for k,v in current.items() if k!=key(DENSE)),None) if arm=="transfer" else None
+                    transfer_loss=100*float(d-mean_accuracy(proposed)) if proposed else None
                     b_rows.append(dict(**info,**rec,dense_drift_pct=drift,primary=rep==0,oracle=key(oracle),
                                        latency_gap_pct=gap,within_three=gap<=3,exact=point==oracle,
                                        validation_loss_pp=100*float(d-a),validation_macro_f1=float(f1),
+                                       transfer_candidate_loss_pp=transfer_loss,
+                                       transfer_rejected=bool(proposed and rec["selected"]==key(DENSE)),
                                        oracle_time_ms=1000*float(model_grid[oracle].seconds),
                                        speedup= float(model_grid[DENSE].seconds/model_grid[point].seconds),
                                        joint=" ".join(plan["joint"]) if plan else "",negative_predictions=plan["negative"] if plan else 0,

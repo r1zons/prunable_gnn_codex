@@ -1,0 +1,93 @@
+{
+  "units": {
+    "A-arxiv-17011": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374211"
+    },
+    "A-arxiv-17021": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374212"
+    },
+    "A-arxiv-17033": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374213"
+    },
+    "A-products-17011": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374217"
+    },
+    "A-products-17021": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374218"
+    },
+    "A-products-17033": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374219"
+    },
+    "B-arxiv-18011": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374239"
+    },
+    "B-arxiv-18021": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374240"
+    },
+    "B-arxiv-18033": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374241"
+    },
+    "B-products-18011": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374242"
+    },
+    "B-products-18021": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374243"
+    },
+    "B-products-18033": {
+      "state": "COMPLETED",
+      "complete": true,
+      "blocks": 6,
+      "job": "374244"
+    }
+  },
+  "earlier_attempts": [
+    {
+      "unit": "B-arxiv-18011",
+      "job": "374214",
+      "state": "FAILED"
+    },
+    {
+      "unit": "B-arxiv-18021",
+      "job": "374215",
+      "state": "FAILED"
+    },
+    {
+      "unit": "B-arxiv-18033",
+      "job": "374216",
+      "state": "FAILED"
+    }
+  ]
+}

@@ -91,6 +91,10 @@ def report(results,output):
                            color=color,marker=marker,label=LABEL[a] if c=="cold" else None,alpha=.86)
         ax.axhline(3,ls="--",lw=1,color="#444444")
         ax.set_xscale("log")
+        if ds=="products":
+            ax.set_yscale("symlog",linthresh=3)
+            ax.set_ylim(bottom=-0.25)
+            ax.set_yticks([0,1,3,10,30,100,230],["0","1","3","10","30","100","230"])
         ax.set_title(ds)
         ax.set_xlabel("Подготовка, с (● холодный, ■ готовый)")
         ax.set_ylabel("Отставание от минимума сетки, %")
@@ -114,15 +118,17 @@ def report(results,output):
                         continue
                     ax.plot(passes,[median(float(r[f"{role}_total_{n}"]) for r in rows) for n in passes],
                             marker=".",label=label,color=colour,ls=line if role=="b" else "-")
-                crossing=[int(r["first"]) for r in rows if r["regime"]=="later" and r["unstable"]=="False" and int(r["first"])<=100000]
-                if crossing:
-                    n=median(crossing)
-                    y=median(float(r["b_cost"])+n*float(r["b_ms"])/1000 for r in rows)
-                    ax.scatter([n],[y],marker="D",edgecolors=COLORS[baseline],facecolors="white",zorder=4)
+                for r in rows:
+                    if r["regime"]=="later" and r["unstable"]=="False" and int(r["first"])<=100000:
+                        n=int(r["first"])
+                        y=float(r["b_cost"])+n*float(r["b_ms"])/1000
+                        ax.scatter([n],[y],marker="D",s=26,edgecolors=COLORS[baseline],
+                                   facecolors="white",zorder=4)
             ax.set(xscale="log",yscale="log",title=f"{ds} · {LABEL[c]} кэш",
                    xlabel="Число свежих проходов",ylabel="Полное время, с")
             ax.grid(alpha=.2)
     axes[0,0].legend(frameon=False,fontsize=8)
+    fig.suptitle("Медианы полного времени и точки окупаемости отдельных пар")
     fig.savefig(output/"amortization.png",dpi=180)
     plt.close(fig)
 

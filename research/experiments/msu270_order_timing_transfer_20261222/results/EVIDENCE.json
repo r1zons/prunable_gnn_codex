@@ -1,0 +1,36 @@
+{
+  "acquisitions": {
+    "arxiv": {
+      "grid_row_wall_seconds": 180.04858287936077,
+      "historical_profile_rows": 25,
+      "inventory": 6.287683353293687,
+      "profile_row_wall_seconds": 15.191668854095042,
+      "source_job": "372464",
+      "total_rows": 736
+    },
+    "products": {
+      "grid_row_wall_seconds": 1355.0913135521114,
+      "historical_profile_rows": 25,
+      "inventory": 276.99900594493374,
+      "profile_row_wall_seconds": 365.34811149397865,
+      "source_job": "372467",
+      "total_rows": 736
+    }
+  },
+  "archive_sha256": "03f30e4d128969db3ad2b8407737da0e5485b1628517d5b70ca95bd438d9e038",
+  "collection_manifest_sha256": "1319f6ff9768083de537d2c226a67902f4000139807a9687dfb9bfc518cd64f0",
+  "derived": {
+    "RUNS.json": "cef9f0dfeb8b6ca59e9fb01e1cfe140a37877ec0648c68b3091eb785f5d5a352",
+    "amortization.png": "91e227e8dc01be06a148180fec33cf81c868cf4d55b72c8dd3ca5530f754439c",
+    "cost_gap.png": "eee76e511ff6fa39b1b05618d8268075e06c60b6aa34459b35d562577839d44c",
+    "coverage.json": "5cdf9c9fbf50895291991a5ee36397068fa360e57ce8165db71f9ae02e26dd29",
+    "crossovers.csv.gz": "c3ac902ea678ddc6e0e31ddcd7ef9e0c9eda3681ed7fddb204fa71d14cc1b8fa",
+    "models.csv": "14a048316b68795c5aa42480ddd8deec570e2f918409b74c1f03aef24f9413c5",
+    "order.png": "47186e20f37f3cb78ab8aa853b07a9024402e1727f0f1e50fe04ac88200fb8d1",
+    "order_pairs.csv": "c5bd1519a97061bb225a34b4756f10e538ab51fa4849c0d57b1ac8b900b64245",
+    "order_runs.csv.gz": "e33dccd55eb336f913a0e5d35e5317832f74e2e2b020e0d23f296046c4248bbb",
+    "transfer_runs.csv.gz": "787fdd5a3508c3991638e5da675e28c64f068cc164c7ee773f9b3f622ebbe068",
+    "transfer_summary.csv": "f4f7bf62013563419032792d8e72702740795c5c7e8aef0d0c1f1c26120dcd42"
+  },
+  "verified_files": 5774
+}

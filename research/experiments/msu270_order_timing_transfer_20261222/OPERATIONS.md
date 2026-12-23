@@ -28,3 +28,7 @@ python scripts/plot_msu270_order_transfer.py "$VERIFIED" "$FIGURES"
 ```bash
 PYTHONPATH=src:scripts python scripts/manifest_msu270_order_transfer.py "$COLLECTED"
 ```
+
+## Состояние после завершения
+
+У всех шести заданий A и всех шести исправленных заданий B статус `COMPLETED 0:0`. У трёх ранних попыток B Arxiv статус `FAILED` с сохранёнными checkpoint, у трёх заменённых заданий B Products — `CANCELLED` до выделения GPU. Сбор находится в `${GNN_ARTIFACT_ROOT}/msu270-order-timing-transfer-20261222/collected-final`. В нём сохранены обе версии исходного манифеста, все подготовительные и итоговые научные строки, журналы и квитанции. Сводку см. в [отчёте](REPORT.md), фактические номера и коды — в [RUNS.json](results/RUNS.json).
